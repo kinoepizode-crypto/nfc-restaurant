@@ -52,7 +52,6 @@ label{display:block;font-weight:bold;margin-top:12px;font-size:13px}
 <option value="">Категория</option>
 <option>Ресторан</option>
 <option>Кафе</option>
-<option>Кофейня</option>
 <option>Стоматология</option>
 <option>Салон красоты</option>
 <option>Барбершоп</option>
@@ -92,37 +91,6 @@ label{display:block;font-weight:bold;margin-top:12px;font-size:13px}
 <input id="reviews_url" placeholder="Ссылка на отзывы">
 </div>
 
-<div class="card">
-<h2>☕ Программа лояльности</h2>
-
-<label style="display:flex;align-items:center;gap:10px">
-<input id="loyalty_enabled" type="checkbox" style="width:auto">
-Включить программу 7+1
-</label>
-
-<p class="small">
-Клиент получает награду после заданного количества покупок.
-</p>
-
-<label>Количество покупок</label>
-<input id="loyalty_goal" type="number" min="1" max="100" value="7">
-
-<label>Награда</label>
-<input id="loyalty_reward" value="Бесплатный 8-й кофе">
-</div>
-
-<div class="card" id="stampCard" style="display:none">
-<h2>🎟 Начисление покупки</h2>
-
-<p class="small">
-Введите код цифровой карты клиента.
-</p>
-
-<input id="customerCode" placeholder="Код карты клиента">
-
-<button onclick="addStamp()">Начислить покупку</button>
-
-<div id="stampResult"></div>
 </div>
 
 <div class="card">
@@ -242,10 +210,6 @@ if(el)el.value=data[k]||"";
 
 document.getElementById("category").value=data.category||"";
 
-document.getElementById("loyalty_enabled").checked=!!data.loyalty_enabled;
-document.getElementById("loyalty_goal").value=data.loyalty_goal||7;
-document.getElementById("loyalty_reward").value=data.loyalty_reward||"Бесплатный 8-й кофе";
-
 logoUrl=data.logo_url||"";
 coverUrl=data.cover_url||"";
 
@@ -254,8 +218,6 @@ showPreview("coverPreview",coverUrl);
 
 document.getElementById("login").style.display="none";
 document.getElementById("panel").style.display="block";
-
-updateStampVisibility();
 message("Данные загружены");
 
 loadFeedback();
@@ -265,13 +227,6 @@ loadStats();
 message("Ошибка: "+e.message);
 }
 }
-
-function updateStampVisibility(){
-const enabled=document.getElementById("loyalty_enabled").checked;
-document.getElementById("stampCard").style.display=enabled?"block":"none";
-}
-
-document.getElementById("loyalty_enabled").addEventListener("change",updateStampVisibility);
 
 function showPreview(id,url){
 const img=document.getElementById(id);
@@ -385,12 +340,6 @@ updates[k]=document.getElementById(k).value.trim();
 });
 
 updates.category=document.getElementById("category").value;
-updates.loyalty_enabled=document.getElementById("loyalty_enabled").checked;
-updates.loyalty_goal=Math.max(1,Math.min(100,
-parseInt(document.getElementById("loyalty_goal").value,10)||7
-));
-updates.loyalty_reward=document.getElementById("loyalty_reward").value.trim()||"Бесплатный 8-й кофе";
-
 updates.logo_url=logoUrl;
 updates.cover_url=coverUrl;
 
@@ -434,50 +383,6 @@ message("Успешно сохранено!");
 message("Ошибка сохранения: "+e.message);
 }finally{
 busy=false;
-btn.disabled=false;
-}
-}
-
-async function addStamp(){
-const code=document.getElementById("customerCode").value.trim();
-const resultBox=document.getElementById("stampResult");
-
-if(!code){
-resultBox.textContent="Введите код клиента";
-return;
-}
-
-if(!document.getElementById("loyalty_enabled").checked){
-resultBox.textContent="Программа лояльности выключена";
-return;
-}
-
-const btn=document.querySelector("#stampCard button");
-btn.disabled=true;
-resultBox.textContent="Начисление...";
-
-try{
-const {data,error}=await timeout(
-client.rpc("add_loyalty_stamp",{
-p_business_id:businessId,
-p_customer_code:code
-}),
-30000
-);
-
-if(error)throw error;
-
-if(data.reward){
-resultBox.innerHTML="<h3>🎉 Награда заработана!</h3><p>Клиент получил награду!</p><p>Наград всего: "+data.rewards_earned+"</p>";
-}else{
-resultBox.innerHTML="<h3>☕ Покупка начислена!</h3><p>Отметок: "+data.stamps+" из "+data.goal+"</p>";
-}
-
-document.getElementById("customerCode").value="";
-
-}catch(e){
-resultBox.textContent="Ошибка: "+e.message;
-}finally{
 btn.disabled=false;
 }
 }
