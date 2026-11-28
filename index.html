@@ -150,15 +150,6 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 <div class="quick-grid" id="quickGrid"></div>
 </section>
 
-<section class="section how-section">
-<h2 class="section-title">Всё важное — в одном месте</h2>
-<div class="how-grid">
-<div class="how-card"><span>01</span><strong>Откройте страницу</strong><p>Информация о заведении всегда под рукой.</p></div>
-<div class="how-card"><span>02</span><strong>Выберите нужный раздел</strong><p>Контакты, адрес, запись и другие доступные функции.</p></div>
-<div class="how-card"><span>03</span><strong>Свяжитесь напрямую</strong><p>Перейдите к нужному действию в один шаг.</p></div>
-</div>
-</section>
-
 <section id="customSection" class="section" hidden>
 <div class="card">
 <img id="customSectionImage" class="cover" hidden>
@@ -177,7 +168,7 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 </section>
 
 <section id="linksSection" class="section" hidden>
-<h2 class="section-title" id="linksTitle">Контакты и ссылки</h2>
+<h2 class="section-title" id="linksTitle">Google · WhatsApp · Instagram</h2>
 <div class="links" id="links"></div>
 </section>
 
@@ -375,11 +366,11 @@ links.innerHTML="";
 const instagram=d.instagram?(d.instagram.startsWith("http")?d.instagram:"https://instagram.com/"+d.instagram.replace("@","")):null;
 const whatsapp=d.whatsapp?(d.whatsapp.startsWith("http")?d.whatsapp:"https://wa.me/"+waNumber(d.whatsapp)):null;
 const items=[
-[T[activeLang].labels[0],d.menu_url,"📋"],
-[T[activeLang].labels[1],d.phone?"tel:"+d.phone:null,"📞"],
-[T[activeLang].labels[2],instagram,"📷"],
-[T[activeLang].labels[3],whatsapp,"🟢"],
-[T[activeLang].labels[4],d.maps_url,"📍"]
+["Меню",d.menu_url,"📋"],
+["Телефон",d.phone?"tel:"+d.phone:null,"📞"],
+["Instagram",instagram,"📷"],
+["WhatsApp",whatsapp,"🟢"],
+["Google Карты",d.maps_url,"📍"]
 ];
 items.forEach(x=>addLink(x[0],x[1],x[2]));
 show("linksSection",links.children.length>0);
