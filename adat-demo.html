@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b100d">
+<title>Барбершоп Адат — NFC SMART</title>
+<style>
+:root{color-scheme:dark;--bg:#090e0c;--panel:#141d17;--line:#304235;--green:#b5d69f;--muted:#aab8ac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#29402d 0,#0b120e 45%,#080c0a 100%);color:#f3f7f1;font-family:Inter,system-ui,Arial,sans-serif}
+main{width:min(100% - 28px,680px);margin:auto;padding:22px 0 40px}.brand{font-size:20px;font-weight:900;letter-spacing:3px;margin:4px 0 24px}.brand span{color:var(--green)}
+.hero,.card{background:linear-gradient(145deg,#19251c,#111813);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 16px 38px #0005}
+.tag{display:inline-block;border:1px solid #49634b;background:#263b2a;color:#d1e9c7;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;letter-spacing:-1.4px;margin:18px 0 10px}
+p{line-height:1.7;color:#c5d0c6}.muted{font-size:13px;color:var(--muted)}
+.section{margin-top:22px}.section h2{font-size:17px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+a.btn,button{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:15px;padding:15px;color:#f3f7f1;background:#18231b;font:700 14px inherit;cursor:pointer}
+a.primary,button.primary{background:linear-gradient(135deg,#c5e5b1,#91bb7f);color:#0c170e;border:0}
+.field{width:100%;padding:14px;margin:7px 0 12px;background:#0b120e;border:1px solid #344639;border-radius:13px;color:white;font:inherit}
+label{font-size:12px;color:#c4d2c4;font-weight:700}
+.full{width:100%}.hours{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2a392d}
+.footer{text-align:center;color:#708174;font-size:11px;letter-spacing:2px;padding:28px 0 0}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.hero,.card{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">NFC <span>SMART</span></div>
+<section class="hero">
+<span class="tag">💈 БАРБЕРШОП</span>
+<h1>Адат</h1>
+<p>Мужские стрижки и уход за бородой. Выберите услугу и свяжитесь с барбершопом, чтобы уточнить свободное время.</p>
+<p class="muted">Демонстрационная страница NFC SMART. Информация предварительная — владелец сможет дополнить и исправить её.</p>
+</section>
+<section class="section">
+<h2>Контакты</h2>
+<div class="grid">
+<a class="btn primary" href="tel:+996555336388">📞 Позвонить</a>
+<a class="btn" href="https://2gis.kg/bishkek/geo/70000001092718095?inv_by=04b44166145149a3b3fa10ba6cf41029&inv_ts=1795902274" target="_blank" rel="noopener">📍 Открыть 2ГИС</a>
+</div>
+</section>
+<section class="section card">
+<h2>Адрес</h2>
+<p>Бишкек, ул. Токтогула, 191</p>
+<h2>График работы</h2>
+<div class="hours"><span>Ежедневно</span><strong>10:00–22:00</strong></div>
+<p class="muted">Адрес и график нужно подтвердить у владельца.</p>
+</section>
+<section class="section card">
+<h2>Запросить запись</h2>
+<form id="booking">
+<label for="service">Услуга</label>
+<select class="field" id="service"><option>Мужская стрижка</option><option>Стрижка машинкой</option><option>Оформление бороды</option><option>Стрижка + борода</option><option>Детская стрижка</option></select>
+<label for="client">Ваше имя</label><input class="field" id="client" required placeholder="Как вас зовут?">
+<label for="phone">Ваш телефон</label><input class="field" id="phone" required type="tel" placeholder="+996...">
+<label for="date">Желаемая дата</label><input class="field" id="date" required type="date">
+<label for="time">Желаемое время</label><input class="field" id="time" required type="time">
+<button class="primary full" type="submit">Подготовить заявку</button>
+<p class="muted" id="notice">Демонстрационная форма: заявка пока не отправляется владельцу. Контакт для записи нужно подтвердить.</p>
+</form>
+</section>
+<section class="section">
+<h2>Дополнительные контакты</h2>
+<div class="grid">
+<a class="btn" href="tel:+996508636363">📞 Доп. телефон</a>
+<a class="btn" href="https://2gis.kg/bishkek/geo/70000001092718095?inv_by=04b44166145149a3b3fa10ba6cf41029&inv_ts=1795902274" target="_blank" rel="noopener">⭐ Карточка 2ГИС</a>
+</div>
+</section>
+<div class="footer">POWERED BY NFC SMART</div>
+</main>
+<script>
+const date=document.getElementById('date');date.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('booking').addEventListener('submit',e=>{
+e.preventDefault();
+const text='Заявка для Барбершоп Адат\nУслуга: '+document.getElementById('service').value+'\nИмя: '+document.getElementById('client').value+'\nТелефон: '+document.getElementById('phone').value+'\nДата: '+date.value+'\nВремя: '+document.getElementById('time').value;
+const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='zayavka-adat.txt';a.click();URL.revokeObjectURL(url);
+document.getElementById('notice').textContent='Заявка подготовлена как файл. После подтверждения WhatsApp подключим прямую отправку владельцу.';
+});
+</script>
+</body>
+</html>
