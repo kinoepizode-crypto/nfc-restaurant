@@ -72,17 +72,6 @@ h1{font-size:34px;overflow-wrap:anywhere}
 <div class="links" id="links"></div>
 </section>
 
-<section id="loyaltySection" class="section" hidden>
-<h2 class="section-title">☕ Программа лояльности</h2>
-<div class="card" style="text-align:center">
-<div style="font-size:42px">🎁</div>
-<h1>7 + 1</h1>
-<p class="muted">Совершайте покупки и получайте награду!</p>
-<strong id="loyaltyGoal"></strong>
-<p id="loyaltyReward"></p>
-</div>
-</section>
-
 <section id="restaurantBooking" class="section" hidden>
 <h2 class="section-title">🍽️ Забронировать столик</h2>
 <div class="card">
@@ -234,11 +223,6 @@ const cat=String(d.category||"").toLowerCase();
 const category=document.getElementById("category");
 category.textContent=d.category||"";
 show("category",!!d.category);
-
-const coffee=/кофейн|coffee shop|coffeehouse/.test(cat);
-show("loyaltySection",coffee&&d.loyalty_enabled===true);
-document.getElementById("loyaltyGoal").textContent=(Number(d.loyalty_goal)||7)+" покупок — и награда!";
-document.getElementById("loyaltyReward").textContent=d.loyalty_reward||"Бесплатный 8-й кофе";
 
 show("restaurantBooking",/ресторан|кафе|restaurant|cafe|бистро/.test(cat));
 show("barberBooking",/барбер|barber|парикмах|салон красоты|beauty salon/.test(cat));
