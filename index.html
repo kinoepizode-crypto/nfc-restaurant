@@ -71,6 +71,23 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-1px;margin:16
 .footer{color:#718276;font-size:12px;letter-spacing:2px}
 @media(max-width:420px){.container{width:min(100% - 24px,720px)}.hero,.card{padding:18px;border-radius:20px}.links{grid-template-columns:1fr}.brand{padding-top:20px}}
 
+
+/* Additional website builder themes */
+body.design-gold{background:radial-gradient(ellipse at 50% -10%,#3b2b16 0%,#17120d 45%,#0b0907 100%)}
+body.design-gold .hero,body.design-gold .card,body.design-gold .link{background:linear-gradient(145deg,#2a2117,#17120e);border-color:#69502d}
+body.design-gold .category{background:#4b351b;border-color:#8d6b37;color:#f0d39a}
+body.design-gold .action{background:linear-gradient(135deg,#f0d39a,#bd914e);color:#201506}
+body.design-light{background:#f3f5f1;color:#1d2a20}
+body.design-light .brand,body.design-light h1,body.design-light .section-title{color:#203326}
+body.design-light .brand span{color:#557b59}
+body.design-light .hero,body.design-light .card,body.design-light .link{background:#fff;color:#203326;border-color:#dce5dc;box-shadow:0 10px 28px #243b2410}
+body.design-light .description,body.design-light .muted,body.design-light .field-label{color:#526456}
+body.design-light .category{background:#e6f0e5;border-color:#c9ddc7;color:#315a37}
+body.design-light .field,body.design-light #feedbackMessage{background:#f8faf7;color:#203326;border-color:#d4dfd4}
+body.design-light .lang button{background:#fff;color:#203326;border-color:#d4dfd4}
+body.design-light .lang button.active{background:#426c48;color:#fff}
+body.design-light .footer{color:#718276}
+
 </style>
 </head>
 <body>
@@ -92,6 +109,14 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-1px;margin:16
 <h1 id="name">Загрузка...</h1>
 <p class="description" id="description"></p>
 <div id="category" class="category" hidden></div>
+</section>
+
+<section id="customSection" class="section" hidden>
+<div class="card">
+<img id="customSectionImage" class="cover" hidden>
+<h2 class="section-title" id="customSectionTitle"></h2>
+<p class="description" id="customSectionText"></p>
+</div>
 </section>
 
 <section id="wifiSection" class="section" hidden>
@@ -247,6 +272,18 @@ openWhatsApp("Здравствуйте! Хочу записаться.\nБарб
 
 function renderBusiness(d){
 loadedBusiness=d;
+const design=["forest","gold","light"].includes(d.page_design)?d.page_design:"forest";
+document.body.classList.remove("design-gold","design-light");
+if(design!=="forest")document.body.classList.add("design-"+design);
+const custom=Array.isArray(d.page_sections)?d.page_sections.find(x=>x&&x.type==="custom"&&x.title):null;
+show("customSection",!!custom);
+if(custom){
+document.getElementById("customSectionTitle").textContent=custom.title||"";
+document.getElementById("customSectionText").textContent=custom.text||"";
+const ci=document.getElementById("customSectionImage");
+ci.hidden=!custom.image_url;
+if(custom.image_url)ci.src=custom.image_url;
+}
 document.getElementById("name").textContent=d.name||"";
 document.getElementById("description").textContent=d.description||"";
 document.title=(d.name||"Компания")+" — NFC SMART";
