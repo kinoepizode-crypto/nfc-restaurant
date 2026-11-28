@@ -1,82 +1,12 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b100d">
-<title>Барбершоп Адат — NFC SMART</title>
-<style>
-:root{color-scheme:dark;--bg:#090e0c;--panel:#141d17;--line:#304235;--green:#b5d69f;--muted:#aab8ac}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#29402d 0,#0b120e 45%,#080c0a 100%);color:#f3f7f1;font-family:Inter,system-ui,Arial,sans-serif}
-main{width:min(100% - 28px,680px);margin:auto;padding:22px 0 40px}.brand{font-size:20px;font-weight:900;letter-spacing:3px;margin:4px 0 24px}.brand span{color:var(--green)}
-.hero,.card{background:linear-gradient(145deg,#19251c,#111813);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 16px 38px #0005}
-.tag{display:inline-block;border:1px solid #49634b;background:#263b2a;color:#d1e9c7;border-radius:30px;padding:8px 13px;font-size:12px;font-weight:700}
-h1{font-size:clamp(32px,8vw,44px);line-height:1.05;letter-spacing:-1.4px;margin:18px 0 10px}
-p{line-height:1.7;color:#c5d0c6}.muted{font-size:13px;color:var(--muted)}
-.section{margin-top:22px}.section h2{font-size:17px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-a.btn,button{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:15px;padding:15px;color:#f3f7f1;background:#18231b;font:700 14px inherit;cursor:pointer}
-a.primary,button.primary{background:linear-gradient(135deg,#c5e5b1,#91bb7f);color:#0c170e;border:0}
-.field{width:100%;padding:14px;margin:7px 0 12px;background:#0b120e;border:1px solid #344639;border-radius:13px;color:white;font:inherit}
-label{font-size:12px;color:#c4d2c4;font-weight:700}
-.full{width:100%}.hours{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2a392d}
-.footer{text-align:center;color:#708174;font-size:11px;letter-spacing:2px;padding:28px 0 0}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.hero,.card{padding:18px}}
-</style>
-</head>
-<body>
-<main>
-<div class="brand">NFC <span>SMART</span></div>
-<section class="hero">
-<span class="tag">💈 БАРБЕРШОП</span>
-<h1>Адат</h1>
-<p>Мужские стрижки и уход за бородой. Выберите услугу и свяжитесь с барбершопом, чтобы уточнить свободное время.</p>
-<p class="muted">Демонстрационная страница NFC SMART. Информация предварительная — владелец сможет дополнить и исправить её.</p>
-</section>
-<section class="section">
-<h2>Контакты</h2>
-<div class="grid">
-<a class="btn primary" href="tel:+996555336388">📞 Позвонить</a>
-<a class="btn" href="https://2gis.kg/bishkek/geo/70000001092718095?inv_by=04b44166145149a3b3fa10ba6cf41029&inv_ts=1795902274" target="_blank" rel="noopener">📍 Открыть 2ГИС</a>
-</div>
-</section>
-<section class="section card">
-<h2>Адрес</h2>
-<p>Бишкек, ул. Токтогула, 191</p>
-<h2>График работы</h2>
-<div class="hours"><span>Ежедневно</span><strong>10:00–22:00</strong></div>
-<p class="muted">Адрес и график нужно подтвердить у владельца.</p>
-</section>
-<section class="section card">
-<h2>Запросить запись</h2>
-<form id="booking">
-<label for="service">Услуга</label>
-<select class="field" id="service"><option>Мужская стрижка</option><option>Стрижка машинкой</option><option>Оформление бороды</option><option>Стрижка + борода</option><option>Детская стрижка</option></select>
-<label for="client">Ваше имя</label><input class="field" id="client" required placeholder="Как вас зовут?">
-<label for="phone">Ваш телефон</label><input class="field" id="phone" required type="tel" placeholder="+996...">
-<label for="date">Желаемая дата</label><input class="field" id="date" required type="date">
-<label for="time">Желаемое время</label><input class="field" id="time" required type="time">
-<button class="primary full" type="submit">Подготовить заявку</button>
-<p class="muted" id="notice">Демонстрационная форма: заявка пока не отправляется владельцу. Контакт для записи нужно подтвердить.</p>
-</form>
-</section>
-<section class="section">
-<h2>Дополнительные контакты</h2>
-<div class="grid">
-<a class="btn" href="tel:+996508636363">📞 Доп. телефон</a>
-<a class="btn" href="https://2gis.kg/bishkek/geo/70000001092718095?inv_by=04b44166145149a3b3fa10ba6cf41029&inv_ts=1795902274" target="_blank" rel="noopener">⭐ Карточка 2ГИС</a>
-</div>
-</section>
-<div class="footer">POWERED BY NFC SMART</div>
-</main>
-<script>
-const date=document.getElementById('date');date.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-document.getElementById('booking').addEventListener('submit',e=>{
-e.preventDefault();
-const text='Заявка для Барбершоп Адат\nУслуга: '+document.getElementById('service').value+'\nИмя: '+document.getElementById('client').value+'\nТелефон: '+document.getElementById('phone').value+'\nДата: '+date.value+'\nВремя: '+document.getElementById('time').value;
-const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='zayavka-adat.txt';a.click();URL.revokeObjectURL(url);
-document.getElementById('notice').textContent='Заявка подготовлена как файл. После подтверждения WhatsApp подключим прямую отправку владельцу.';
-});
-</script>
-</body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11100e"><title>Адат — Барбершоп в Бишкеке</title><meta name="description" content="Барбершоп Адат в Бишкеке. Контакты и запись."><style>
+:root{color-scheme:dark;--bg:#11100e;--panel:#1b1916;--line:#38332b;--gold:#c9a875;--cream:#f5efe4;--muted:#b8afa1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.logo{font-weight:900;letter-spacing:5px;font-size:20px}.logo span{color:var(--gold)}nav{display:flex;gap:26px;color:#d1c7b8;font-size:13px}.hero{min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;padding:55px 0}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:800;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:clamp(58px,9vw,108px);line-height:.9;font-weight:400;letter-spacing:-4px;margin:22px 0}.lead{max-width:470px;color:#c9c0b4;font-size:16px;line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border:1px solid #78674d;border-radius:3px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.gold{background:var(--gold);border-color:var(--gold);color:#17130e}.hero-photo{height:480px;position:relative;overflow:hidden;background:#29231c}.hero-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.72)}.photo-caption{position:absolute;bottom:20px;left:20px;background:#11100edb;padding:13px 17px;font-size:11px;letter-spacing:2px;color:var(--gold)}.strip{border-block:1px solid var(--line);padding:20px 0;color:var(--gold);font-family:Georgia,serif;font-size:21px;text-align:center;letter-spacing:2px}section.content{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}h2{font-family:Georgia,serif;font-size:clamp(35px,5vw,54px);font-weight:400;margin:12px 0 0}.sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:430px}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service,.panel{background:var(--panel);border:1px solid var(--line);padding:25px}.service{min-height:165px}.num{font-size:11px;color:var(--gold);letter-spacing:2px}.service h3,.panel h3{font-family:Georgia,serif;font-size:25px;font-weight:400}.service h3{margin:24px 0 8px}.service p,.note{font-size:13px;color:var(--muted);line-height:1.6}.gallery{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:14px;height:310px}.gallery img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(.7)}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel h3{margin:0 0 18px}.info-line{padding:13px 0;border-bottom:1px solid #ffffff18;color:#d6cfc4;font-size:14px;line-height:1.5}.info-line strong{color:var(--gold);font-weight:600}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:11px;letter-spacing:1px;color:var(--muted);display:block}input,select{width:100%;margin-top:8px;padding:14px;background:#100f0d;border:1px solid #494034;border-radius:2px;color:var(--cream);font:inherit}form button{grid-column:1/-1}.note{font-size:11px;margin-top:12px}footer{border-top:1px solid var(--line);padding:28px 0;color:#918779;font-size:11px;letter-spacing:2px}footer .wrap{display:flex;justify-content:space-between;gap:15px}@media(max-width:760px){.wrap{width:min(100% - 28px,560px)}nav{gap:12px;font-size:11px}.hero{grid-template-columns:1fr;gap:25px;padding:45px 0}.hero-photo{height:320px;grid-row:1}.hero-copy{grid-row:2}h1{font-size:76px}.services{grid-template-columns:1fr}.gallery{height:auto;grid-template-columns:1fr 1fr}.gallery img{height:190px}.gallery img:first-child{grid-column:1/-1;height:230px}.info-grid{grid-template-columns:1fr}.section-head{display:block}.section-head .sub{margin-top:15px}section.content{padding:55px 0}}@media(max-width:420px){nav a:nth-child(2){display:none}header{height:65px}.logo{font-size:17px}.hero-photo{height:270px}h1{font-size:64px}.actions .btn{width:100%}form{grid-template-columns:1fr}form button{grid-column:auto}footer .wrap{display:block}footer span{display:block;margin-top:10px}}
+</style></head><body>
+<header class="wrap"><a class="logo" href="#">АДАТ<span>.</span></a><nav><a href="#services">УСЛУГИ</a><a href="#gallery">АТМОСФЕРА</a><a href="#contacts">КОНТАКТЫ</a><a href="#booking">ЗАПИСЬ</a></nav></header>
+<main><div class="wrap hero"><div class="hero-copy"><div class="eyebrow">Barbershop · Bishkek</div><h1>Стиль<br>начинается<br>с деталей.</h1><p class="lead">Барбершоп «Адат» — мужские стрижки, оформление бороды и внимание к каждой детали. Выберите удобное время и оставьте заявку.</p><div class="actions"><a class="btn gold" href="#booking">Записаться</a><a class="btn" href="https://2gis.kg/bishkek/geo/70000001092718095?inv_by=04b44166145149a3b3fa10ba6cf41029&inv_ts=1795902274" target="_blank" rel="noopener">Найти нас в 2ГИС ↗</a></div></div><div class="hero-photo"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85" alt="Интерьер барбершопа"><div class="photo-caption">АДАТ · МУЖСКОЙ СТИЛЬ</div></div></div>
+<div class="strip">ТВОЙ ОБРАЗ. ТВОЙ ХАРАКТЕР. ТВОЙ АДАТ.</div>
+<section class="content wrap" id="services"><div class="section-head"><div><div class="eyebrow">Наши услуги</div><h2>Уход с характером</h2></div><p class="sub">Подберём форму и стиль под ваш образ. Стоимость и полный список услуг можно уточнить у администратора.</p></div><div class="services"><div class="service"><div class="num">01 / HAIRCUT</div><h3>Мужская стрижка</h3><p>Классические и современные формы.</p></div><div class="service"><div class="num">02 / BEARD</div><h3>Оформление бороды</h3><p>Аккуратная форма и ухоженный вид.</p></div><div class="service"><div class="num">03 / COMBO</div><h3>Стрижка + борода</h3><p>Цельный образ и внимание к деталям.</p></div></div></section>
+<section class="content wrap" id="gallery"><div class="section-head"><div><div class="eyebrow">Атмосфера</div><h2>Место для своего стиля</h2></div><p class="sub">Временные фотографии. Их можно заменить реальными снимками «Адат».</p></div><div class="gallery"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Работа барбера"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=85" alt="Барбер за работой"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=85" alt="Мужская стрижка"></div></section>
+<section class="content wrap" id="contacts"><div class="section-head"><div><div class="eyebrow">Мы на связи</div><h2>Заглядывай в гости</h2></div></div><div class="info-grid"><div class="panel"><h3>Контакты</h3><div class="info-line"><strong>Телефон</strong><br><a href="tel:+996555336388">+996 555 33 63 88</a></div><div class="info-line"><strong>Дополнительный номер</strong><br><a href="tel:+996508636363">+996 508 63 63 63</a></div><div class="info-line"><strong>Адрес</strong><br>Бишкек, ул. Токтогула, 191</div><div class="info-line"><strong>График</strong><br>Ежедневно · 10:00–22:00</div><p class="note">Контакты, адрес и график предварительные — перед публикацией их нужно подтвердить.</p><a class="btn gold" style="margin-top:18px" href="https://2gis.kg/bishkek/geo/70000001092718095?inv_by=04b44166145149a3b3fa10ba6cf41029&inv_ts=1795902274" target="_blank" rel="noopener">Открыть карту 2ГИС ↗</a></div>
+<div class="panel" id="booking"><h3>Запросить запись</h3><form id="bookingForm"><div><label for="service">УСЛУГА</label><select id="service"><option>Мужская стрижка</option><option>Оформление бороды</option><option>Стрижка + борода</option><option>Стрижка машинкой</option><option>Детская стрижка</option></select></div><div><label for="client">ВАШЕ ИМЯ</label><input id="client" required placeholder="Имя"></div><div><label for="phone">ТЕЛЕФОН</label><input id="phone" required type="tel" placeholder="+996..."></div><div><label for="date">ДАТА</label><input id="date" required type="date"></div><div><label for="time">ВРЕМЯ</label><input id="time" required type="time"></div><button class="btn gold" type="submit">Отправить заявку в WhatsApp ↗</button></form><p class="note">Заявка откроется в WhatsApp как сообщение для барбершопа. Запись подтверждается после ответа администратора.</p></div></div></section></main>
+<footer><div class="wrap"><div>NFC SMART · DIGITAL BUSINESS CARD</div><span>АДАТ BARBERSHOP · BISHKEK</span></div></footer>
+<script>const d=document.getElementById('date');d.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const msg='Здравствуйте! Хочу записаться в барбершоп Адат.%0AУслуга: '+encodeURIComponent(v('service'))+'%0AИмя: '+encodeURIComponent(v('client'))+'%0AТелефон: '+encodeURIComponent(v('phone'))+'%0AДата: '+encodeURIComponent(v('date'))+'%0AВремя: '+encodeURIComponent(v('time'));window.open('https://wa.me/996555336388?text='+msg,'_blank','noopener')});</script></body></html>
