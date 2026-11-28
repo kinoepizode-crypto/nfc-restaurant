@@ -35,6 +35,42 @@ h1{font-size:34px;overflow-wrap:anywhere}
 #stars span{font-size:35px;cursor:pointer}
 .footer{text-align:center;color:#7f8982;padding:35px 0}
 #status{color:#ffb8a8;text-align:center;overflow-wrap:anywhere}
+
+/* NFC SMART premium refresh */
+:root{color-scheme:dark;--bg:#090e0c;--panel:#111a15;--panel2:#17231b;--line:#293a2e;--green:#9bc58a;--green2:#c5e5b6;--text:#f2f6f0;--muted:#a5b3a7}
+body{background:radial-gradient(ellipse at 50% -10%,#1b3021 0%,#0b120e 42%,#080c0a 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.1px;min-height:100vh}
+.container{width:min(100% - 32px,720px);padding-bottom:24px}
+.brand{font-size:22px;letter-spacing:2.8px;padding:26px 2px 20px}
+.brand span{color:var(--green)}
+.lang{gap:9px;margin-bottom:18px}
+.lang button{min-width:54px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#111a15;color:#d8e5d8;font-weight:700;transition:.2s}
+.lang button.active{background:var(--green);border-color:var(--green);color:#0a130c;box-shadow:0 5px 18px #9bc58a30}
+.hero,.card{background:linear-gradient(145deg,#17221b,#101713);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 36px #0005}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";display:block;position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.7}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-1px;margin:16px 0 12px}
+#eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;margin-top:12px}
+.description{color:#c4d0c5;line-height:1.75;font-size:15px}
+.logo{max-width:92px;max-height:92px;border:1px solid #ffffff20;border-radius:22px;object-fit:cover}
+.cover{width:100%;max-height:280px;object-fit:cover;border-radius:18px;margin-top:14px}
+.category{background:#263b2c;border:1px solid #3d5a42;color:#c7e5bd;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:700}
+.section{margin-top:26px}
+.section-title{font-size:17px;font-weight:800;letter-spacing:.1px;margin:0 0 13px;color:#eaf2e8}
+.muted{color:var(--muted);line-height:1.6}
+.links{gap:11px}
+.link{min-width:0;background:linear-gradient(145deg,#17221b,#111914);border:1px solid var(--line);border-radius:16px;color:#e9f2e8;padding:16px;font-weight:650;transition:transform .18s,border-color .18s}
+.link:active{transform:scale(.98);border-color:var(--green)}
+.field,#feedbackMessage{background:#0b120e;border:1px solid #344639;border-radius:14px;color:var(--text);padding:15px;font:inherit;outline:none}
+.field:focus,#feedbackMessage:focus{border-color:var(--green);box-shadow:0 0 0 3px #9bc58a20}
+.field-label{color:#c1d0c2;font-size:12px;letter-spacing:.4px}
+.action{background:linear-gradient(135deg,#b6d9a5,#8dbb7d);color:#0c170e;border-radius:14px;padding:16px;font-size:14px;font-weight:800;letter-spacing:.2px;box-shadow:0 7px 18px #8dbb7d20;transition:transform .18s,filter .18s}
+.action:active{transform:scale(.985);filter:brightness(.95)}
+.action.whatsapp{background:linear-gradient(135deg,#45d483,#20b866);color:#062012}
+#stars span{color:#f2ca68}
+#status{color:#ffb7a8;margin-top:12px}
+.footer{color:#718276;font-size:12px;letter-spacing:2px}
+@media(max-width:420px){.container{width:min(100% - 24px,720px)}.hero,.card{padding:18px;border-radius:20px}.links{grid-template-columns:1fr}.brand{padding-top:20px}}
+
 </style>
 </head>
 <body>
