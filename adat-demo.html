@@ -69,6 +69,14 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-1px;margin:16
 #stars span{color:#f2ca68}
 #status{color:#ffb7a8;margin-top:12px}
 .footer{color:#718276;font-size:12px;letter-spacing:2px}
+.quick-grid,.how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.quick-card,.how-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#17221b,#111914);color:var(--text);text-decoration:none}
+.quick-card .quick-icon{font-size:23px}
+.quick-card strong,.how-card strong{font-size:14px;line-height:1.35}
+.quick-card small,.how-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.how-card span{color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.5px}
+.how-section{margin-top:30px}
+@media(max-width:420px){.quick-grid,.how-grid{grid-template-columns:1fr 1fr}.quick-card,.how-card{padding:14px}}
 @media(max-width:420px){.container{width:min(100% - 24px,720px)}.hero,.card{padding:18px;border-radius:20px}.links{grid-template-columns:1fr}.brand{padding-top:20px}}
 
 
@@ -135,6 +143,20 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 <h1 id="name">Загрузка...</h1>
 <p class="description" id="description"></p>
 <div id="category" class="category" hidden></div>
+</section>
+
+<section id="quickSection" class="section" hidden>
+<h2 class="section-title">Быстрый доступ</h2>
+<div class="quick-grid" id="quickGrid"></div>
+</section>
+
+<section class="section how-section">
+<h2 class="section-title">Всё важное — в одном месте</h2>
+<div class="how-grid">
+<div class="how-card"><span>01</span><strong>Откройте страницу</strong><p>Информация о заведении всегда под рукой.</p></div>
+<div class="how-card"><span>02</span><strong>Выберите нужный раздел</strong><p>Контакты, адрес, запись и другие доступные функции.</p></div>
+<div class="how-card"><span>03</span><strong>Свяжитесь напрямую</strong><p>Перейдите к нужному действию в один шаг.</p></div>
+</div>
 </section>
 
 <section id="customSection" class="section" hidden>
@@ -319,6 +341,22 @@ const el=document.getElementById(id);
 el.hidden=!url;
 if(url)el.src=url;
 }
+const quickGrid=document.getElementById("quickGrid");
+quickGrid.innerHTML="";
+const quickItems=[];
+if(/ресторан|кафе|restaurant|cafe|бистро/.test(String(d.category||"").toLowerCase()))quickItems.push(["🍽️","Забронировать столик","Перейти к записи","#restaurantBooking"]);
+if(/барбер|barber|парикмах|салон красоты|beauty salon/.test(String(d.category||"").toLowerCase()))quickItems.push(["💈","Записаться","Выбрать удобное время","#barberBooking"]);
+if(d.wifi_name||d.wifi_password)quickItems.push(["📶","Wi-Fi","Данные для подключения","#wifiSection"]);
+if(d.phone||d.instagram||d.whatsapp||d.maps_url||d.menu_url)quickItems.push(["☎️","Контакты и ссылки","Связаться с заведением","#linksSection"]);
+if(d.address||d.maps_url||d.two_gis_url)quickItems.push(["📍","Как нас найти","Посмотреть адрес и маршрут","#addressSection"]);
+quickItems.forEach(([ico,title,sub,target])=>{
+const a=document.createElement("a");a.className="quick-card";a.href=target;
+a.innerHTML='<span class="quick-icon">'+ico+'</span><strong>'+title+'</strong><small>'+sub+'</small>';
+a.addEventListener("click",e=>{const el=document.querySelector(target);if(!el||el.hidden){e.preventDefault();return}setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),0)});
+quickGrid.appendChild(a);
+});
+show("quickSection",quickItems.length>0);
+
 const cat=String(d.category||"").toLowerCase();
 const category=document.getElementById("category");
 category.textContent=d.category||"";
