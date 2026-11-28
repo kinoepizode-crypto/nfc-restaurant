@@ -26,6 +26,7 @@ h1{font-size:34px;overflow-wrap:anywhere}
 .section-title{font-size:16px;margin-bottom:13px}
 .muted{color:#a0a6a1;font-size:13px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link-disabled{opacity:.58;cursor:default;filter:saturate(.55)}
 .link{display:flex;align-items:center;gap:10px;padding:15px;background:#141616;border:1px solid #292e2b;border-radius:15px;color:white;text-decoration:none;overflow-wrap:anywhere}
 .field{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #292e2b;border-radius:12px;background:#0d1010;color:white;font-size:15px}
 .field-label{display:block;font-size:12px;color:#b8c0ba;font-weight:bold}
@@ -280,10 +281,10 @@ if(loadedBusiness)renderBusiness(loadedBusiness);
 
 function show(id,yes){document.getElementById(id).hidden=!yes}
 function addLink(label,url,icon){
-if(!url)return;
-const a=document.createElement("a");
-a.className="link";a.href=url;a.target="_blank";a.rel="noopener";
-a.textContent=icon+" "+label+" ↗";
+const a=document.createElement(url?"a":"div");
+a.className="link"+(url?"":" link-disabled");
+if(url){a.href=url;a.target="_blank";a.rel="noopener";a.textContent=icon+" "+label+" ↗";}
+else{a.setAttribute("aria-disabled","true");a.textContent=icon+" "+label+" — ссылка не добавлена";}
 document.getElementById("links").appendChild(a);
 }
 function waNumber(raw){
@@ -373,7 +374,7 @@ const items=[
 ["Google Карты",d.maps_url,"📍"]
 ];
 items.forEach(x=>addLink(x[0],x[1],x[2]));
-show("linksSection",links.children.length>0);
+show("linksSection",true);
 
 show("addressSection",!!(d.address||d.two_gis_url));
 const addressBox=document.getElementById("address");
