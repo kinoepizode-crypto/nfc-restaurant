@@ -88,6 +88,32 @@ body.design-light .lang button{background:#fff;color:#203326;border-color:#d4dfd
 body.design-light .lang button.active{background:#426c48;color:#fff}
 body.design-light .footer{color:#718276}
 
+/* Дополнительные стили сайта */
+body.design-ocean{background:radial-gradient(ellipse at 50% -10%,#183b55 0%,#0b1722 45%,#070d13 100%)}
+body.design-ocean .hero,body.design-ocean .card,body.design-ocean .link{background:linear-gradient(145deg,#142b3d,#0d1b28);border-color:#31536c;color:#edf6ff}
+body.design-ocean .category{background:#183d58;border-color:#39749a;color:#c5e8ff}
+body.design-ocean #eyebrow{color:#79c8f2}
+body.design-ocean .action{background:linear-gradient(135deg,#9bdcff,#4c9dc9);color:#071722}
+body.design-ocean .field,body.design-ocean #feedbackMessage{background:#091722;border-color:#31536c;color:#edf6ff}
+body.design-ocean .lang button{background:#102536;border-color:#31536c;color:#e6f4ff}
+body.design-ocean .lang button.active{background:#8bcdf1;color:#071722}
+body.design-rose{background:radial-gradient(ellipse at 50% -10%,#4a202c 0%,#1c1017 45%,#0b080b 100%)}
+body.design-rose .hero,body.design-rose .card,body.design-rose .link{background:linear-gradient(145deg,#321923,#1c1017);border-color:#70404f;color:#fff0f3}
+body.design-rose .category{background:#542637;border-color:#96546a;color:#ffd6e1}
+body.design-rose #eyebrow{color:#e6a0b5}
+body.design-rose .action{background:linear-gradient(135deg,#f0b8c9,#bd718d);color:#250d17}
+body.design-rose .field,body.design-rose #feedbackMessage{background:#160c11;border-color:#70404f;color:#fff0f3}
+body.design-rose .lang button{background:#25131b;border-color:#70404f;color:#fff0f3}
+body.design-rose .lang button.active{background:#e6a0b5;color:#250d17}
+body.design-graphite{background:radial-gradient(ellipse at 50% -10%,#34383d 0%,#17191c 45%,#090a0b 100%)}
+body.design-graphite .hero,body.design-graphite .card,body.design-graphite .link{background:linear-gradient(145deg,#25292d,#15181b);border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .category{background:#353b41;border-color:#666e76;color:#e1e6eb}
+body.design-graphite #eyebrow{color:#c2cbd3}
+body.design-graphite .action{background:linear-gradient(135deg,#e3e7eb,#aab2ba);color:#111518}
+body.design-graphite .field,body.design-graphite #feedbackMessage{background:#101316;border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .lang button{background:#202428;border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
+
 </style>
 </head>
 <body>
@@ -272,8 +298,9 @@ openWhatsApp("Здравствуйте! Хочу записаться.\nБарб
 
 function renderBusiness(d){
 loadedBusiness=d;
-const design=["forest","gold","light"].includes(d.page_design)?d.page_design:"forest";
-document.body.classList.remove("design-gold","design-light");
+const designs=["forest","gold","light","ocean","rose","graphite"];
+const design=designs.includes(d.page_design)?d.page_design:"forest";
+document.body.classList.remove("design-gold","design-light","design-ocean","design-rose","design-graphite");
 if(design!=="forest")document.body.classList.add("design-"+design);
 const custom=Array.isArray(d.page_sections)?d.page_sections.find(x=>x&&x.type==="custom"&&x.title):null;
 show("customSection",!!custom);
