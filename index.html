@@ -284,7 +284,7 @@ function addLink(label,url,icon){
 const a=document.createElement(url?"a":"div");
 a.className="link"+(url?"":" link-disabled");
 if(url){a.href=url;a.target="_blank";a.rel="noopener";a.textContent=icon+" "+label+" ↗";}
-else{a.setAttribute("aria-disabled","true");a.textContent=icon+" "+label+" — ссылка не добавлена";}
+else{a.setAttribute("aria-disabled","true");a.textContent=icon+" "+label;}
 document.getElementById("links").appendChild(a);
 }
 function waNumber(raw){
