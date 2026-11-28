@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чайхана Вкус Востока — демо NFC SMART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080909;color:#f5f6f5;font-family:Arial}
+.container{width:min(100% - 28px,680px);margin:auto}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px;padding:24px 0}
+.brand span{color:#aeb8b0}
+.lang{display:flex;gap:8px;margin-bottom:16px}
+button{cursor:pointer}
+.lang button{padding:10px 16px;border:1px solid #292e2b;border-radius:30px;background:#151817;color:white}
+.lang button.active{background:white;color:#111}
+.hero,.card{background:#141616;border:1px solid #292e2b;border-radius:20px;padding:20px}
+.hero{background:linear-gradient(145deg,#1b1e1d,#111313)}
+h1{font-size:34px;overflow-wrap:anywhere}
+.description{white-space:pre-wrap;color:#c0c6c1;line-height:1.7}
+.logo{max-width:100px;max-height:100px;border-radius:16px}
+.cover{width:100%;max-height:260px;object-fit:cover;border-radius:14px}
+.category{display:inline-block;background:#292e2b;padding:9px 14px;border-radius:20px}
+.section{margin-top:24px}
+.section-title{font-size:16px;margin-bottom:13px}
+.muted{color:#a0a6a1;font-size:13px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link-disabled{opacity:.58;cursor:default;filter:saturate(.55)}
+.link{display:flex;align-items:center;gap:10px;padding:15px;background:#141616;border:1px solid #292e2b;border-radius:15px;color:white;text-decoration:none;overflow-wrap:anywhere}
+.field{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #292e2b;border-radius:12px;background:#0d1010;color:white;font-size:15px}
+.field-label{display:block;font-size:12px;color:#b8c0ba;font-weight:bold}
+.action{width:100%;padding:15px;border:0;border-radius:13px;background:white;color:#111;font-weight:bold;margin-top:10px}
+.whatsapp{background:#25D366;color:#06150b}
+#feedbackMessage{width:100%;min-height:100px;padding:13px;background:#0d1010;color:white;border:1px solid #292e2b;border-radius:12px}
+#stars span{font-size:35px;cursor:pointer}
+.footer{text-align:center;color:#7f8982;padding:35px 0}
+#status{color:#ffb8a8;text-align:center;overflow-wrap:anywhere}
+
+/* NFC SMART premium refresh */
+:root{color-scheme:dark;--bg:#090e0c;--panel:#111a15;--panel2:#17231b;--line:#293a2e;--green:#9bc58a;--green2:#c5e5b6;--text:#f2f6f0;--muted:#a5b3a7}
+body{background:radial-gradient(ellipse at 50% -10%,#1b3021 0%,#0b120e 42%,#080c0a 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.1px;min-height:100vh}
+.container{width:min(100% - 32px,720px);padding-bottom:24px}
+.brand{font-size:22px;letter-spacing:2.8px;padding:26px 2px 20px}
+.brand span{color:var(--green)}
+.lang{gap:9px;margin-bottom:18px}
+.lang button{min-width:54px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#111a15;color:#d8e5d8;font-weight:700;transition:.2s}
+.lang button.active{background:var(--green);border-color:var(--green);color:#0a130c;box-shadow:0 5px 18px #9bc58a30}
+.hero,.card{background:linear-gradient(145deg,#17221b,#101713);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 36px #0005}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";display:block;position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.7}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-1px;margin:16px 0 12px}
+#eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;margin-top:12px}
+.description{color:#c4d0c5;line-height:1.75;font-size:15px}
+.logo{max-width:92px;max-height:92px;border:1px solid #ffffff20;border-radius:22px;object-fit:cover}
+.cover{width:100%;max-height:280px;object-fit:cover;border-radius:18px;margin-top:14px}
+.category{background:#263b2c;border:1px solid #3d5a42;color:#c7e5bd;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:700}
+.section{margin-top:26px}
+.section-title{font-size:17px;font-weight:800;letter-spacing:.1px;margin:0 0 13px;color:#eaf2e8}
+.muted{color:var(--muted);line-height:1.6}
+.links{gap:11px}
+.link{min-width:0;background:linear-gradient(145deg,#17221b,#111914);border:1px solid var(--line);border-radius:16px;color:#e9f2e8;padding:16px;font-weight:650;transition:transform .18s,border-color .18s}
+.link:active{transform:scale(.98);border-color:var(--green)}
+.field,#feedbackMessage{background:#0b120e;border:1px solid #344639;border-radius:14px;color:var(--text);padding:15px;font:inherit;outline:none}
+.field:focus,#feedbackMessage:focus{border-color:var(--green);box-shadow:0 0 0 3px #9bc58a20}
+.field-label{color:#c1d0c2;font-size:12px;letter-spacing:.4px}
+.action{background:linear-gradient(135deg,#b6d9a5,#8dbb7d);color:#0c170e;border-radius:14px;padding:16px;font-size:14px;font-weight:800;letter-spacing:.2px;box-shadow:0 7px 18px #8dbb7d20;transition:transform .18s,filter .18s}
+.action:active{transform:scale(.985);filter:brightness(.95)}
+.action.whatsapp{background:linear-gradient(135deg,#45d483,#20b866);color:#062012}
+#stars span{color:#f2ca68}
+#status{color:#ffb7a8;margin-top:12px}
+.footer{color:#718276;font-size:12px;letter-spacing:2px}
+.quick-grid,.how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.quick-card,.how-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#17221b,#111914);color:var(--text);text-decoration:none}
+.quick-card .quick-icon{font-size:23px}
+.quick-card strong,.how-card strong{font-size:14px;line-height:1.35}
+.quick-card small,.how-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.how-card span{color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.5px}
+.how-section{margin-top:30px}
+@media(max-width:420px){.quick-grid,.how-grid{grid-template-columns:1fr 1fr}.quick-card,.how-card{padding:14px}}
+@media(max-width:420px){.container{width:min(100% - 24px,720px)}.hero,.card{padding:18px;border-radius:20px}.links{grid-template-columns:1fr}.brand{padding-top:20px}}
+
+
+/* Additional website builder themes */
+body.design-gold{background:radial-gradient(ellipse at 50% -10%,#3b2b16 0%,#17120d 45%,#0b0907 100%)}
+body.design-gold .hero,body.design-gold .card,body.design-gold .link,body.design-gold .quick-card,body.design-gold .how-card{background:linear-gradient(145deg,#2a2117,#17120e);border-color:#69502d}
+body.design-gold .category{background:#4b351b;border-color:#8d6b37;color:#f0d39a}
+body.design-gold .action{background:linear-gradient(135deg,#f0d39a,#bd914e);color:#201506}
+body.design-light{background:#f3f5f1;color:#1d2a20}
+body.design-light .brand,body.design-light h1,body.design-light .section-title{color:#203326}
+body.design-light .brand span{color:#557b59}
+body.design-light .hero,body.design-light .card,body.design-light .link,body.design-light .quick-card,body.design-light .how-card{background:#fff;color:#203326;border-color:#dce5dc;box-shadow:0 10px 28px #243b2410}
+body.design-light .description,body.design-light .muted,body.design-light .field-label{color:#526456}
+body.design-light .category{background:#e6f0e5;border-color:#c9ddc7;color:#315a37}
+body.design-light .field,body.design-light #feedbackMessage{background:#f8faf7;color:#203326;border-color:#d4dfd4}
+body.design-light .lang button{background:#fff;color:#203326;border-color:#d4dfd4}
+body.design-light .lang button.active{background:#426c48;color:#fff}
+body.design-light .footer{color:#718276}
+
+/* Дополнительные стили сайта */
+body.design-ocean{background:radial-gradient(ellipse at 50% -10%,#183b55 0%,#0b1722 45%,#070d13 100%)}
+body.design-ocean .hero,body.design-ocean .card,body.design-ocean .link,body.design-ocean .quick-card,body.design-ocean .how-card{background:linear-gradient(145deg,#142b3d,#0d1b28);border-color:#31536c;color:#edf6ff}
+body.design-ocean .category{background:#183d58;border-color:#39749a;color:#c5e8ff}
+body.design-ocean #eyebrow{color:#79c8f2}
+body.design-ocean .action{background:linear-gradient(135deg,#9bdcff,#4c9dc9);color:#071722}
+body.design-ocean .field,body.design-ocean #feedbackMessage{background:#091722;border-color:#31536c;color:#edf6ff}
+body.design-ocean .lang button{background:#102536;border-color:#31536c;color:#e6f4ff}
+body.design-ocean .lang button.active{background:#8bcdf1;color:#071722}
+body.design-rose{background:radial-gradient(ellipse at 50% -10%,#4a202c 0%,#1c1017 45%,#0b080b 100%)}
+body.design-rose .hero,body.design-rose .card,body.design-rose .link,body.design-rose .quick-card,body.design-rose .how-card{background:linear-gradient(145deg,#321923,#1c1017);border-color:#70404f;color:#fff0f3}
+body.design-rose .category{background:#542637;border-color:#96546a;color:#ffd6e1}
+body.design-rose #eyebrow{color:#e6a0b5}
+body.design-rose .action{background:linear-gradient(135deg,#f0b8c9,#bd718d);color:#250d17}
+body.design-rose .field,body.design-rose #feedbackMessage{background:#160c11;border-color:#70404f;color:#fff0f3}
+body.design-rose .lang button{background:#25131b;border-color:#70404f;color:#fff0f3}
+body.design-rose .lang button.active{background:#e6a0b5;color:#250d17}
+body.design-graphite{background:radial-gradient(ellipse at 50% -10%,#34383d 0%,#17191c 45%,#090a0b 100%)}
+body.design-graphite .hero,body.design-graphite .card,body.design-graphite .link,body.design-graphite .quick-card,body.design-graphite .how-card{background:linear-gradient(145deg,#25292d,#15181b);border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .category{background:#353b41;border-color:#666e76;color:#e1e6eb}
+body.design-graphite #eyebrow{color:#c2cbd3}
+body.design-graphite .action{background:linear-gradient(135deg,#e3e7eb,#aab2ba);color:#111518}
+body.design-graphite .field,body.design-graphite #feedbackMessage{background:#101316;border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .lang button{background:#202428;border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
+
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="brand">NFC <span>SMART</span></div>
+<div class="lang">
+<button id="btnru" onclick="setLang('ru')">RU</button>
+<button id="btnkg" onclick="setLang('kg')">KG</button>
+<button id="btnen" onclick="setLang('en')">EN</button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<img id="logo" class="logo" hidden>
+<img id="cover" class="cover" hidden>
+<div id="eyebrow">ИНФОРМАЦИЯ О КОМПАНИИ</div>
+<h1 id="name">Загрузка...</h1>
+<p class="description" id="description"></p>
+<div id="category" class="category" hidden></div>
+</section>
+
+<section id="quickSection" class="section" hidden>
+<h2 class="section-title">Быстрый доступ</h2>
+<div class="quick-grid" id="quickGrid"></div>
+</section>
+
+<section id="customSection" class="section" hidden>
+<div class="card">
+<img id="customSectionImage" class="cover" hidden>
+<h2 class="section-title" id="customSectionTitle"></h2>
+<p class="description" id="customSectionText"></p>
+</div>
+</section>
+
+<section id="wifiSection" class="section" hidden>
+<h2 class="section-title">📶 Wi-Fi</h2>
+<div class="card">
+<strong id="wifiName"></strong>
+<p id="wifiPassword" class="muted"></p>
+<button class="action" onclick="copyPassword()" id="copyButton">Скопировать пароль</button>
+</div>
+</section>
+
+<section id="linksSection" class="section" hidden>
+<h2 class="section-title" id="linksTitle">Google · WhatsApp · Instagram</h2>
+<div class="links" id="links"></div>
+</section>
+
+<section id="restaurantBooking" class="section" hidden>
+<h2 class="section-title">🍽️ Забронировать столик</h2>
+<div class="card">
+<label class="field-label">Ваше имя</label>
+<input class="field" id="restaurantName" placeholder="Как вас зовут?">
+<label class="field-label">Телефон</label>
+<input class="field" id="restaurantPhone" placeholder="+996..." type="tel">
+<label class="field-label">Дата</label>
+<input class="field" id="restaurantDate" type="date">
+<label class="field-label">Время</label>
+<input class="field" id="restaurantTime" type="time">
+<label class="field-label">Количество гостей</label>
+<select class="field" id="restaurantGuests">
+<option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+</select>
+<label class="field-label">Комментарий</label>
+<input class="field" id="restaurantComment" placeholder="Пожелания">
+<button class="action whatsapp" onclick="sendRestaurantBooking()">Забронировать через WhatsApp</button>
+<p class="muted">Бронь подтвердит владелец.</p>
+</div>
+</section>
+
+<section id="barberBooking" class="section" hidden>
+<h2 class="section-title">💈 Записаться на услугу</h2>
+<div class="card">
+<label class="field-label">Услуга</label>
+<select class="field" id="barberService">
+<option>Мужская стрижка</option><option>Стрижка машинкой</option><option>Оформление бороды</option><option>Стрижка + борода</option><option>Детская стрижка</option><option>Другая услуга</option>
+</select>
+<label class="field-label">Мастер</label>
+<input class="field" id="barberMaster" placeholder="Имя мастера">
+<label class="field-label">Ваше имя</label>
+<input class="field" id="barberName" placeholder="Ваше имя">
+<label class="field-label">Телефон</label>
+<input class="field" id="barberPhone" placeholder="+996..." type="tel">
+<label class="field-label">Дата</label>
+<input class="field" id="barberDate" type="date">
+<label class="field-label">Время</label>
+<input class="field" id="barberTime" type="time">
+<button class="action whatsapp" onclick="sendBarberBooking()">Записаться через WhatsApp</button>
+<p class="muted">Время подтвердит мастер.</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">⭐ Оцените наше заведение</h2>
+<div class="card">
+<p class="muted" style="text-align:center">Нам важно ваше мнение</p>
+<div id="stars" style="display:flex;justify-content:center;gap:10px">
+<span onclick="chooseRating(1)">☆</span>
+<span onclick="chooseRating(2)">☆</span>
+<span onclick="chooseRating(3)">☆</span>
+<span onclick="chooseRating(4)">☆</span>
+<span onclick="chooseRating(5)">☆</span>
+</div>
+<div id="ratingForm" hidden>
+<textarea id="feedbackMessage" placeholder="Ваше замечание..."></textarea>
+<button class="action" onclick="sendFeedback()">Отправить отзыв</button>
+</div>
+<p id="ratingMessage" style="text-align:center"></p>
+</div>
+</section>
+
+<section id="addressSection" class="section" hidden>
+<h2 class="section-title">📍 Адрес</h2>
+<div class="card" id="address"></div>
+</section>
+
+<section id="reviewsSection" class="section" hidden>
+<h2 class="section-title">⭐ Отзывы</h2>
+<a class="link" id="reviews" target="_blank" rel="noopener">Посмотреть отзывы ↗</a>
+</section>
+
+<section class="section">
+<button class="action" onclick="sharePage()">↗ Поделиться страницей</button>
+</section>
+</main>
+<div id="status"></div>
+<footer class="footer">NFC SMART</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const client=window.supabase.createClient(
+"https://pyeydqohexospkzzehtz.supabase.co",
+"sb_publishable_X_pgMWZNfTyELx6z-Y4f1Q_3qwj6FEc"
+);
+const demoBusinessId="797bc6ec-0df3-4198-bb06-90c1456efc69";
+const requestedSlug=new URLSearchParams(location.search).get("slug");
+let loadedBusiness=null,wifiPass="",selectedRating=0,activeLang="ru";
+
+const T={
+ru:{top:"ИНФОРМАЦИЯ О КОМПАНИИ",copy:"Скопировать пароль",pass:"Пароль:",none:"Пароль не указан",copied:"Пароль скопирован!",error:"Не удалось загрузить компанию",labels:["Меню и услуги","Позвонить","Instagram","WhatsApp","Google Maps"]},
+kg:{top:"КОМПАНИЯ ЖӨНҮНӨ МААЛЫМАТ",copy:"Сырсөздү көчүрүү",pass:"Сырсөз:",none:"Сырсөз көрсөтүлгөн эмес",copied:"Сырсөз көчүрүлдү!",error:"Компания жүктөлгөн жок",labels:["Меню жана кызматтар","Чалуу","Instagram","WhatsApp","Google Maps"]},
+en:{top:"BUSINESS INFORMATION",copy:"Copy password",pass:"Password:",none:"No password",copied:"Password copied!",error:"Could not load business",labels:["Menu & services","Call","Instagram","WhatsApp","Google Maps"]}
+};
+
+function setLang(lang){
+activeLang=lang;
+document.documentElement.lang=lang;
+["ru","kg","en"].forEach(x=>document.getElementById("btn"+x).classList.toggle("active",x===lang));
+document.getElementById("eyebrow").textContent=T[lang].top;
+document.getElementById("copyButton").textContent=T[lang].copy;
+if(loadedBusiness)renderBusiness(loadedBusiness);
+}
+
+function show(id,yes){document.getElementById(id).hidden=!yes}
+function addLink(label,url,icon){
+const a=document.createElement(url?"a":"div");
+a.className="link"+(url?"":" link-disabled");
+if(url){a.href=url;a.target="_blank";a.rel="noopener";a.textContent=icon+" "+label+" ↗";}
+else{a.setAttribute("aria-disabled","true");a.textContent=icon+" "+label;}
+document.getElementById("links").appendChild(a);
+}
+function waNumber(raw){
+let s=String(raw||"").trim();
+if(s.startsWith("http")){
+try{const u=new URL(s);return (u.pathname.replace(/\D/g,"")||u.searchParams.get("phone")||"").replace(/\D/g,"")}catch(e){}
+}
+return s.replace(/\D/g,"");
+}
+function openWhatsApp(message){
+const n=waNumber(loadedBusiness?.whatsapp);
+if(!n){alert("Владелец не указал WhatsApp.");return}
+window.open("https://wa.me/"+n+"?text="+encodeURIComponent(message),"_blank");
+}
+function sendRestaurantBooking(){
+const v=id=>document.getElementById(id).value.trim();
+if(!v("restaurantName")||!v("restaurantPhone")||!v("restaurantDate")||!v("restaurantTime")){alert("Заполните имя, телефон, дату и время.");return}
+openWhatsApp("Здравствуйте! Хочу забронировать столик.\nЗаведение: "+loadedBusiness.name+"\nИмя: "+v("restaurantName")+"\nТелефон: "+v("restaurantPhone")+"\nДата: "+v("restaurantDate")+"\nВремя: "+v("restaurantTime")+"\nГостей: "+v("restaurantGuests")+"\nКомментарий: "+v("restaurantComment"));
+}
+function sendBarberBooking(){
+const v=id=>document.getElementById(id).value.trim();
+if(!v("barberName")||!v("barberPhone")||!v("barberDate")||!v("barberTime")){alert("Заполните имя, телефон, дату и время.");return}
+openWhatsApp("Здравствуйте! Хочу записаться.\nБарбершоп: "+loadedBusiness.name+"\nУслуга: "+v("barberService")+"\nМастер: "+v("barberMaster")+"\nИмя: "+v("barberName")+"\nТелефон: "+v("barberPhone")+"\nДата: "+v("barberDate")+"\nВремя: "+v("barberTime"));
+}
+
+function renderBusiness(d){
+loadedBusiness=d;
+const designs=["forest","gold","light","ocean","rose","graphite"];
+const design=designs.includes(d.page_design)?d.page_design:"forest";
+document.body.classList.remove("design-gold","design-light","design-ocean","design-rose","design-graphite");
+if(design!=="forest")document.body.classList.add("design-"+design);
+const custom=Array.isArray(d.page_sections)?d.page_sections.find(x=>x&&x.type==="custom"&&x.title):null;
+show("customSection",!!custom);
+if(custom){
+document.getElementById("customSectionTitle").textContent=custom.title||"";
+document.getElementById("customSectionText").textContent=custom.text||"";
+const ci=document.getElementById("customSectionImage");
+ci.hidden=!custom.image_url;
+if(custom.image_url)ci.src=custom.image_url;
+}
+document.getElementById("name").textContent=d.name||"";
+document.getElementById("description").textContent=d.description||"";
+document.title=(d.name||"Компания")+" — NFC SMART";
+for(const [id,url] of [["logo",d.logo_url],["cover",d.cover_url]]){
+const el=document.getElementById(id);
+el.hidden=!url;
+if(url)el.src=url;
+}
+const quickGrid=document.getElementById("quickGrid");
+quickGrid.innerHTML="";
+const quickItems=[];
+if(/ресторан|кафе|restaurant|cafe|бистро/.test(String(d.category||"").toLowerCase()))quickItems.push(["🍽️","Забронировать столик","Перейти к записи","#restaurantBooking"]);
+if(/барбер|barber|парикмах|салон красоты|beauty salon/.test(String(d.category||"").toLowerCase()))quickItems.push(["💈","Записаться","Выбрать удобное время","#barberBooking"]);
+if(d.wifi_name||d.wifi_password)quickItems.push(["📶","Wi-Fi","Данные для подключения","#wifiSection"]);
+if(d.phone||d.instagram||d.whatsapp||d.maps_url||d.menu_url)quickItems.push(["☎️","Контакты и ссылки","Связаться с заведением","#linksSection"]);
+if(d.address||d.maps_url||d.two_gis_url)quickItems.push(["📍","Как нас найти","Посмотреть адрес и маршрут","#addressSection"]);
+quickItems.forEach(([ico,title,sub,target])=>{
+const a=document.createElement("a");a.className="quick-card";a.href=target;
+a.innerHTML='<span class="quick-icon">'+ico+'</span><strong>'+title+'</strong><small>'+sub+'</small>';
+a.addEventListener("click",e=>{const el=document.querySelector(target);if(!el||el.hidden){e.preventDefault();return}setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),0)});
+quickGrid.appendChild(a);
+});
+show("quickSection",quickItems.length>0);
+
+const cat=String(d.category||"").toLowerCase();
+const category=document.getElementById("category");
+category.textContent=d.category||"";
+show("category",!!d.category);
+
+show("restaurantBooking",/ресторан|кафе|restaurant|cafe|бистро/.test(cat));
+show("barberBooking",/барбер|barber|парикмах|салон красоты|beauty salon/.test(cat));
+
+wifiPass=d.wifi_password||"";
+show("wifiSection",!!(d.wifi_name||wifiPass));
+document.getElementById("wifiName").textContent=d.wifi_name||"Wi-Fi";
+document.getElementById("wifiPassword").textContent=wifiPass?T[activeLang].pass+" "+wifiPass:T[activeLang].none;
+
+const links=document.getElementById("links");
+links.innerHTML="";
+const instagram=d.instagram?(d.instagram.startsWith("http")?d.instagram:"https://instagram.com/"+d.instagram.replace("@","")):null;
+const whatsapp=d.whatsapp?(d.whatsapp.startsWith("http")?d.whatsapp:"https://wa.me/"+waNumber(d.whatsapp)):null;
+const items=[
+["Меню",d.menu_url,"📋"],
+["Телефон",d.phone?"tel:"+d.phone:null,"📞"],
+["Instagram",instagram,"📷"],
+["WhatsApp",whatsapp,"🟢"],
+["Google Карты",d.maps_url,"📍"]
+];
+items.forEach(x=>addLink(x[0],x[1],x[2]));
+show("linksSection",true);
+
+show("addressSection",!!(d.address||d.two_gis_url));
+const addressBox=document.getElementById("address");
+addressBox.textContent=d.address||"";
+if(d.two_gis_url){const mapLink=document.createElement("a");mapLink.className="link";mapLink.href=d.two_gis_url;mapLink.target="_blank";mapLink.rel="noopener";mapLink.textContent="📍 Открыть в 2ГИС ↗";addressBox.appendChild(mapLink)}
+const reviews=d.reviews_url;
+document.getElementById("reviews").href=reviews||"#";
+show("reviewsSection",!!reviews);
+}
+
+async function load(){
+const demoData={
+id:demoBusinessId,
+name:"Чайхана «Вкус Востока»",
+slug:"vkus-vostoka-demo",
+category:"Чайхана",
+description:"Чайхана «Вкус Востока» — место с восточной кухней в центре Бишкека. В справочниках среди блюд упоминаются лагман, манты, мясные блюда и супы.",
+page_design:"rose",
+page_sections:[],
+logo_url:null,
+cover_url:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+wifi_name:null,wifi_password:null,menu_url:null,phone:"+996703909999",instagram:"vkus_vostoka_chaihana",whatsapp:null,maps_url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Чайхана Вкус Востока, Киевская 130, Бишкек"),
+two_gis_url:"https://2gis.kg/bishkek/search/"+encodeURIComponent("Вкус Востока, Киевская 130"),
+address:"Бишкек, ул. Киевская, 130, 2 этаж",reviews_url:null
+};
+renderBusiness(demoData);
+document.getElementById("status").textContent="Демо NFC SMART. Телефон и Instagram взяты из открытых справочников. WhatsApp и меню пока не подтверждены — их можно подключить после согласования с заведением.";
+}
+async function copyPassword(){
+if(!wifiPass){alert(T[activeLang].none);return}
+try{await navigator.clipboard.writeText(wifiPass);alert(T[activeLang].copied)}
+catch(e){prompt(T[activeLang].pass,wifiPass)}
+}
+async function sharePage(){
+try{
+if(navigator.share)await navigator.share({title:document.title,url:location.href});
+else{await navigator.clipboard.writeText(location.href);alert("Ссылка скопирована!")}
+}catch(e){if(e.name!=="AbortError")prompt("Скопируйте ссылку:",location.href)}
+}
+function chooseRating(r){
+selectedRating=r;
+document.querySelectorAll("#stars span").forEach((s,i)=>{s.textContent=i<r?"★":"☆";s.style.color=i<r?"#c49a40":"#777"});
+const msg=document.getElementById("ratingMessage");
+msg.textContent="";
+if(r<=3){show("ratingForm",true);return}
+show("ratingForm",false);
+const url=loadedBusiness?.two_gis_url||loadedBusiness?.reviews_url;
+if(url){msg.textContent="Спасибо! Открываем отзывы...";setTimeout(()=>location.href=url,700)}
+else msg.textContent="Спасибо за оценку!";
+}
+async function sendFeedback(){
+const message=document.getElementById("feedbackMessage").value.trim();
+const msg=document.getElementById("ratingMessage");
+if(selectedRating<1||selectedRating>3){msg.textContent="Выберите оценку от 1 до 3 звёзд.";return}
+if(message.length<2){msg.textContent="Напишите замечание.";return}
+if(!loadedBusiness?.id){msg.textContent="Не удалось определить заведение.";return}
+msg.textContent="Отправка...";
+try{
+const {error}=await client.from("feedback").insert({
+business_id:loadedBusiness.id,
+rating:selectedRating,
+message:message,
+status:"new"
+});
+if(error)throw error;
+msg.textContent="Спасибо! Ваш отзыв отправлен владельцу.";
+document.getElementById("feedbackMessage").value="";
+show("ratingForm",false);
+}catch(e){
+msg.textContent="Ошибка отправки. Попробуйте ещё раз.";
+console.error(e);
+}
+}
+
+setLang("ru");
+const today=new Date();
+const minDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById("restaurantDate").min=minDate;
+document.getElementById("barberDate").min=minDate;
+load();
+</script>
+</body>
+</html>
