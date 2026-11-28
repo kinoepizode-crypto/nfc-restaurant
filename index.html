@@ -82,13 +82,13 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-1px;margin:16
 
 /* Additional website builder themes */
 body.design-gold{background:radial-gradient(ellipse at 50% -10%,#3b2b16 0%,#17120d 45%,#0b0907 100%)}
-body.design-gold .hero,body.design-gold .card,body.design-gold .link{background:linear-gradient(145deg,#2a2117,#17120e);border-color:#69502d}
+body.design-gold .hero,body.design-gold .card,body.design-gold .link,body.design-gold .quick-card,body.design-gold .how-card{background:linear-gradient(145deg,#2a2117,#17120e);border-color:#69502d}
 body.design-gold .category{background:#4b351b;border-color:#8d6b37;color:#f0d39a}
 body.design-gold .action{background:linear-gradient(135deg,#f0d39a,#bd914e);color:#201506}
 body.design-light{background:#f3f5f1;color:#1d2a20}
 body.design-light .brand,body.design-light h1,body.design-light .section-title{color:#203326}
 body.design-light .brand span{color:#557b59}
-body.design-light .hero,body.design-light .card,body.design-light .link{background:#fff;color:#203326;border-color:#dce5dc;box-shadow:0 10px 28px #243b2410}
+body.design-light .hero,body.design-light .card,body.design-light .link,body.design-light .quick-card,body.design-light .how-card{background:#fff;color:#203326;border-color:#dce5dc;box-shadow:0 10px 28px #243b2410}
 body.design-light .description,body.design-light .muted,body.design-light .field-label{color:#526456}
 body.design-light .category{background:#e6f0e5;border-color:#c9ddc7;color:#315a37}
 body.design-light .field,body.design-light #feedbackMessage{background:#f8faf7;color:#203326;border-color:#d4dfd4}
@@ -98,7 +98,7 @@ body.design-light .footer{color:#718276}
 
 /* Дополнительные стили сайта */
 body.design-ocean{background:radial-gradient(ellipse at 50% -10%,#183b55 0%,#0b1722 45%,#070d13 100%)}
-body.design-ocean .hero,body.design-ocean .card,body.design-ocean .link{background:linear-gradient(145deg,#142b3d,#0d1b28);border-color:#31536c;color:#edf6ff}
+body.design-ocean .hero,body.design-ocean .card,body.design-ocean .link,body.design-ocean .quick-card,body.design-ocean .how-card{background:linear-gradient(145deg,#142b3d,#0d1b28);border-color:#31536c;color:#edf6ff}
 body.design-ocean .category{background:#183d58;border-color:#39749a;color:#c5e8ff}
 body.design-ocean #eyebrow{color:#79c8f2}
 body.design-ocean .action{background:linear-gradient(135deg,#9bdcff,#4c9dc9);color:#071722}
@@ -106,7 +106,7 @@ body.design-ocean .field,body.design-ocean #feedbackMessage{background:#091722;b
 body.design-ocean .lang button{background:#102536;border-color:#31536c;color:#e6f4ff}
 body.design-ocean .lang button.active{background:#8bcdf1;color:#071722}
 body.design-rose{background:radial-gradient(ellipse at 50% -10%,#4a202c 0%,#1c1017 45%,#0b080b 100%)}
-body.design-rose .hero,body.design-rose .card,body.design-rose .link{background:linear-gradient(145deg,#321923,#1c1017);border-color:#70404f;color:#fff0f3}
+body.design-rose .hero,body.design-rose .card,body.design-rose .link,body.design-rose .quick-card,body.design-rose .how-card{background:linear-gradient(145deg,#321923,#1c1017);border-color:#70404f;color:#fff0f3}
 body.design-rose .category{background:#542637;border-color:#96546a;color:#ffd6e1}
 body.design-rose #eyebrow{color:#e6a0b5}
 body.design-rose .action{background:linear-gradient(135deg,#f0b8c9,#bd718d);color:#250d17}
@@ -114,7 +114,7 @@ body.design-rose .field,body.design-rose #feedbackMessage{background:#160c11;bor
 body.design-rose .lang button{background:#25131b;border-color:#70404f;color:#fff0f3}
 body.design-rose .lang button.active{background:#e6a0b5;color:#250d17}
 body.design-graphite{background:radial-gradient(ellipse at 50% -10%,#34383d 0%,#17191c 45%,#090a0b 100%)}
-body.design-graphite .hero,body.design-graphite .card,body.design-graphite .link{background:linear-gradient(145deg,#25292d,#15181b);border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .hero,body.design-graphite .card,body.design-graphite .link,body.design-graphite .quick-card,body.design-graphite .how-card{background:linear-gradient(145deg,#25292d,#15181b);border-color:#4a5056;color:#f1f3f4}
 body.design-graphite .category{background:#353b41;border-color:#666e76;color:#e1e6eb}
 body.design-graphite #eyebrow{color:#c2cbd3}
 body.design-graphite .action{background:linear-gradient(135deg,#e3e7eb,#aab2ba);color:#111518}
@@ -384,8 +384,10 @@ const items=[
 items.forEach(x=>addLink(x[0],x[1],x[2]));
 show("linksSection",links.children.length>0);
 
-document.getElementById("address").textContent=d.address||"";
-show("addressSection",!!d.address);
+show("addressSection",!!(d.address||d.two_gis_url));
+const addressBox=document.getElementById("address");
+addressBox.textContent=d.address||"";
+if(d.two_gis_url){const mapLink=document.createElement("a");mapLink.className="link";mapLink.href=d.two_gis_url;mapLink.target="_blank";mapLink.rel="noopener";mapLink.textContent="📍 Открыть в 2ГИС ↗";addressBox.appendChild(mapLink)}
 const reviews=d.reviews_url;
 document.getElementById("reviews").href=reviews||"#";
 show("reviewsSection",!!reviews);
