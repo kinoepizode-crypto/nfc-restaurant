@@ -146,11 +146,6 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 <div id="category" class="category" hidden></div>
 </section>
 
-<section id="quickSection" class="section" hidden>
-<h2 class="section-title">Быстрый доступ</h2>
-<div class="quick-grid" id="quickGrid"></div>
-</section>
-
 <section id="customSection" class="section" hidden>
 <div class="card">
 <img id="customSectionImage" class="cover" hidden>
@@ -333,22 +328,6 @@ const el=document.getElementById(id);
 el.hidden=!url;
 if(url)el.src=url;
 }
-const quickGrid=document.getElementById("quickGrid");
-quickGrid.innerHTML="";
-const quickItems=[];
-if(/ресторан|кафе|restaurant|cafe|бистро/.test(String(d.category||"").toLowerCase()))quickItems.push(["🍽️","Забронировать столик","Перейти к записи","#restaurantBooking"]);
-if(/барбер|barber|парикмах|салон красоты|beauty salon/.test(String(d.category||"").toLowerCase()))quickItems.push(["💈","Записаться","Выбрать удобное время","#barberBooking"]);
-if(d.wifi_name||d.wifi_password)quickItems.push(["📶","Wi-Fi","Данные для подключения","#wifiSection"]);
-if(d.phone||d.instagram||d.whatsapp||d.maps_url||d.menu_url)quickItems.push(["☎️","Контакты и ссылки","Связаться с заведением","#linksSection"]);
-if(d.address||d.maps_url||d.two_gis_url)quickItems.push(["📍","Как нас найти","Посмотреть адрес и маршрут","#addressSection"]);
-quickItems.forEach(([ico,title,sub,target])=>{
-const a=document.createElement("a");a.className="quick-card";a.href=target;
-a.innerHTML='<span class="quick-icon">'+ico+'</span><strong>'+title+'</strong><small>'+sub+'</small>';
-a.addEventListener("click",e=>{const el=document.querySelector(target);if(!el||el.hidden){e.preventDefault();return}setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),0)});
-quickGrid.appendChild(a);
-});
-show("quickSection",quickItems.length>0);
-
 const cat=String(d.category||"").toLowerCase();
 const category=document.getElementById("category");
 category.textContent=d.category||"";
