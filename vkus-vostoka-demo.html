@@ -352,8 +352,8 @@ const items=[
 ["WhatsApp",whatsapp,"🟢"],
 ["Google Карты",d.maps_url,"📍"]
 ];
-items.forEach(x=>addLink(x[0],x[1],x[2]));
-show("linksSection",true);
+items.filter(x=>!!x[1]).forEach(x=>addLink(x[0],x[1],x[2]));
+show("linksSection",items.some(x=>!!x[1]));
 
 show("addressSection",!!(d.address||d.two_gis_url));
 const addressBox=document.getElementById("address");
