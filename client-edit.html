@@ -34,8 +34,8 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 <body>
 <div class="container">
 <div class="brand"><div class="brand-name">NFC SMART <span>•</span></div><div class="brand-tag">ЛИЧНЫЙ КАБИНЕТ</div></div>
-<div class="card hero"><div class="eyebrow">Управление бизнесом</div><h1>Кабинет владельца</h1><p>Обновляйте информацию, фотографии и настройки своей NFC-страницы.</p></div>
-<div class="card" id="login"><h2>Вход по личному коду</h2><p>Введите код редактирования, который вам передал партнёр NFC SMART.</p><label for="code">Ваш код доступа</label><input id="code" placeholder="Введите личный код" autocomplete="one-time-code"><button onclick="load()">Открыть кабинет</button><div id="loginStatus" class="status"></div></div>
+<div class="card hero"><h1>Кабинет владельца</h1></div>
+<div class="card" id="login"><h2>Вход по личному коду</h2><label for="code">Ваш код доступа</label><input id="code" placeholder="Введите личный код" autocomplete="one-time-code"><button onclick="load()">Открыть кабинет</button><div id="loginStatus" class="status"></div></div>
 <div id="editor">
 <div class="card"><div class="eyebrow">01 · Информация</div><h2>Основная информация</h2>
 <label>Название бизнеса</label><input id="name" placeholder="Название компании">
@@ -49,7 +49,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 <label>Обложка</label>
 <label class="file-pick">🖼️ Выбрать обложку из галереи<input id="coverFile" type="file" accept="image/*"></label>
 <img id="coverPreview" class="preview" hidden alt="Предпросмотр обложки">
-<p class="form-note">Выберите фотографии прямо из галереи телефона. Ссылки вставлять не нужно.</p>
+
 </div>
 <div class="card"><div class="eyebrow">03 · Wi-Fi</div><h2>Wi-Fi заведения</h2>
 <label>Название сети Wi-Fi</label><input id="wifi_name" placeholder="Например: Coffee_WiFi">
@@ -67,7 +67,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 </div>
 <div class="card"><div class="eyebrow">05 · Оформление</div><h2>Дизайн сайта</h2>
 <label>Стиль оформления</label><select id="page_design"><option value="forest">Современный зелёный</option><option value="gold">Премиальный золотой</option><option value="light">Светлый минимализм</option><option value="ocean">Морской синий</option><option value="rose">Бордовый премиум</option><option value="graphite">Графитовый минимализм</option></select>
-<p class="form-note">Выбранный стиль будет применён к публичной странице бизнеса.</p>
+
 </div>
 <div class="card"><div class="eyebrow">06 · Дополнительно</div><h2>Дополнительный раздел</h2>
 <label>Название раздела</label><input id="custom_section_title" placeholder="Например: О нас">
@@ -76,16 +76,16 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 </div>
 <div class="card"><div class="eyebrow">07 · QR-код</div><h2>QR-код на странице</h2>
 <label>Показывать QR-код посетителям?</label><select id="qr_enabled"><option value="true">Да, показывать</option><option value="false">Нет, скрыть</option></select>
-<p class="form-note">QR-код ведёт на публичную страницу вашего заведения.</p>
+
 </div>
 <div class="card"><div class="eyebrow">08 · Обратная связь</div><h2>📩 Жалобы клиентов</h2>
-<p class="form-note">Здесь отображаются сообщения посетителей с оценкой от 1 до 3 звёзд.</p>
+
 <button class="secondary" onclick="loadFeedback()">Обновить жалобы</button>
 <div id="feedbackList" class="feedback-list">Загрузка жалоб...</div>
 </div>
 <div class="card"><button id="saveButton" onclick="save()">Сохранить все изменения</button><button class="secondary" onclick="openPage()">Открыть мою NFC-страницу</button><button class="secondary" onclick="logout()">Выйти из кабинета</button><div id="status" class="status"></div></div>
 </div>
-<div class="footer">NFC SMART · BUSINESS</div>
+
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
