@@ -422,13 +422,22 @@ msg.textContent="";
 if(r<=3){show("ratingForm",true);return}
 show("ratingForm",false);
 const rawUrl=String(loadedBusiness?.two_gis_url||"").trim();
+let targetUrl="";
 if(rawUrl){
-  const url=/^https?:\/\//i.test(rawUrl)?rawUrl:"https://"+rawUrl.replace(/^\/\//,"");
-  msg.textContent="Спасибо! Открываем профиль 2ГИС...";
-  window.location.assign(url);
-}else{
-  msg.textContent="Спасибо за оценку! Ссылка на профиль 2ГИС пока не добавлена.";
+  try{
+    const candidate=/^https?:\/\//i.test(rawUrl)?rawUrl:"https://"+rawUrl.replace(/^\/\//,"");
+    const parsed=new URL(candidate);
+    const host=parsed.hostname.toLowerCase();
+    if(host.includes("2gis") && !host.startsWith("xn--")) targetUrl=parsed.href;
+  }catch(e){}
 }
+if(!targetUrl){
+  targetUrl="https://2gis.kg/search/"+encodeURIComponent(loadedBusiness?.name||"");
+  msg.textContent="Спасибо! Ищем заведение в 2ГИС...";
+}else{
+  msg.textContent="Спасибо! Открываем профиль 2ГИС...";
+}
+window.location.assign(targetUrl);
 }
 async function sendFeedback(){
 const message=document.getElementById("feedbackMessage").value.trim();
