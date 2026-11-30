@@ -26,6 +26,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 .status{white-space:pre-wrap;color:#b9dfaa;padding:10px 4px;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
 #editor{display:none}.form-note{font-size:12px;color:var(--muted);margin-top:2px}
 .file-pick{display:block;width:100%;padding:14px;margin:8px 0 12px;border:1px dashed #55705a;border-radius:13px;background:#101913;color:#dcebd8;text-align:center;font-weight:800;cursor:pointer}.file-pick input{display:none}.preview{display:block;max-width:100%;max-height:190px;object-fit:contain;border-radius:15px;border:1px solid var(--line);margin:7px 0 13px;background:#0b120e}
+.feedback-item{border:1px solid var(--line);background:#0d1510;border-radius:14px;padding:14px;margin:10px 0}.feedback-stars{color:#e9c46a;font-size:18px}.feedback-meta{font-size:11px;color:var(--muted)}.feedback-message{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);line-height:1.5}.feedback-status{font-size:12px;color:var(--green);font-weight:700}.feedback-list button{margin-top:8px}
 .footer{text-align:center;color:#718174;font-size:11px;letter-spacing:1.5px;padding:8px 0 18px}
 @media(max-width:420px){body{padding:12px 10px 28px}.card{padding:17px;border-radius:19px}.hero{padding:21px 18px}.brand{padding-bottom:14px}}
 </style>
@@ -77,6 +78,11 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 <label>Показывать QR-код посетителям?</label><select id="qr_enabled"><option value="true">Да, показывать</option><option value="false">Нет, скрыть</option></select>
 <p class="form-note">QR-код ведёт на публичную страницу вашего заведения.</p>
 </div>
+<div class="card"><div class="eyebrow">08 · Обратная связь</div><h2>📩 Жалобы клиентов</h2>
+<p class="form-note">Здесь отображаются сообщения посетителей с оценкой от 1 до 3 звёзд.</p>
+<button class="secondary" onclick="loadFeedback()">Обновить жалобы</button>
+<div id="feedbackList" class="feedback-list">Загрузка жалоб...</div>
+</div>
 <div class="card"><button id="saveButton" onclick="save()">Сохранить все изменения</button><button class="secondary" onclick="openPage()">Открыть мою NFC-страницу</button><button class="secondary" onclick="logout()">Выйти из кабинета</button><div id="status" class="status"></div></div>
 </div>
 <div class="footer">NFC SMART · BUSINESS</div>
@@ -105,7 +111,7 @@ async function load(){
   $("custom_section_image").value=custom.image_url||"";
   $("qr_enabled").value=(!qr||qr.enabled!==false)?"true":"false";
   if(data.logo_url){$("logoPreview").src=data.logo_url;$("logoPreview").hidden=false}else{$("logoPreview").hidden=true}if(data.cover_url){$("coverPreview").src=data.cover_url;$("coverPreview").hidden=false}else{$("coverPreview").hidden=true}
-  $("login").style.display="none";$("editor").style.display="block";msg("status","Настройки загружены.");
+  $("login").style.display="none";$("editor").style.display="block";msg("status","Настройки загружены.");loadFeedback();
  }catch(e){msg("loginStatus","Ошибка: "+e.message)}
 }
 
@@ -150,6 +156,39 @@ async function save(){
   msg("status","Изменения успешно сохранены! Откройте NFC-страницу и проверьте.");
  }catch(e){msg("status","Ошибка сохранения: "+e.message)}
  finally{busy=false;$("saveButton").disabled=false}
+}
+async function loadFeedback(){
+ const box=$("feedbackList");
+ if(!editCode){box.textContent="Сначала войдите в кабинет.";return}
+ box.textContent="Загрузка жалоб...";
+ try{
+  const {data,error}=await db.rpc("nfc_client_get_feedback",{p_code:editCode});
+  if(error)throw error;
+  const items=Array.isArray(data)?data:[];
+  if(!items.length){box.textContent="Жалоб пока нет.";return}
+  box.innerHTML="";
+  items.forEach(item=>{
+   const card=document.createElement("div");card.className="feedback-item";
+   const stars=document.createElement("div");stars.className="feedback-stars";stars.textContent="⭐".repeat(Number(item.rating)||0);
+   const message=document.createElement("p");message.className="feedback-message";message.textContent=item.message||"Без текста";
+   const date=document.createElement("p");date.className="feedback-meta";date.textContent=item.created_at?new Date(item.created_at).toLocaleString("ru-RU"):"Дата не указана";
+   const status=document.createElement("p");status.className="feedback-status";status.textContent=item.status==="processed"?"✓ Обработано":"Новая жалоба";
+   card.append(stars,message,date,status);
+   if(item.status!=="processed"){
+    const btn=document.createElement("button");btn.className="secondary";btn.textContent="Отметить обработанной";
+    btn.onclick=()=>markFeedbackProcessed(item.id,btn);card.appendChild(btn);
+   }
+   box.appendChild(card);
+  });
+ }catch(e){box.textContent="Не удалось загрузить жалобы: "+e.message}
+}
+async function markFeedbackProcessed(id,button){
+ button.disabled=true;button.textContent="Обновляю...";
+ try{
+  const {error}=await db.rpc("nfc_client_mark_feedback_processed",{p_code:editCode,p_feedback_id:String(id)});
+  if(error)throw error;
+  await loadFeedback();
+ }catch(e){button.disabled=false;button.textContent="Отметить обработанной";msg("status","Ошибка: "+e.message)}
 }
 function openPage(){if(!business||!business.slug){msg("status","Не удалось определить ссылку страницы.");return}window.open(location.origin+"/?slug="+encodeURIComponent(business.slug),"_blank","noopener")}
 function logout(){editCode="";business=null;$("editor").style.display="none";$("login").style.display="block";$("code").value="";msg("loginStatus","Вы вышли из кабинета.")}
