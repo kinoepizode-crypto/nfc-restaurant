@@ -1,0 +1,13 @@
+create extension if not exists pgcrypto;
+create table if not exists public.nfc_studio_admin (id integer primary key default 1 check (id=1),secret_hash text not null);
+alter table public.nfc_studio_admin enable row level security; revoke all on public.nfc_studio_admin from anon,authenticated;
+-- Replace ADMIN_SECRET_HERE with your private password before running.
+insert into public.nfc_studio_admin(id,secret_hash) values(1,encode(digest('ADMIN_SECRET_HERE','sha256'),'hex')) on conflict(id) do update set secret_hash=excluded.secret_hash;
+create or replace function public.nfc_admin_auth(p_secret text) returns boolean language sql security definer set search_path=public as $$ select exists(select 1 from public.nfc_studio_admin where secret_hash=encode(digest(p_secret,'sha256'),'hex')); $$;
+revoke all on function public.nfc_admin_auth(text) from public; grant execute on function public.nfc_admin_auth(text) to anon,authenticated;
+create or replace function public.nfc_admin_list(p_secret text) returns table(id bigint,code text,partner_name text,active boolean,created_at timestamptz) language plpgsql security definer set search_path=public as $$ begin if not public.nfc_admin_auth(p_secret) then raise exception 'Unauthorized'; end if; return query select c.id,c.code,c.partner_name,c.active,c.created_at from public.nfc_partner_codes c order by c.created_at desc; end $$;
+revoke all on function public.nfc_admin_list(text) from public; grant execute on function public.nfc_admin_list(text) to anon,authenticated;
+create or replace function public.nfc_admin_create(p_secret text,p_code text,p_name text) returns boolean language plpgsql security definer set search_path=public as $$ begin if not public.nfc_admin_auth(p_secret) then raise exception 'Unauthorized'; end if; insert into public.nfc_partner_codes(code,partner_name) values(upper(trim(p_code)),trim(p_name)); return true; end $$;
+revoke all on function public.nfc_admin_create(text,text,text) from public; grant execute on function public.nfc_admin_create(text,text,text) to anon,authenticated;
+create or replace function public.nfc_admin_toggle(p_secret text,p_id bigint,p_active boolean) returns boolean language plpgsql security definer set search_path=public as $$ begin if not public.nfc_admin_auth(p_secret) then raise exception 'Unauthorized'; end if; update public.nfc_partner_codes set active=p_active where id=p_id; return true; end $$;
+revoke all on function public.nfc_admin_toggle(text,bigint,boolean) from public; grant execute on function public.nfc_admin_toggle(text,bigint,boolean) to anon,authenticated;
