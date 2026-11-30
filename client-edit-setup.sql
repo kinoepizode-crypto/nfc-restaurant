@@ -166,3 +166,5 @@ revoke all on function public.nfc_client_get_feedback(text) from public;
 revoke all on function public.nfc_client_mark_feedback_processed(text,text) from public;
 grant execute on function public.nfc_client_get_feedback(text) to anon,authenticated;
 grant execute on function public.nfc_client_mark_feedback_processed(text,text) to anon,authenticated;
+
+notify pgrst, 'reload schema';
