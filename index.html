@@ -375,6 +375,14 @@ if(d.two_gis_url){const mapLink=document.createElement("a");mapLink.className="l
 const reviews=d.reviews_url;
 document.getElementById("reviews").href=reviews||"#";
 show("reviewsSection",!!reviews);
+
+const qrSettings=(Array.isArray(d.page_sections)?d.page_sections:[]).find(x=>x&&x.type==="qr_settings");
+const qrEnabled=!qrSettings || qrSettings.enabled!==false;
+show("qrSection",qrEnabled);
+if(qrEnabled){
+  const pageUrl=location.origin+location.pathname+(d.slug?"?slug="+encodeURIComponent(d.slug):location.search);
+  document.getElementById("pageQr").src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data="+encodeURIComponent(pageUrl);
+}
 }
 
 async function load(){
