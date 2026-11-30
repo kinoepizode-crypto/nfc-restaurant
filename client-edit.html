@@ -83,7 +83,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 <button class="secondary" onclick="loadFeedback()">Обновить жалобы</button>
 <div id="feedbackList" class="feedback-list">Загрузка жалоб...</div>
 </div>
-<div class="card"><button id="saveButton" onclick="save()">Сохранить все изменения</button><button class="secondary" onclick="openPage()">Открыть мою NFC-страницу</button><button class="secondary" onclick="logout()">Выйти из кабинета</button><div id="status" class="status"></div></div>
+<div class="card"><button id="saveButton" onclick="save()">Сохранить все изменения</button><button class="secondary" onclick="openPage()">Открыть мою страницу</button><button class="secondary" onclick="logout()">Выйти из кабинета</button><div id="status" class="status"></div></div>
 </div>
 
 </div>
@@ -153,7 +153,7 @@ async function save(){
   const {error}=await db.rpc("nfc_client_update_business",{p_code:editCode,p_data:data});
   if(error)throw error;
   business={...business,...data};
-  msg("status","Изменения успешно сохранены! Откройте NFC-страницу и проверьте.");
+  msg("status","Изменения успешно сохранены! Откройте страницу и проверьте.");
  }catch(e){msg("status","Ошибка сохранения: "+e.message)}
  finally{busy=false;$("saveButton").disabled=false}
 }
