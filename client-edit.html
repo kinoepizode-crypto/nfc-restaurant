@@ -42,9 +42,13 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 <label>Описание</label><textarea id="description" placeholder="Расскажите о своём бизнесе"></textarea>
 </div>
 <div class="card"><div class="eyebrow">02 · Фотографии</div><h2>Логотип и обложка</h2>
-<label>Ссылка на логотип</label><input id="logo_url" type="url" placeholder="https://..."><img id="logoPreview" class="preview" hidden alt="Предпросмотр логотипа">
-<label>Ссылка на обложку</label><input id="cover_url" type="url" placeholder="https://..."><img id="coverPreview" class="preview" hidden alt="Предпросмотр обложки">
-<p class="form-note">Вставьте прямую ссылку на изображение. Предпросмотр появится автоматически.</p>
+<label>Логотип</label>
+<label class="file-pick">📷 Выбрать логотип из галереи<input id="logoFile" type="file" accept="image/*"></label>
+<img id="logoPreview" class="preview" hidden alt="Предпросмотр логотипа">
+<label>Обложка</label>
+<label class="file-pick">🖼️ Выбрать обложку из галереи<input id="coverFile" type="file" accept="image/*"></label>
+<img id="coverPreview" class="preview" hidden alt="Предпросмотр обложки">
+<p class="form-note">Выберите фотографии прямо из галереи телефона. Ссылки вставлять не нужно.</p>
 </div>
 <div class="card"><div class="eyebrow">03 · Wi-Fi</div><h2>Wi-Fi заведения</h2>
 <label>Название сети Wi-Fi</label><input id="wifi_name" placeholder="Например: Coffee_WiFi">
