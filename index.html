@@ -168,6 +168,7 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 <div class="links" id="links"></div>
 </section>
 
+<section id="coffeeLoyalty" class="section" hidden><div class="card" style="text-align:center"><div style="font-size:42px">☕</div><h2 class="section-title" id="loyaltyTitle">7+1 — бонусная программа</h2><p class="description" id="loyaltyText">Покупаете 7 кофе — 8-й получаете бесплатно!</p><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:25px;margin:16px 0" aria-label="7 покупок"><span>☕</span><span>☕</span><span>☕</span><span>☕</span><span>☕</span><span>☕</span><span>☕</span><span>🎁</span></div><p class="muted" id="loyaltyNote">Спросите у бариста о бонусной карточке.</p></div></section>
 <section id="restaurantBooking" class="section" hidden>
 <h2 class="section-title">🍽️ Забронировать столик</h2>
 <div class="card">
@@ -266,6 +267,8 @@ en:{top:"BUSINESS INFORMATION",copy:"Copy password",pass:"Password:",none:"No pa
 };
 
 function setLang(lang){
+const loyaltyTexts={ru:["7+1 — бонусная программа","Покупаете 7 кофе — 8-й получаете бесплатно!","Спросите у бариста о бонусной карточке."],kg:["7+1 — бонусдук программа","7 кофе сатып алыңыз — 8-чи акысыз!","Бонус картасы тууралуу баристадан сураңыз."],en:["7+1 — loyalty program","Buy 7 coffees — get the 8th free!","Ask the barista about the loyalty card."]};
+["loyaltyTitle","loyaltyText","loyaltyNote"].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=loyaltyTexts[lang][i];});
 activeLang=lang;
 document.documentElement.lang=lang;
 ["ru","kg","en"].forEach(x=>document.getElementById("btn"+x).classList.toggle("active",x===lang));
@@ -343,7 +346,8 @@ const category=document.getElementById("category");
 category.textContent=d.category||"";
 show("category",!!d.category);
 
-show("restaurantBooking",/ресторан|кафе|restaurant|cafe|бистро/.test(cat));
+show("restaurantBooking",/ресторан|кафе|restaurant|cafe|бистро|кофейня|coffee/.test(cat));
+show("coffeeLoyalty",/кофейня|coffee/.test(cat));
 show("barberBooking",/барбер|barber|парикмах|салон красоты|beauty salon/.test(cat));
 
 wifiPass=d.wifi_password||"";
