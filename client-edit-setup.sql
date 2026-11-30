@@ -99,3 +99,70 @@ revoke all on function public.nfc_client_get_business(text) from public;
 revoke all on function public.nfc_client_update_business(text,jsonb) from public;
 grant execute on function public.nfc_client_get_business(text) to anon,authenticated;
 grant execute on function public.nfc_client_update_business(text,jsonb) to anon,authenticated;
+
+-- Жалобы клиентов в кабинете по личному коду владельца
+create or replace function public.nfc_client_get_feedback(p_code text)
+returns jsonb
+language plpgsql
+security definer
+set search_path=public
+as $$
+declare v_business_id uuid; v_result jsonb;
+begin
+  select id into v_business_id
+  from public.businesses
+  where client_edit_code=upper(trim(p_code));
+
+  if v_business_id is null then
+    raise exception 'Код редактирования неверный';
+  end if;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id',f.id,
+    'rating',f.rating,
+    'message',f.message,
+    'status',f.status,
+    'created_at',f.created_at
+  ) order by f.created_at desc),'[]'::jsonb)
+  into v_result
+  from public.feedback f
+  where f.business_id=v_business_id
+    and f.rating between 1 and 3;
+
+  return v_result;
+end;
+$$;
+
+create or replace function public.nfc_client_mark_feedback_processed(p_code text,p_feedback_id text)
+returns boolean
+language plpgsql
+security definer
+set search_path=public
+as $$
+declare v_business_id uuid;
+begin
+  select id into v_business_id
+  from public.businesses
+  where client_edit_code=upper(trim(p_code));
+
+  if v_business_id is null then
+    raise exception 'Код редактирования неверный';
+  end if;
+
+  update public.feedback
+  set status='processed'
+  where id::text=p_feedback_id
+    and business_id=v_business_id
+    and rating between 1 and 3;
+
+  if not found then
+    raise exception 'Жалоба не найдена';
+  end if;
+  return true;
+end;
+$$;
+
+revoke all on function public.nfc_client_get_feedback(text) from public;
+revoke all on function public.nfc_client_mark_feedback_processed(text,text) from public;
+grant execute on function public.nfc_client_get_feedback(text) to anon,authenticated;
+grant execute on function public.nfc_client_mark_feedback_processed(text,text) to anon,authenticated;
