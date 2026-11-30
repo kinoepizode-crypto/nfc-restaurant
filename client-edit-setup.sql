@@ -22,6 +22,7 @@ declare v jsonb;
 begin
   select jsonb_build_object(
     'name',b.name,
+    'slug',b.slug,
     'description',b.description,
     'phone',b.phone,
     'address',b.address,
