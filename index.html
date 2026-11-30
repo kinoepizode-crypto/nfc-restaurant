@@ -345,9 +345,9 @@ const category=document.getElementById("category");
 category.textContent=d.category||"";
 show("category",!!d.category);
 
-show("restaurantBooking",/ресторан|кафе|restaurant|cafe|бистро|кофейня|coffee/.test(cat));
+show("restaurantBooking",/кафе|кофейня|cafe|coffee\s*shop/.test(cat));
 
-show("barberBooking",/барбер|barber|парикмах|салон красоты|beauty salon/.test(cat));
+show("barberBooking",/барбер|barbershop|barber|парикмах|салон красоты|beauty\s*salon/.test(cat));
 
 wifiPass=d.wifi_password||"";
 show("wifiSection",!!(d.wifi_name||wifiPass));
