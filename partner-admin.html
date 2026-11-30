@@ -1,1 +1,86 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFC SMART ADMIN</title><style>*{box-sizing:border-box}body{margin:0;background:#08100b;color:#f0f5f0;font-family:Arial}.wrap{max-width:720px;margin:auto;padding:20px}section{background:#142019;border:1px solid #304434;border-radius:18px;padding:18px;margin:16px 0}input{width:100%;padding:13px;margin:8px 0;background:#0a130d;border:1px solid #39513d;color:white;border-radius:10px}button{padding:12px;background:#b4d99e;border:0;border-radius:10px;font-weight:bold;margin:6px 0;cursor:pointer}button.alt{background:#263b2c;color:white}.row{border:1px solid #304434;padding:12px;border-radius:12px;margin:10px 0}small{color:#aab9ac}</style></head><body><div class="wrap"><h1>NFC SMART <span style="color:#b4d99e">ADMIN</span></h1><section id="login"><h2>Администратор</h2><input id="secret" type="password" placeholder="Секретный пароль"><button onclick="login()">Войти</button><p id="msg"></p></section><section id="panel" style="display:none"><h2>Создать код</h2><input id="code" placeholder="PARTNER-002"><input id="name" placeholder="Имя перекупщика"><button onclick="create()">Создать код</button><p id="status"></p><h2>Коды</h2><div id="list"></div><button class="alt" onclick="load()">Обновить</button><button class="alt" onclick="logout()">Выйти</button></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>const sb=window.supabase.createClient("https://pyeydqohexospkzzehtz.supabase.co","sb_publishable_X_pgMWZNfTyELx6z-Y4f1Q_3qwj6FEc");let s='';async function login(){s=document.getElementById('secret').value;let {data,error}=await sb.rpc('nfc_admin_auth',{p_secret:s});if(error||data!==true){document.getElementById('msg').textContent='Пароль не подходит';return}document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';load()}async function load(){let {data,error}=await sb.rpc('nfc_admin_list',{p_secret:s});if(error){document.getElementById('list').textContent=error.message;return}let box=document.getElementById('list');box.innerHTML='';data.forEach(x=>{let row=document.createElement('div');row.className='row';let title=document.createElement('b');title.textContent=x.code+' — '+x.partner_name;let detail=document.createElement('small');detail.textContent=' · '+(x.active?'Активен':'Отключён');let b=document.createElement('button');b.className='alt';b.textContent=x.active?'Отключить':'Включить';b.onclick=()=>toggle(x);let cp=document.createElement('button');cp.textContent='Копировать';cp.onclick=()=>navigator.clipboard.writeText(x.code);row.append(title,detail,b,cp);box.append(row)})}async function create(){let code=document.getElementById('code').value.trim(),name=document.getElementById('name').value.trim();if(!code||!name){document.getElementById('status').textContent='Заполни оба поля';return}let {error}=await sb.rpc('nfc_admin_create',{p_secret:s,p_code:code,p_name:name});document.getElementById('status').textContent=error?error.message:'Создано';if(!error){document.getElementById('code').value='';document.getElementById('name').value='';load()}}async function toggle(x){let {error}=await sb.rpc('nfc_admin_toggle',{p_secret:s,p_id:x.id,p_active:!x.active});if(error)alert(error.message);else load()}function logout(){s='';document.getElementById('panel').style.display='none';document.getElementById('login').style.display='block';document.getElementById('secret').value=''}</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFC SMART ADMIN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08100b;color:#f0f5f0;font-family:Arial,sans-serif}
+.wrap{max-width:720px;margin:auto;padding:20px}section{background:#142019;border:1px solid #304434;border-radius:18px;padding:18px;margin:16px 0}
+input{width:100%;padding:13px;margin:8px 0;background:#0a130d;border:1px solid #39513d;color:white;border-radius:10px}
+button{padding:12px;background:#b4d99e;color:#102014;border:0;border-radius:10px;font-weight:bold;margin:6px 6px 6px 0;cursor:pointer}
+button.alt{background:#263b2c;color:white}.row{border:1px solid #304434;padding:12px;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+small{color:#aab9ac}.muted{color:#aab9ac}.error{color:#ffaaaa}.success{color:#b4d99e}
+</style>
+</head>
+<body><div class="wrap">
+<h1>NFC SMART <span style="color:#b4d99e">ADMIN</span></h1>
+<section id="login"><h2>Администратор</h2><input id="secret" type="password" placeholder="Секретный пароль"><button id="loginBtn" onclick="login()">Войти</button><p id="msg"></p></section>
+<section id="panel" style="display:none">
+<h2>Создать код</h2><input id="code" placeholder="PARTNER-002"><input id="name" placeholder="Имя партнёра">
+<button id="createBtn" onclick="create()">Создать код</button><p id="status" aria-live="polite"></p>
+<h2>Коды партнёров</h2><div id="list" class="muted">Нажми «Обновить».</div>
+<button class="alt" onclick="load()">Обновить список</button><button class="alt" onclick="logout()">Выйти</button>
+</section></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=window.supabase.createClient("https://pyeydqohexospkzzehtz.supabase.co","sb_publishable_X_pgMWZNfTyELx6z-Y4f1Q_3qwj6FEc");
+let secretValue='';
+function show(id,message,kind){const el=document.getElementById(id);el.textContent=message;el.className=kind||'';}
+async function login(){
+ secretValue=document.getElementById('secret').value;
+ show('msg','Проверяю пароль…','muted');
+ const {data,error}=await sb.rpc('nfc_admin_auth',{p_secret:secretValue});
+ if(error){show('msg','Ошибка входа: '+error.message,'error');return;}
+ if(data!==true){show('msg','Неверный пароль.','error');return;}
+ document.getElementById('login').style.display='none';
+ document.getElementById('panel').style.display='block';
+ await load();
+}
+async function load(){
+ const box=document.getElementById('list');
+ box.textContent='Загружаю список…';
+ const {data,error}=await sb.rpc('nfc_admin_list',{p_secret:secretValue});
+ if(error){box.textContent='Не удалось загрузить коды: '+error.message;box.className='error';return false;}
+ if(!Array.isArray(data)){box.textContent='База вернула неожиданный ответ: '+JSON.stringify(data);box.className='error';return false;}
+ box.replaceChildren();box.className='';
+ if(data.length===0){box.textContent='Пока нет ни одного партнёрского кода.';box.className='muted';return true;}
+ data.forEach(item=>{
+  const row=document.createElement('div');row.className='row';
+  const title=document.createElement('b');title.textContent=(item.code||'Без кода')+' — '+(item.partner_name||'Без имени');
+  const detail=document.createElement('div');const small=document.createElement('small');
+  small.textContent='ID: '+item.id+' · '+(item.active?'Активен':'Отключён');detail.append(small);
+  const toggleBtn=document.createElement('button');toggleBtn.className='alt';toggleBtn.textContent=item.active?'Отключить':'Включить';toggleBtn.onclick=()=>toggle(item);
+  const copyBtn=document.createElement('button');copyBtn.textContent='Копировать код';copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(item.code);show('status','Код скопирован: '+item.code,'success');}catch(e){show('status','Не удалось скопировать. Код: '+item.code,'error');}};
+  row.append(title,detail,toggleBtn,copyBtn);box.append(row);
+ });
+ return true;
+}
+async function create(){
+ const code=document.getElementById('code').value.trim().toUpperCase();
+ const name=document.getElementById('name').value.trim();
+ if(!code||!name){show('status','Заполни оба поля.','error');return;}
+ const btn=document.getElementById('createBtn');btn.disabled=true;btn.textContent='Создаю…';
+ show('status','Отправляю код в базу…','muted');
+ const {data,error}=await sb.rpc('nfc_admin_create',{p_secret:secretValue,p_code:code,p_name:name});
+ btn.disabled=false;btn.textContent='Создать код';
+ if(error){show('status','Ошибка создания: '+error.message,'error');return;}
+ if(data!==true){show('status','База не подтвердила создание. Ответ: '+JSON.stringify(data),'error');return;}
+ document.getElementById('code').value='';document.getElementById('name').value='';
+ show('status','Код создан. Обновляю список…','success');
+ const ok=await load();
+ if(ok)show('status','Код '+code+' создан и обновлён в списке.','success');
+ else show('status','Код создан, но список не загрузился. Смотри сообщение над списком.','error');
+}
+async function toggle(item){
+ const {error}=await sb.rpc('nfc_admin_toggle',{p_secret:secretValue,p_id:item.id,p_active:!item.active});
+ if(error){show('status','Ошибка изменения статуса: '+error.message,'error');return;}
+ show('status','Статус изменён.','success');await load();
+}
+function logout(){
+ secretValue='';
+ document.getElementById('panel').style.display='none';
+ document.getElementById('login').style.display='block';
+ document.getElementById('secret').value='';
+ show('msg','','');
+}
+</script></body></html>
