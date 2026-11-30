@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFC SMART — Кабинет клиента</title><style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#090e0c;color:#eff5ee;font-family:Arial,sans-serif}.wrap{max-width:650px;margin:auto}.card{background:#142019;border:1px solid #304434;border-radius:20px;padding:20px;margin:14px 0}h1,h2{color:#b4d99e}p{color:#b6c5b8;line-height:1.5}input,textarea,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #354a39;background:#0b120e;color:white;font:inherit}textarea{min-height:90px}button{background:#b4d99e;color:#101a11;font-weight:bold;border:0;cursor:pointer}.status{white-space:pre-wrap;color:#b4d99e;overflow-wrap:anywhere}#editor{display:none}label{display:block;color:#c3d2c4;font-size:13px;font-weight:bold;margin-top:10px}
+</style></head><body><div class="wrap"><div class="card"><h1>NFC SMART</h1><p>Личный кабинет владельца бизнеса</p></div>
+<div class="card" id="login"><h2>Вход по коду</h2><p>Введите код редактирования, который вам передал партнёр.</p><input id="code" placeholder="Ваш личный код"><button onclick="load()">Открыть кабинет</button><div id="loginStatus" class="status"></div></div>
+<div id="editor" class="card"><h2>Данные вашего бизнеса</h2>
+<label>Название</label><input id="name"><label>Описание</label><textarea id="description"></textarea>
+<label>Телефон</label><input id="phone"><label>Адрес</label><input id="address">
+<label>WhatsApp</label><input id="whatsapp" placeholder="https://wa.me/..."><label>Instagram</label><input id="instagram" placeholder="https://instagram.com/...">
+<label>Меню или сайт</label><input id="menu_url" placeholder="https://..."><label>Google Maps</label><input id="maps_url" placeholder="https://...">
+<button onclick="save()">Сохранить изменения</button><div id="status" class="status"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=window.supabase.createClient("https://pyeydqohexospkzzehtz.supabase.co","sb_publishable_X_pgMWZNfTyELx6z-Y4f1Q_3qwj6FEc");
+const $=id=>document.getElementById(id);let editCode="";
+async function load(){editCode=$("code").value.trim().toUpperCase();if(!editCode){$("loginStatus").textContent="Введите код.";return;}$("loginStatus").textContent="Загружаю данные…";try{const {data,error}=await db.rpc("nfc_client_get_business",{p_code:editCode});if(error)throw error;["name","description","phone","address","whatsapp","instagram","menu_url","maps_url"].forEach(k=>$(k).value=data[k]||"");$("login").style.display="none";$("editor").style.display="block";$("status").textContent="Данные загружены.";}catch(e){$("loginStatus").textContent="Ошибка: "+e.message;}}
+async function save(){const data={};["name","description","phone","address","whatsapp","instagram","menu_url","maps_url"].forEach(k=>data[k]=$(k).value.trim());$("status").textContent="Сохраняю…";try{const {error}=await db.rpc("nfc_client_update_business",{p_code:editCode,p_data:data});if(error)throw error;$("status").textContent="Изменения сохранены! Откройте страницу бизнеса и проверьте.";}catch(e){$("status").textContent="Ошибка сохранения: "+e.message;}}
+</script></body></html>
