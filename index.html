@@ -421,9 +421,14 @@ const msg=document.getElementById("ratingMessage");
 msg.textContent="";
 if(r<=3){show("ratingForm",true);return}
 show("ratingForm",false);
-const url=loadedBusiness?.two_gis_url||loadedBusiness?.reviews_url;
-if(url){msg.textContent="Спасибо! Открываем отзывы...";setTimeout(()=>location.href=url,700)}
-else msg.textContent="Спасибо за оценку!";
+const rawUrl=String(loadedBusiness?.two_gis_url||"").trim();
+if(rawUrl){
+  const url=/^https?:\/\//i.test(rawUrl)?rawUrl:"https://"+rawUrl.replace(/^\/\//,"");
+  msg.textContent="Спасибо! Открываем профиль 2ГИС...";
+  window.location.assign(url);
+}else{
+  msg.textContent="Спасибо за оценку! Ссылка на профиль 2ГИС пока не добавлена.";
+}
 }
 async function sendFeedback(){
 const message=document.getElementById("feedbackMessage").value.trim();
