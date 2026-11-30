@@ -78,7 +78,8 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 <label>Показывать QR-код посетителям?</label><select id="qr_enabled"><option value="true">Да, показывать</option><option value="false">Нет, скрыть</option></select>
 
 </div>
-<div class="card"><div class="eyebrow">08 · Обратная связь</div><h2>📩 Жалобы клиентов</h2>
+<div class="card"><div class="eyebrow">08 · Статистика</div><h2>Посещения страницы</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="padding:18px 10px;border:1px solid #304635;border-radius:16px;background:#142019;text-align:center"><div id="totalVisits" style="font-size:30px;font-weight:850;color:var(--green)">—</div><div class="form-note">Всего посещений</div></div><div style="padding:18px 10px;border:1px solid #304635;border-radius:16px;background:#142019;text-align:center"><div id="todayVisits" style="font-size:30px;font-weight:850;color:var(--green)">—</div><div class="form-note">Сегодня</div></div></div><button class="secondary" onclick="loadStats()">Обновить статистику</button><div id="statsStatus" class="form-note"></div></div>
+<div class="card"><div class="eyebrow">09 · Обратная связь</div><h2>📩 Жалобы клиентов</h2>
 
 <button class="secondary" onclick="loadFeedback()">Обновить жалобы</button>
 <div id="feedbackList" class="feedback-list">Загрузка жалоб...</div>
@@ -111,7 +112,7 @@ async function load(){
   $("custom_section_image").value=custom.image_url||"";
   $("qr_enabled").value=(!qr||qr.enabled!==false)?"true":"false";
   if(data.logo_url){$("logoPreview").src=data.logo_url;$("logoPreview").hidden=false}else{$("logoPreview").hidden=true}if(data.cover_url){$("coverPreview").src=data.cover_url;$("coverPreview").hidden=false}else{$("coverPreview").hidden=true}
-  $("login").style.display="none";$("editor").style.display="block";msg("status","Настройки загружены.");loadFeedback();
+  $("login").style.display="none";$("editor").style.display="block";msg("status","Настройки загружены.");loadFeedback();loadStats();
  }catch(e){msg("loginStatus","Ошибка: "+e.message)}
 }
 
@@ -156,6 +157,20 @@ async function save(){
   msg("status","Изменения успешно сохранены! Откройте страницу и проверьте.");
  }catch(e){msg("status","Ошибка сохранения: "+e.message)}
  finally{busy=false;$("saveButton").disabled=false}
+}
+async function loadStats(){
+ if(!editCode)return;
+ $("statsStatus").textContent="Загружаю статистику…";
+ try{
+  const {data,error}=await db.rpc("nfc_client_get_stats",{p_code:editCode});
+  if(error)throw error;
+  $("totalVisits").textContent=Number(data?.total??0).toLocaleString("ru-RU");
+  $("todayVisits").textContent=Number(data?.today??0).toLocaleString("ru-RU");
+  $("statsStatus").textContent="Статистика обновлена.";
+ }catch(e){
+  $("totalVisits").textContent="—";$("todayVisits").textContent="—";
+  $("statsStatus").textContent="Не удалось загрузить статистику: "+e.message;
+ }
 }
 async function loadFeedback(){
  const box=$("feedbackList");
