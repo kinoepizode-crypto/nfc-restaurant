@@ -1,13 +1,60 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFC SMART — Кабинет клиента</title><style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:#090e0c;color:#eff5ee;font-family:Arial,sans-serif}.wrap{max-width:650px;margin:auto}.card{background:#142019;border:1px solid #304434;border-radius:20px;padding:20px;margin:14px 0}h1,h2{color:#b4d99e}p{color:#b6c5b8;line-height:1.5}input,textarea,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #354a39;background:#0b120e;color:white;font:inherit}textarea{min-height:90px}button{background:#b4d99e;color:#101a11;font-weight:bold;border:0;cursor:pointer}.status{white-space:pre-wrap;color:#b4d99e;overflow-wrap:anywhere}#editor{display:none}label{display:block;color:#c3d2c4;font-size:13px;font-weight:bold;margin-top:10px}
-</style></head><body><div class="wrap"><div class="card"><h1>NFC SMART</h1><p>Личный кабинет владельца бизнеса</p></div>
-<div class="card" id="login"><h2>Вход по коду</h2><p>Введите код редактирования, который вам передал партнёр.</p><input id="code" placeholder="Ваш личный код"><button onclick="load()">Открыть кабинет</button><div id="loginStatus" class="status"></div></div>
-<div id="editor" class="card"><h2>Данные вашего бизнеса</h2>
-<label>Название</label><input id="name"><label>Описание</label><textarea id="description"></textarea>
-<label>Телефон</label><input id="phone"><label>Адрес</label><input id="address">
-<label>WhatsApp</label><input id="whatsapp" placeholder="https://wa.me/..."><label>Instagram</label><input id="instagram" placeholder="https://instagram.com/...">
-<label>Меню или сайт</label><input id="menu_url" placeholder="https://..."><label>Google Maps</label><input id="maps_url" placeholder="https://...">
-<button onclick="save()">Сохранить изменения</button><div id="status" class="status"></div></div></div>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFC SMART — Кабинет владельца</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090e0c;--panel:#121b15;--line:#2b3c30;--green:#a4ce91;--text:#eff5ee;--muted:#a6b4a8}
+body{margin:0;padding:18px 14px 36px;background:radial-gradient(ellipse at 50% -10%,#1b3021 0%,#0b120e 45%,#080c0a 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+.container{max-width:720px;margin:auto}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 18px}
+.brand-name{font-size:15px;font-weight:900;letter-spacing:2px;color:#edf5e9}
+.brand-name span{color:var(--green)}
+.brand-tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 10px}
+.card{background:linear-gradient(145deg,#17221b,#101713);border:1px solid var(--line);border-radius:22px;padding:21px;margin-bottom:15px;box-shadow:0 12px 30px #0004}
+.hero{padding:25px 22px}
+h1,h2{color:#edf5e9;letter-spacing:-.4px}
+h1{font-size:27px;margin:3px 0 8px}
+h2{font-size:19px;margin:0 0 12px}
+p{color:#b8c6b9;line-height:1.55;margin:8px 0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--green);text-transform:uppercase}
+input,textarea{width:100%;padding:15px;margin:7px 0 12px;border:1px solid #344639;border-radius:13px;background:#0b120e;color:var(--text);font:inherit;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #a4ce9120}
+input::placeholder,textarea::placeholder{color:#748478}
+textarea{min-height:105px;resize:vertical}
+label{display:block;font-weight:700;margin-top:13px;font-size:12px;letter-spacing:.3px;color:#c5d3c5}
+button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:14px;background:linear-gradient(135deg,#b6d9a5,#8dbb7d);color:#0c170e;font-size:15px;font-weight:800;cursor:pointer;transition:transform .18s,filter .18s}
+button:active{transform:scale(.99);filter:brightness(.95)}
+button:disabled{opacity:.55;cursor:wait}
+.status{white-space:pre-wrap;color:#b9dfaa;padding:10px 4px;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+#editor{display:none}
+.form-note{font-size:12px;color:var(--muted);margin-top:2px}
+.footer{text-align:center;color:#718174;font-size:11px;letter-spacing:1.5px;padding:8px 0 18px}
+@media(max-width:420px){body{padding:12px 10px 28px}.card{padding:17px;border-radius:19px}.hero{padding:21px 18px}.brand{padding-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="brand"><div class="brand-name">NFC SMART <span>•</span></div><div class="brand-tag">ЛИЧНЫЙ КАБИНЕТ</div></div>
+<div class="card hero"><div class="eyebrow">Управление бизнесом</div><h1>Кабинет владельца</h1><p>Обновляйте информацию о своём заведении. Изменения сохраняются на вашей NFC-странице.</p></div>
+<div class="card" id="login"><h2>Вход по личному коду</h2><p>Введите код редактирования, который вам передал партнёр NFC SMART.</p><label for="code">Ваш код доступа</label><input id="code" placeholder="Введите личный код" autocomplete="one-time-code"><button onclick="load()">Открыть кабинет</button><div id="loginStatus" class="status"></div></div>
+<div id="editor" class="card">
+<div class="eyebrow">Настройки страницы</div><h2>Информация о бизнесе</h2>
+<label for="name">Название бизнеса</label><input id="name" placeholder="Название">
+<label for="description">Описание</label><textarea id="description" placeholder="Расскажите о своём бизнесе"></textarea>
+<label for="phone">Телефон</label><input id="phone" type="tel" placeholder="+996...">
+<label for="address">Адрес</label><input id="address" placeholder="Адрес заведения">
+<label for="whatsapp">WhatsApp</label><input id="whatsapp" placeholder="https://wa.me/...">
+<label for="instagram">Instagram</label><input id="instagram" placeholder="https://instagram.com/...">
+<label for="menu_url">Меню или сайт</label><input id="menu_url" type="url" placeholder="https://...">
+<label for="maps_url">Google Maps</label><input id="maps_url" type="url" placeholder="https://...">
+<p class="form-note">Проверьте ссылки и номер телефона перед сохранением.</p>
+<button onclick="save()">Сохранить изменения</button><div id="status" class="status"></div>
+</div>
+<div class="footer">NFC SMART · BUSINESS</div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const db=window.supabase.createClient("https://pyeydqohexospkzzehtz.supabase.co","sb_publishable_X_pgMWZNfTyELx6z-Y4f1Q_3qwj6FEc");
 const $=id=>document.getElementById(id);let editCode="";
