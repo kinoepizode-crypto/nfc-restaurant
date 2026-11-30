@@ -85,7 +85,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#263d2d;color:#e4f
 <script>
 const db=window.supabase.createClient("https://pyeydqohexospkzzehtz.supabase.co","sb_publishable_X_pgMWZNfTyELx6z-Y4f1Q_3qwj6FEc");
 const $=id=>document.getElementById(id);
-const fields=["name","description","phone","address","whatsapp","instagram","menu_url","maps_url","two_gis_url","reviews_url","wifi_name","wifi_password","category","logo_url","cover_url","page_design"];
+const fields=["name","description","phone","address","whatsapp","instagram","menu_url","maps_url","two_gis_url","reviews_url","wifi_name","wifi_password","category","page_design"];
 let editCode="",business=null,busy=false,logoFile=null,coverFile=null;
 function msg(id,t){$(id).textContent=t}
 function setPreview(field,preview){const url=$(field).value.trim();const img=$(preview);if(url){img.src=url;img.hidden=false}else{img.removeAttribute("src");img.hidden=true}}
@@ -104,7 +104,7 @@ async function load(){
   $("custom_section_text").value=custom.text||"";
   $("custom_section_image").value=custom.image_url||"";
   $("qr_enabled").value=(!qr||qr.enabled!==false)?"true":"false";
-  setPreview("logo_url","logoPreview");setPreview("cover_url","coverPreview");
+  if(data.logo_url){$("logoPreview").src=data.logo_url;$("logoPreview").hidden=false}else{$("logoPreview").hidden=true}if(data.cover_url){$("coverPreview").src=data.cover_url;$("coverPreview").hidden=false}else{$("coverPreview").hidden=true}
   $("login").style.display="none";$("editor").style.display="block";msg("status","Настройки загружены.");
  }catch(e){msg("loginStatus","Ошибка: "+e.message)}
 }
@@ -135,7 +135,7 @@ async function uploadPhoto(file,kind){
 async function save(){
  if(busy)return;busy=true;$("saveButton").disabled=true;msg("status","Сохраняю все настройки…");
  try{
-  const data={};fields.forEach(k=>data[k]=$(k).value.trim());
+  const data={};fields.forEach(k=>data[k]=$(k).value.trim());data.logo_url=(business&&business.logo_url)||"";data.cover_url=(business&&business.cover_url)||"";
   if(logoFile){msg("status","Загружаю логотип из галереи…");data.logo_url=await uploadPhoto(logoFile,"logo")}
   if(coverFile){msg("status","Загружаю обложку из галереи…");data.cover_url=await uploadPhoto(coverFile,"cover")}
   const title=$("custom_section_title").value.trim();
