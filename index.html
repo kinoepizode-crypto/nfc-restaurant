@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TAPGO</title>
+<title>ARVELLE</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080909;color:#f5f6f5;font-family:Arial}
@@ -37,7 +37,7 @@ h1{font-size:34px;overflow-wrap:anywhere}
 .footer{text-align:center;color:#7f8982;padding:35px 0}
 #status{color:#ffb8a8;text-align:center;overflow-wrap:anywhere}
 
-/* TAPGO premium refresh */
+/* ARVELLE premium refresh */
 :root{color-scheme:dark;--bg:#090e0c;--panel:#111a15;--panel2:#17231b;--line:#293a2e;--green:#9bc58a;--green2:#c5e5b6;--text:#f2f6f0;--muted:#a5b3a7}
 body{background:radial-gradient(ellipse at 50% -10%,#1b3021 0%,#0b120e 42%,#080c0a 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.1px;min-height:100vh}
 .container{width:min(100% - 32px,720px);padding-bottom:24px}
@@ -128,7 +128,7 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 <body>
 <div class="container">
 <header>
-<div class="brand">TAPGO</div>
+<div class="brand">ARVELLE</div>
 <div class="lang">
 <button id="btnru" onclick="setLang('ru')">RU</button>
 <button id="btnkg" onclick="setLang('kg')">KG</button>
@@ -246,7 +246,7 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 </section>
 <section id="qrSection" class="section" hidden><div class="card" style="text-align:center;padding:14px"><div style="font-weight:700;margin-bottom:8px">📱 QR-код страницы</div><img id="pageQr" alt="QR-код страницы заведения" width="100" height="100" style="display:block;width:100px;height:100px;object-fit:contain;margin:0 auto;border-radius:8px;background:#fff;padding:4px"><p class="muted" style="font-size:12px;margin:8px 0 0">Наведите камеру телефона, чтобы открыть страницу</p></div></section></main>
 <div id="status"></div>
-<footer class="footer">TAPGO</footer>
+<footer class="footer">ARVELLE</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -334,7 +334,7 @@ if(custom.image_url)ci.src=custom.image_url;
 }
 document.getElementById("name").textContent=d.name||"";
 document.getElementById("description").textContent=d.description||"";
-document.title=(d.name||"Компания")+" — TAPGO";
+document.title=(d.name||"Компания")+" — ARVELLE";
 for(const [id,url] of [["logo",d.logo_url],["cover",d.cover_url]]){
 const el=document.getElementById(id);
 el.hidden=!url;
