@@ -190,6 +190,21 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 </div>
 </section>
 
+
+<section id="dentalBooking" class="section" hidden>
+<h2 class="section-title">🦷 Запись на приём</h2>
+<div class="card">
+<label class="field-label">Услуга</label>
+<select class="field" id="dentalService"><option>Консультация стоматолога</option><option>Лечение зубов</option><option>Профессиональная чистка</option><option>Отбеливание</option><option>Удаление зуба</option><option>Другая услуга</option></select>
+<label class="field-label">Ваше имя</label><input class="field" id="dentalName" placeholder="Ваше имя">
+<label class="field-label">Телефон</label><input class="field" id="dentalPhone" placeholder="+996..." type="tel">
+<label class="field-label">Дата</label><input class="field" id="dentalDate" type="date">
+<label class="field-label">Время</label><input class="field" id="dentalTime" type="time">
+<label class="field-label">Комментарий</label><input class="field" id="dentalComment" placeholder="Пожелания или вопрос">
+<button class="action whatsapp" onclick="sendDentalBooking()">Записаться через WhatsApp</button>
+<p class="muted">Запись подтвердит клиника.</p>
+</div>
+</section>
 <section id="barberBooking" class="section" hidden>
 <h2 class="section-title">💈 Записаться на услугу</h2>
 <div class="card">
@@ -317,6 +332,12 @@ if(!v("barberName")||!v("barberPhone")||!v("barberDate")||!v("barberTime")){aler
 openWhatsApp("Здравствуйте! Хочу записаться.\nБарбершоп: "+loadedBusiness.name+"\nУслуга: "+v("barberService")+"\nМастер: "+v("barberMaster")+"\nИмя: "+v("barberName")+"\nТелефон: "+v("barberPhone")+"\nДата: "+v("barberDate")+"\nВремя: "+v("barberTime"));
 }
 
+
+function sendDentalBooking(){
+const v=id=>document.getElementById(id).value.trim();
+if(!v("dentalName")||!v("dentalPhone")||!v("dentalDate")||!v("dentalTime")){alert("Заполните имя, телефон, дату и время.");return}
+openWhatsApp("Здравствуйте! Хочу записаться в стоматологию.\\nКлиника: "+loadedBusiness.name+"\\nУслуга: "+v("dentalService")+"\\nИмя: "+v("dentalName")+"\\nТелефон: "+v("dentalPhone")+"\\nДата: "+v("dentalDate")+"\\nВремя: "+v("dentalTime")+"\\nКомментарий: "+v("dentalComment"));
+}
 function renderBusiness(d){
 loadedBusiness=d;
 const designs=["forest","gold","light","ocean","rose","graphite"];
@@ -348,6 +369,7 @@ show("category",!!d.category);
 show("restaurantBooking",/кафе|кофейня|cafe|coffee\s*shop/.test(cat));
 
 show("barberBooking",/барбер|barbershop|barber|парикмах|салон красоты|beauty\s*salon/.test(cat));
+show("dentalBooking",/стомат|dentist|dental\s*clinic/.test(cat));
 
 wifiPass=d.wifi_password||"";
 show("wifiSection",!!(d.wifi_name||wifiPass));
@@ -468,6 +490,7 @@ const today=new Date();
 const minDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 document.getElementById("restaurantDate").min=minDate;
 document.getElementById("barberDate").min=minDate;
+document.getElementById("dentalDate").min=minDate;
 load();
 </script>
 </body>
