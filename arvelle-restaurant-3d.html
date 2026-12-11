@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a09"><title>ARVELLE — 3D логотип ресторана</title>
+<style>
+:root{color-scheme:dark;--green:#b8f36b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#20291f,#0d110e 45%,#070908 82%);color:#f5f7f3;font-family:Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+main{width:min(100%,720px);text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.35em;color:var(--green);text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,52px);letter-spacing:-.05em;margin:14px 0 8px}
+p{color:#a6ada8;font-size:14px;line-height:1.6;max-width:440px;margin:0 auto}
+.stage{height:340px;display:grid;place-items:center;perspective:1000px;position:relative;touch-action:pan-y}
+.stage:before{content:"";position:absolute;width:min(70vw,360px);height:75px;bottom:48px;border-radius:50%;background:#9be65a;filter:blur(65px);opacity:.15}
+.logo3d{position:relative;max-width:min(78vw,390px);max-height:230px;transform-style:preserve-3d;will-change:transform;cursor:grab;user-select:none}
+.logo3d img{display:block;max-width:100%;max-height:230px;object-fit:contain;filter:drop-shadow(0 2px 0 #d4d9d0) drop-shadow(0 5px 0 #8e998b) drop-shadow(0 9px 0 #4a5548) drop-shadow(0 20px 22px #000c);transform:translateZ(18px);pointer-events:none}
+.logo3d:after{content:"";position:absolute;inset:4px;border-radius:12px;box-shadow:0 0 35px #b8f36b18;pointer-events:none}
+.hint{font-size:12px;color:#929b91}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+button,.upload{border:1px solid #39443a;background:#141a15;color:#f3f6ef;padding:12px 18px;border-radius:999px;font-size:12px;cursor:pointer}
+button.primary,.upload{background:var(--green);border-color:var(--green);color:#10150c;font-weight:650}
+input{display:none}
+.note{font-size:11px;color:#788277;max-width:440px;margin:12px auto}
+footer{margin-top:24px;color:#657066;font-size:10px;letter-spacing:.2em}
+@media(max-width:420px){.stage{height:290px}.logo3d img{max-height:190px}}
+</style></head>
+<body><main>
+<div class="eyebrow">ARVELLE · RESTAURANT BRAND</div>
+<h1>Твой логотип в 3D</h1>
+<p>Загрузи логотип ресторана и посмотри, как он будет выглядеть с объёмом и вращением.</p>
+<div class="stage"><div class="logo3d" id="logo3d"><img id="preview" alt="Логотип ресторана" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='220' viewBox='0 0 520 220'%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='58' font-weight='bold' letter-spacing='5' fill='%23eff4e9'%3ERESTAURANT%3C/text%3E%3Ctext x='50%25' y='78%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='15' letter-spacing='8' fill='%23b8f36b'%3EYOUR LOGO%3C/text%3E%3C/svg%3E"></div></div>
+<div class="hint">Проведи пальцем по логотипу, чтобы повернуть его</div>
+<div class="controls">
+<label class="upload" for="file">Загрузить логотип</label><input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+<button class="primary" id="spin">Остановить вращение</button><button id="reset">Сбросить</button>
+</div>
+<div class="note">Лучше использовать PNG с прозрачным фоном. Это тест предпросмотра: выбранное изображение пока не сохраняется на сервере.</div>
+<footer>ARVELLE · 3D LOGO PREVIEW</footer>
+</main>
+<script>
+const el=document.getElementById('logo3d'),img=document.getElementById('preview'),file=document.getElementById('file');
+let rx=-7,ry=-20,down=false,lastX=0,lastY=0,auto=true;
+function render(){el.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
+function animate(){if(auto&&!down){ry+=.18;render()}requestAnimationFrame(animate)}
+el.addEventListener('pointerdown',e=>{down=true;auto=false;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);document.getElementById('spin').textContent='Автовращение'});
+el.addEventListener('pointermove',e=>{if(!down)return;ry+=(e.clientX-lastX)*.6;rx=Math.max(-40,Math.min(40,rx-(e.clientY-lastY)*.5));lastX=e.clientX;lastY=e.clientY;render()});
+function end(){down=false}el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+file.addEventListener('change',()=>{const f=file.files&&file.files[0];if(!f)return;if(!f.type.startsWith('image/'))return;const url=URL.createObjectURL(f);img.onload=()=>URL.revokeObjectURL(url);img.src=url});
+document.getElementById('spin').onclick=()=>{auto=!auto;document.getElementById('spin').textContent=auto?'Остановить вращение':'Автовращение'};
+document.getElementById('reset').onclick=()=>{rx=-7;ry=-20;auto=false;render();document.getElementById('spin').textContent='Автовращение'};
+render();animate();
+</script></body></html>
