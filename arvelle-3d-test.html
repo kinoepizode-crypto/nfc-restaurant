@@ -4,79 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a09">
-<title>ARVELLE — 3D Card Test</title>
+<title>ARVELLE — 3D Logo</title>
 <style>
-:root{color-scheme:dark;--bg:#080a09;--muted:#a6ada8;--green:#b8f36b}
+:root{color-scheme:dark;--green:#b8f36b;--muted:#9ba59b}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#1b241b 0%,#0d110e 38%,#070908 78%);color:#f5f7f3;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:28px 18px;overflow-x:hidden}
-main{width:min(100%,760px);text-align:center}
-.eyebrow{font-size:11px;letter-spacing:.34em;color:var(--green);text-transform:uppercase}
-h1{font-size:clamp(34px,8vw,64px);letter-spacing:-.065em;margin:14px 0 8px;font-weight:650}
-.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto;max-width:420px}
-.stage{height:340px;display:grid;place-items:center;perspective:1100px;touch-action:pan-y;position:relative}
-.stage:before{content:"";position:absolute;width:min(78vw,410px);height:100px;bottom:38px;border-radius:50%;background:#9be65a;filter:blur(70px);opacity:.12}
-.card-wrap{width:min(76vw,370px);aspect-ratio:1.586;position:relative;transform-style:preserve-3d;will-change:transform;cursor:grab;user-select:none}
-.card-wrap:active{cursor:grabbing}
-.card{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;background:linear-gradient(135deg,#262b28 0%,#111512 44%,#080b09 100%);border:1px solid #626b61;box-shadow:0 28px 65px #000b,inset 0 1px 1px #ffffff30,inset 0 -2px 5px #0009}
-.card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#ffffff12 38%,transparent 52%);pointer-events:none}
-.card:after{content:"";position:absolute;inset:9px;border:1px solid #ffffff12;border-radius:13px;pointer-events:none}
-.front{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,5vw,28px);text-align:left}
-.brand{font-size:clamp(18px,4vw,24px);font-weight:650;letter-spacing:.19em;color:#f4f7f0}
-.brand span{color:var(--green)}
-.nfc{position:absolute;right:27px;top:26px;width:28px;height:28px;opacity:.85}
-.nfc i{position:absolute;inset:0;border:1.5px solid var(--green);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(45deg)}
-.nfc i:nth-child(2){inset:6px}.nfc i:nth-child(3){inset:12px}
-.card-bottom{display:flex;align-items:end;justify-content:space-between}
-.tag{font-size:9px;letter-spacing:.24em;color:#b7c0b5}
-.chip{width:34px;height:26px;border:1px solid #aab2a4;border-radius:6px;background:linear-gradient(135deg,#777e70,#333a31);opacity:.8}
-.back{transform:rotateY(180deg);display:grid;place-items:center}
-.back .back-brand{font-size:clamp(20px,5vw,30px);letter-spacing:.24em;font-weight:650}
-.back small{display:block;color:var(--green);font-size:9px;letter-spacing:.38em;margin-top:10px}
-.hint{font-size:12px;color:#929b91;margin-top:-4px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#20291f 0%,#0d110e 42%,#070908 80%);color:#f5f7f3;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px 16px;overflow:hidden}
+main{width:min(100%,800px);text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.38em;color:var(--green);text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,66px);letter-spacing:-.065em;margin:15px 0 8px;font-weight:650}
+.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto;max-width:430px}
+.stage{height:350px;display:grid;place-items:center;perspective:1000px;touch-action:pan-y;position:relative}
+.stage:before{content:"";position:absolute;width:min(75vw,430px);height:110px;bottom:56px;border-radius:50%;background:#9be65a;filter:blur(75px);opacity:.17}
+.logo-wrap{position:relative;transform-style:preserve-3d;will-change:transform;cursor:grab;user-select:none;touch-action:pan-y;padding:24px 8px}
+.logo-wrap:active{cursor:grabbing}
+.logo{position:relative;font-size:clamp(42px,10vw,94px);font-weight:800;letter-spacing:.13em;line-height:1;color:#edf2e9;white-space:nowrap;transform-style:preserve-3d;text-shadow:0 1px 0 #c9d1c5,0 2px 0 #b6c0b2,0 3px 0 #9aa594,0 4px 0 #7c8878,0 5px 0 #65715f,0 6px 0 #4e594a,0 7px 0 #394335,0 8px 0 #293326,0 15px 24px #000c,0 0 34px #b8f36b25}
+.logo span{color:var(--green);text-shadow:0 1px 0 #d7f9b0,0 2px 0 #a5d76a,0 3px 0 #83b34e,0 4px 0 #638b3b,0 5px 0 #49682b,0 6px 0 #354d20,0 7px 0 #243619,0 8px 0 #172511,0 15px 24px #000c,0 0 32px #b8f36b55}
+.reflection{position:absolute;left:0;right:0;top:100%;margin-top:22px;font-size:clamp(42px,10vw,94px);font-weight:800;letter-spacing:.13em;line-height:1;color:#dce5d8;opacity:.09;transform:scaleY(-.42);filter:blur(2px);pointer-events:none}
+.hint{font-size:12px;color:#929b91;margin-top:-2px}
 .controls{display:flex;justify-content:center;gap:10px;margin-top:20px}
 button{border:1px solid #39443a;background:#141a15;color:#f3f6ef;padding:12px 18px;border-radius:999px;font-size:12px;cursor:pointer}
 button.primary{background:var(--green);border-color:var(--green);color:#10150c;font-weight:650}
 button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-footer{margin-top:34px;color:#657066;font-size:10px;letter-spacing:.18em}
-@media(max-width:420px){.stage{height:290px}.card{border-radius:15px}.controls{gap:7px}button{padding:11px 14px}}
+footer{margin-top:34px;color:#657066;font-size:10px;letter-spacing:.2em}
+@media(max-width:420px){.stage{height:290px}.logo{letter-spacing:.08em}.reflection{letter-spacing:.08em}.controls{gap:7px}button{padding:11px 14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">Tap into something better</div>
+  <div class="eyebrow">A new dimension of connection</div>
   <h1>ARVELLE</h1>
-  <p class="sub">Интерактивная 3D-демонстрация NFC-карты. Поверни её пальцем или мышью.</p>
-  <section class="stage" id="stage" aria-label="Интерактивная 3D-карта">
-    <div class="card-wrap" id="card" role="img" aria-label="Чёрная NFC-карта ARVELLE">
-      <div class="card front">
-        <div class="brand">ARV<span>E</span>LLE</div>
-        <div class="nfc" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="card-bottom"><div class="tag">SMART BUSINESS CARD</div><div class="chip"></div></div>
-      </div>
-      <div class="card back"><div><div class="back-brand">ARVELLE</div><small>CONNECT • SHARE • GROW</small></div></div>
+  <p class="sub">Объёмный 3D-логотип ARVELLE. Поверни его пальцем или мышью.</p>
+  <section class="stage" id="stage" aria-label="Интерактивный 3D-логотип">
+    <div class="logo-wrap" id="logoWrap" role="img" aria-label="Объёмный логотип ARVELLE">
+      <div class="logo">ARV<span>E</span>LLE</div>
+      <div class="reflection" aria-hidden="true">ARV<span>E</span>LLE</div>
     </div>
   </section>
-  <div class="hint">Проведи пальцем по карте, чтобы вращать её</div>
+  <div class="hint">Проведи пальцем по логотипу, чтобы вращать его</div>
   <div class="controls">
-    <button class="primary" id="spin">Автовращение</button>
+    <button class="primary" id="spin">Остановить вращение</button>
     <button id="reset">Сбросить вид</button>
   </div>
-  <footer>ARVELLE · 3D CONCEPT</footer>
+  <footer>ARVELLE · 3D BRAND CONCEPT</footer>
 </main>
 <script>
-const card=document.getElementById('card'),stage=document.getElementById('stage');
-let rx=-12,ry=-24,down=false,lastX=0,lastY=0,auto=true,frame;
-function render(){card.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';}
-function animate(){if(auto&&!down){ry+=.22;render()}frame=requestAnimationFrame(animate)}
-function point(e){return e.touches?e.touches[0]:e}
-function start(e){down=true;auto=false;const p=point(e);lastX=p.clientX;lastY=p.clientY;card.style.transition='none'}
-function move(e){if(!down)return;const p=point(e);ry+=(p.clientX-lastX)*.65;rx-=(p.clientY-lastY)*.55;rx=Math.max(-55,Math.min(55,rx));lastX=p.clientX;lastY=p.clientY;render()}
-function end(){down=false;card.style.transition='transform .12s ease-out'}
-card.addEventListener('pointerdown',e=>{card.setPointerCapture(e.pointerId);start(e)});
-card.addEventListener('pointermove',move);card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+const logo=document.getElementById('logoWrap');
+let rx=-8,ry=-22,down=false,lastX=0,lastY=0,auto=true;
+function render(){logo.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';}
+function animate(){if(auto&&!down){ry+=.2;render()}requestAnimationFrame(animate)}
+function start(e){down=true;auto=false;lastX=e.clientX;lastY=e.clientY;logo.style.transition='none';document.getElementById('spin').textContent='Автовращение'}
+function move(e){if(!down)return;ry+=(e.clientX-lastX)*.65;rx-=(e.clientY-lastY)*.55;rx=Math.max(-45,Math.min(45,rx));lastX=e.clientX;lastY=e.clientY;render()}
+function end(){down=false;logo.style.transition='transform .15s ease-out'}
+logo.addEventListener('pointerdown',e=>{logo.setPointerCapture(e.pointerId);start(e)});
+logo.addEventListener('pointermove',move);logo.addEventListener('pointerup',end);logo.addEventListener('pointercancel',end);
 document.getElementById('spin').addEventListener('click',()=>{auto=!auto;document.getElementById('spin').textContent=auto?'Остановить вращение':'Автовращение'});
-document.getElementById('reset').addEventListener('click',()=>{rx=-12;ry=-24;auto=false;render();document.getElementById('spin').textContent='Автовращение'});
+document.getElementById('reset').addEventListener('click',()=>{rx=-8;ry=-22;auto=false;render();document.getElementById('spin').textContent='Автовращение'});
 render();animate();
 </script>
 </body>
