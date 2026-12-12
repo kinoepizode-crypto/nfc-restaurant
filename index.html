@@ -218,8 +218,8 @@ button:focus-visible,a:focus-visible{
 </section>
 
 <section id="restaurantBooking" class="section" hidden>
-<h2 class="section-title">🍽️ Забронировать столик</h2>
-<div class="card">
+<button id="restaurantBookingToggle" class="action" type="button" aria-expanded="false" onclick="toggleRestaurantBooking()">🍽️ Забронировать столик</button>
+<div id="restaurantBookingForm" class="card" hidden>
 <label class="field-label">Ваше имя</label>
 <input class="field" id="restaurantName" placeholder="Как вас зовут?">
 <label class="field-label">Телефон</label>
@@ -371,13 +371,13 @@ const t=dict[lang]||dict.ru;
 const set=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.textContent=value};
 const placeholder=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.placeholder=value};
 set("#linksTitle",t.linksTitle);set("#wifiSection h2",t.wifiTitle);set("#copyButton",t.copy);
-set("#restaurantBooking h2",t.restaurantTitle);set("#dentalBooking h2",t.dentalTitle);set("#barberBooking h2",t.barberTitle);
+set("#restaurantBookingToggle",t.restaurantTitle);set("#dentalBooking h2",t.dentalTitle);set("#barberBooking h2",t.barberTitle);
 set("#ratingForm button",t.send);set("#addressSection h2",t.address);set("#reviewsSection h2",t.reviews);set("#reviews",t.viewReviews);
 set("main > section.section > button.action",t.share);
 set("#qrSection .card > div",t.qr);set("#qrSection .muted",t.qrHint);
 set("#restaurantBooking label:nth-of-type(1)",t.yourName);set("#restaurantBooking label:nth-of-type(2)",t.phone);set("#restaurantBooking label:nth-of-type(3)",t.date);set("#restaurantBooking label:nth-of-type(4)",t.time);set("#restaurantBooking label:nth-of-type(5)",t.guests);set("#restaurantBooking label:nth-of-type(6)",t.comment);
 placeholder("#restaurantName",t.namePlaceholder);placeholder("#restaurantPhone",t.phonePlaceholder);placeholder("#restaurantComment",t.wishes);
-set("#restaurantBooking button",t.book);set("#restaurantBooking .muted",t.ownerConfirm);
+set("#restaurantBookingForm button",t.book);set("#restaurantBooking .muted",t.ownerConfirm);
 set("#dentalBooking label:nth-of-type(1)",t.service);set("#dentalBooking label:nth-of-type(2)",t.yourName);set("#dentalBooking label:nth-of-type(3)",t.phone);set("#dentalBooking label:nth-of-type(4)",t.date);set("#dentalBooking label:nth-of-type(5)",t.time);set("#dentalBooking label:nth-of-type(6)",t.comment);
 placeholder("#dentalName",t.namePlaceholder);placeholder("#dentalPhone",t.phonePlaceholder);placeholder("#dentalComment",t.dentalComment);
 set("#dentalBooking button",t.book);set("#dentalBooking .muted",t.clinicConfirm);
@@ -419,6 +419,14 @@ function openWhatsApp(message){
 const n=waNumber(loadedBusiness?.whatsapp);
 if(!n){alert("Владелец не указал WhatsApp.");return}
 window.open("https://wa.me/"+n+"?text="+encodeURIComponent(message),"_blank");
+}
+function toggleRestaurantBooking(){
+const form=document.getElementById("restaurantBookingForm");
+const button=document.getElementById("restaurantBookingToggle");
+const opening=form.hidden;
+form.hidden=!opening;
+button.setAttribute("aria-expanded",String(opening));
+button.textContent=opening?({ru:"✕ Скрыть форму",kg:"✕ Форманы жабуу",en:"✕ Hide booking form"}[activeLang]||"✕ Скрыть форму"):({ru:"🍽️ Забронировать столик",kg:"🍽️ Стол брондоо",en:"🍽️ Book a table"}[activeLang]||"🍽️ Забронировать столик");
 }
 function sendRestaurantBooking(){
 const v=id=>document.getElementById(id).value.trim();
