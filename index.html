@@ -337,8 +337,8 @@ document.documentElement.lang=lang;
 ["ru","kg","en"].forEach(x=>document.getElementById("btn"+x).classList.toggle("active",x===lang));
 document.getElementById("eyebrow").textContent=T[lang].top;
 document.getElementById("copyButton").textContent=T[lang].copy;
-applyStaticTexts(lang);
 if(loadedBusiness)renderBusiness(loadedBusiness);
+applyStaticTexts(lang);
 }
 function applyStaticTexts(lang){
 const dict={
