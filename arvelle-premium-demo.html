@@ -1,69 +1,669 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11110f">
-<title>ARVELLE — Premium Demo</title>
+<title>ARVELLE Premium — Demo</title>
 <style>
-:root{--bg:#11110f;--paper:#eae5db;--muted:#aaa69d;--line:rgba(234,229,219,.16);--gold:#c6a77b;--serif:Georgia,'Times New Roman',serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.shell{max-width:1440px;margin:auto;padding:0 5.5vw}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:20px;letter-spacing:.28em;font-weight:600}.brand span{color:var(--gold)}.nav{display:flex;gap:34px;color:#c5c0b6;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.nav a{transition:color .25s}.nav a:hover{color:var(--gold)}.right{display:flex;align-items:center;gap:18px}.lang{border:1px solid var(--line);background:transparent;color:var(--paper);padding:9px 12px;font-size:11px;letter-spacing:.1em}.reserve{border:1px solid var(--gold);padding:13px 18px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;transition:.3s}.reserve:hover{background:var(--gold);color:#171613}.hero{min-height:690px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:4vw;padding-top:46px;padding-bottom:70px;position:relative;overflow:hidden}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase;display:flex;align-items:center;gap:14px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}h1{font:clamp(64px,8.5vw,132px)/.88 var(--serif);font-weight:400;letter-spacing:-.065em;margin:32px 0 28px;max-width:700px}h1 em{color:var(--gold);font-weight:400}.lead{max-width:390px;color:#b5b0a6;font:16px/1.8 var(--serif)}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:42px}.primary{display:inline-flex;align-items:center;gap:28px;background:var(--paper);color:#171613;padding:17px 20px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:transform .3s,background .3s}.primary:hover{transform:translateY(-4px);background:var(--gold)}.textlink{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#c8c2b7;border-bottom:1px solid var(--gold);padding-bottom:8px}.visual{height:570px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:min(40vw,500px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(177,132,82,.22),rgba(177,132,82,.05) 48%,transparent 70%);filter:blur(8px)}.orb{position:absolute;width:76%;aspect-ratio:1;border:1px solid rgba(198,167,123,.23);border-radius:50%;transform:rotate(-22deg) scaleY(.42)}.orb.two{width:91%;transform:rotate(35deg) scaleY(.4);border-color:rgba(234,229,219,.12)}.cup-scene{position:relative;width:310px;height:390px;display:grid;place-items:center;filter:drop-shadow(0 35px 35px rgba(0,0,0,.55));animation:float 6s ease-in-out infinite}.cup{position:relative;width:225px;height:285px;border-radius:28px 28px 70px 70px;background:linear-gradient(100deg,#24231f 0%,#5a4939 22%,#171715 48%,#3a3026 72%,#151513 100%);border:1px solid rgba(225,194,150,.5);box-shadow:inset 10px 0 18px rgba(255,255,255,.06),inset -12px 0 22px rgba(0,0,0,.5)}.cup:before{content:"";position:absolute;left:0;right:0;top:-13px;height:26px;border-radius:50%;background:linear-gradient(90deg,#171613,#776047,#211d18);border:1px solid #9b7954}.cup:after{content:"";position:absolute;left:13px;right:13px;top:2px;height:13px;border-radius:50%;background:#100f0d;box-shadow:inset 0 3px 4px #5b4027}.cup-handle{position:absolute;right:16px;top:90px;width:95px;height:125px;border:17px solid #5c4936;border-left:0;border-radius:0 70px 70px 0;z-index:-1;box-shadow:inset -5px 0 8px rgba(0,0,0,.5)}.cup-mark{position:absolute;top:112px;left:0;right:0;text-align:center;color:#dfc9a8;font:24px var(--serif);letter-spacing:.17em}.cup-mark small{display:block;font:8px Arial;letter-spacing:.35em;margin-top:8px;color:#c4a77f}.steam{position:absolute;top:-30px;left:45%;width:50px;height:90px;border-left:2px solid rgba(231,220,203,.25);border-radius:50%;transform:rotate(14deg);filter:blur(2px)}.stamp{position:absolute;bottom:40px;right:3%;width:105px;height:105px;border:1px solid rgba(198,167,123,.55);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--gold);font:11px/1.5 var(--serif);letter-spacing:.13em;transform:rotate(12deg)}.vertical{position:absolute;right:0;top:45%;writing-mode:vertical-rl;color:#827d73;font-size:9px;letter-spacing:.3em;text-transform:uppercase}.scroll{position:absolute;bottom:28px;left:5.5vw;display:flex;align-items:center;gap:15px;color:#77736b;font-size:9px;letter-spacing:.22em;text-transform:uppercase}.scroll:before{content:"";width:48px;height:1px;background:var(--gold)}.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0;overflow:hidden;white-space:nowrap;color:#b4a58e;font:italic 22px var(--serif);letter-spacing:.06em}.ticker span{padding:0 42px}.section{padding:120px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px}.section h2{font:clamp(42px,6vw,76px)/.98 var(--serif);font-weight:400;letter-spacing:-.045em;margin:18px 0 0}.section h2 em{color:var(--gold);font-weight:400}.section-note{max-width:280px;color:#aaa69d;font:14px/1.7 var(--serif)}.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.feature{padding:34px 30px 38px 0;min-height:190px}.feature+.feature{border-left:1px solid var(--line);padding-left:30px}.num{color:var(--gold);font:italic 14px var(--serif)}.feature h3{font:26px var(--serif);font-weight:400;margin:24px 0 12px}.feature p{color:#9f9a90;font:13px/1.7 Arial;max-width:260px}.experience{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.photo{height:540px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#987454 0,#443426 27%,#201b16 62%,#12110f 100%)}.photo:before,.photo:after{content:"";position:absolute;border:1px solid rgba(228,199,161,.3);border-radius:50%;width:440px;height:440px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(30deg) scaleY(.38)}.photo:after{width:340px;height:340px;transform:translate(-50%,-50%) rotate(-35deg) scaleY(.45)}.photo-label{position:absolute;bottom:28px;left:28px;font:italic 22px var(--serif);color:#e8d9c2}.experience-copy p{color:#aaa69d;font:16px/1.9 var(--serif);max-width:420px;margin:28px 0 36px}.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;border-top:1px solid var(--line)}.menu-item{display:flex;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}.menu-item h3{font:22px var(--serif);font-weight:400;margin:0 0 8px}.menu-item p{color:#8e897f;font-size:11px;margin:0}.price{color:var(--gold);font:italic 18px var(--serif);white-space:nowrap}.closing{padding:100px 0 120px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(150,109,65,.17),transparent 60%);border-top:1px solid var(--line)}.closing h2{font:clamp(48px,7vw,90px)/.95 var(--serif);font-weight:400;letter-spacing:-.05em;margin:22px auto 28px;max-width:800px}.closing p{color:#aaa69d;font:15px var(--serif);margin-bottom:35px}.footer{border-top:1px solid var(--line);padding:28px 0;display:flex;justify-content:space-between;color:#77736b;font-size:10px;letter-spacing:.12em}.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.show{opacity:1;transform:none}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
-@media(max-width:800px){.shell{padding:0 22px}.topbar{height:70px}.nav{display:none}.brand{font-size:17px}.reserve{padding:11px 12px;font-size:9px}.hero{grid-template-columns:1fr;padding-top:65px;min-height:auto}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(65px,16vw,100px);margin:25px 0}.lead{font-size:15px}.visual{height:410px;margin-top:-10px}.cup-scene{transform:scale(.8)}.stamp{right:5%;bottom:12px}.vertical{display:none}.scroll{display:none}.section{padding:80px 0}.section-head{display:block}.section-note{margin-top:22px}.features{grid-template-columns:1fr}.feature,.feature+.feature{border-left:0;padding:27px 0;min-height:auto;border-bottom:1px solid var(--line)}.feature:last-child{border-bottom:0}.experience{grid-template-columns:1fr;gap:35px}.photo{height:390px}.menu{grid-template-columns:1fr}.closing{padding:80px 0}.footer{gap:16px;flex-wrap:wrap}.ticker{font-size:18px}.hero-actions{gap:20px}.primary{gap:15px;padding:16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#080909;color:#f5f6f5;font-family:Arial}
+.container{width:min(100% - 28px,680px);margin:auto}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px;padding:24px 0}
+.brand span{color:#aeb8b0}
+.lang{display:flex;gap:8px;margin-bottom:16px}
+button{cursor:pointer}
+.lang button{padding:10px 16px;border:1px solid #292e2b;border-radius:30px;background:#151817;color:white}
+.lang button.active{background:white;color:#111}
+.hero,.card{background:#141616;border:1px solid #292e2b;border-radius:20px;padding:20px}
+.hero{background:linear-gradient(145deg,#1b1e1d,#111313)}
+h1{font-size:34px;overflow-wrap:anywhere}
+.description{white-space:pre-wrap;color:#c0c6c1;line-height:1.7}
+.logo{max-width:100px;max-height:100px;border-radius:16px}
+.cover{width:100%;max-height:260px;object-fit:cover;border-radius:14px}
+.category{display:inline-block;background:#292e2b;padding:9px 14px;border-radius:20px}
+.section{margin-top:24px}
+.section-title{font-size:16px;margin-bottom:13px}
+.muted{color:#a0a6a1;font-size:13px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link-disabled{opacity:.58;cursor:default;filter:saturate(.55)}
+.link{display:flex;align-items:center;gap:10px;padding:15px;background:#141616;border:1px solid #292e2b;border-radius:15px;color:white;text-decoration:none;overflow-wrap:anywhere}
+.field{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #292e2b;border-radius:12px;background:#0d1010;color:white;font-size:15px}
+.field-label{display:block;font-size:12px;color:#b8c0ba;font-weight:bold}
+.action{width:100%;padding:15px;border:0;border-radius:13px;background:white;color:#111;font-weight:bold;margin-top:10px}
+.whatsapp{background:#25D366;color:#06150b}
+#feedbackMessage{width:100%;min-height:100px;padding:13px;background:#0d1010;color:white;border:1px solid #292e2b;border-radius:12px}
+#stars span{font-size:35px;cursor:pointer}
+.footer{text-align:center;color:#7f8982;padding:35px 0}
+#status{color:#ffb8a8;text-align:center;overflow-wrap:anywhere}
+
+/* ARVELLE premium refresh */
+:root{color-scheme:dark;--bg:#090e0c;--panel:#111a15;--panel2:#17231b;--line:#293a2e;--green:#9bc58a;--green2:#c5e5b6;--text:#f2f6f0;--muted:#a5b3a7}
+body{background:radial-gradient(ellipse at 50% -10%,#1b3021 0%,#0b120e 42%,#080c0a 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.1px;min-height:100vh}
+.container{width:min(100% - 32px,720px);padding-bottom:24px}
+.brand{font-size:22px;letter-spacing:2.8px;padding:26px 2px 20px}
+.brand span{color:var(--green)}
+.lang{gap:9px;margin-bottom:18px}
+.lang button{min-width:54px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#111a15;color:#d8e5d8;font-weight:700;transition:.2s}
+.lang button.active{background:var(--green);border-color:var(--green);color:#0a130c;box-shadow:0 5px 18px #9bc58a30}
+.hero,.card{background:linear-gradient(145deg,#17221b,#101713);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 36px #0005}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";display:block;position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.7}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-1px;margin:16px 0 12px}
+#eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;margin-top:12px}
+.description{color:#c4d0c5;line-height:1.75;font-size:15px}
+.logo{max-width:92px;max-height:92px;border:1px solid #ffffff20;border-radius:22px;object-fit:cover}
+.cover{width:100%;max-height:280px;object-fit:cover;border-radius:18px;margin-top:14px}
+.category{background:#263b2c;border:1px solid #3d5a42;color:#c7e5bd;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:700}
+.section{margin-top:26px}
+.section-title{font-size:17px;font-weight:800;letter-spacing:.1px;margin:0 0 13px;color:#eaf2e8}
+.muted{color:var(--muted);line-height:1.6}
+.links{gap:11px}
+.link{min-width:0;background:linear-gradient(145deg,#17221b,#111914);border:1px solid var(--line);border-radius:16px;color:#e9f2e8;padding:16px;font-weight:650;transition:transform .18s,border-color .18s}
+.link:active{transform:scale(.98);border-color:var(--green)}
+.field,#feedbackMessage{background:#0b120e;border:1px solid #344639;border-radius:14px;color:var(--text);padding:15px;font:inherit;outline:none}
+.field:focus,#feedbackMessage:focus{border-color:var(--green);box-shadow:0 0 0 3px #9bc58a20}
+.field-label{color:#c1d0c2;font-size:12px;letter-spacing:.4px}
+.action{background:linear-gradient(135deg,#b6d9a5,#8dbb7d);color:#0c170e;border-radius:14px;padding:16px;font-size:14px;font-weight:800;letter-spacing:.2px;box-shadow:0 7px 18px #8dbb7d20;transition:transform .18s,filter .18s}
+.action:active{transform:scale(.985);filter:brightness(.95)}
+.action.whatsapp{background:linear-gradient(135deg,#45d483,#20b866);color:#062012}
+#stars span{color:#f2ca68}
+#status{color:#ffb7a8;margin-top:12px}
+.footer{color:#718276;font-size:12px;letter-spacing:2px}
+.quick-grid,.how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.quick-card,.how-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#17221b,#111914);color:var(--text);text-decoration:none}
+.quick-card .quick-icon{font-size:23px}
+.quick-card strong,.how-card strong{font-size:14px;line-height:1.35}
+.quick-card small,.how-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.how-card span{color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.5px}
+.how-section{margin-top:30px}
+@media(max-width:420px){.quick-grid,.how-grid{grid-template-columns:1fr 1fr}.quick-card,.how-card{padding:14px}}
+@media(max-width:420px){.container{width:min(100% - 24px,720px)}.hero,.card{padding:18px;border-radius:20px}.links{grid-template-columns:1fr}.brand{padding-top:20px}}
+
+
+/* Additional website builder themes */
+body.design-gold{background:radial-gradient(ellipse at 50% -10%,#3b2b16 0%,#17120d 45%,#0b0907 100%)}
+body.design-gold .hero,body.design-gold .card,body.design-gold .link,body.design-gold .quick-card,body.design-gold .how-card{background:linear-gradient(145deg,#2a2117,#17120e);border-color:#69502d}
+body.design-gold .category{background:#4b351b;border-color:#8d6b37;color:#f0d39a}
+body.design-gold .action{background:linear-gradient(135deg,#f0d39a,#bd914e);color:#201506}
+body.design-light{background:#f3f5f1;color:#1d2a20}
+body.design-light .brand,body.design-light h1,body.design-light .section-title{color:#203326}
+body.design-light .brand span{color:#557b59}
+body.design-light .hero,body.design-light .card,body.design-light .link,body.design-light .quick-card,body.design-light .how-card{background:#fff;color:#203326;border-color:#dce5dc;box-shadow:0 10px 28px #243b2410}
+body.design-light .description,body.design-light .muted,body.design-light .field-label{color:#526456}
+body.design-light .category{background:#e6f0e5;border-color:#c9ddc7;color:#315a37}
+body.design-light .field,body.design-light #feedbackMessage{background:#f8faf7;color:#203326;border-color:#d4dfd4}
+body.design-light .lang button{background:#fff;color:#203326;border-color:#d4dfd4}
+body.design-light .lang button.active{background:#426c48;color:#fff}
+body.design-light .footer{color:#718276}
+
+/* Дополнительные стили сайта */
+body.design-ocean{background:radial-gradient(ellipse at 50% -10%,#183b55 0%,#0b1722 45%,#070d13 100%)}
+body.design-ocean .hero,body.design-ocean .card,body.design-ocean .link,body.design-ocean .quick-card,body.design-ocean .how-card{background:linear-gradient(145deg,#142b3d,#0d1b28);border-color:#31536c;color:#edf6ff}
+body.design-ocean .category{background:#183d58;border-color:#39749a;color:#c5e8ff}
+body.design-ocean #eyebrow{color:#79c8f2}
+body.design-ocean .action{background:linear-gradient(135deg,#9bdcff,#4c9dc9);color:#071722}
+body.design-ocean .field,body.design-ocean #feedbackMessage{background:#091722;border-color:#31536c;color:#edf6ff}
+body.design-ocean .lang button{background:#102536;border-color:#31536c;color:#e6f4ff}
+body.design-ocean .lang button.active{background:#8bcdf1;color:#071722}
+body.design-rose{background:radial-gradient(ellipse at 50% -10%,#4a202c 0%,#1c1017 45%,#0b080b 100%)}
+body.design-rose .hero,body.design-rose .card,body.design-rose .link,body.design-rose .quick-card,body.design-rose .how-card{background:linear-gradient(145deg,#321923,#1c1017);border-color:#70404f;color:#fff0f3}
+body.design-rose .category{background:#542637;border-color:#96546a;color:#ffd6e1}
+body.design-rose #eyebrow{color:#e6a0b5}
+body.design-rose .action{background:linear-gradient(135deg,#f0b8c9,#bd718d);color:#250d17}
+body.design-rose .field,body.design-rose #feedbackMessage{background:#160c11;border-color:#70404f;color:#fff0f3}
+body.design-rose .lang button{background:#25131b;border-color:#70404f;color:#fff0f3}
+body.design-rose .lang button.active{background:#e6a0b5;color:#250d17}
+body.design-graphite{background:radial-gradient(ellipse at 50% -10%,#34383d 0%,#17191c 45%,#090a0b 100%)}
+body.design-graphite .hero,body.design-graphite .card,body.design-graphite .link,body.design-graphite .quick-card,body.design-graphite .how-card{background:linear-gradient(145deg,#25292d,#15181b);border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .category{background:#353b41;border-color:#666e76;color:#e1e6eb}
+body.design-graphite #eyebrow{color:#c2cbd3}
+body.design-graphite .action{background:linear-gradient(135deg,#e3e7eb,#aab2ba);color:#111518}
+body.design-graphite .field,body.design-graphite #feedbackMessage{background:#101316;border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .lang button{background:#202428;border-color:#4a5056;color:#f1f3f4}
+body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
+
+
+
+/* ARVELLE button interactions */
+@keyframes arvButtonIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.action,.link,.quick-card,.how-card,.lang button{
+ transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.action,.link{animation:arvButtonIn .55s cubic-bezier(.2,.7,.2,1) both}
+.action:hover,.link:hover,.quick-card:hover,.how-card:hover,.lang button:hover{
+ transform:translateY(-2px);
+ border-color:var(--green);
+ box-shadow:0 9px 24px #9bc58a20;
+}
+.action:active,.link:active,.quick-card:active,.how-card:active,.lang button:active{
+ transform:scale(.975);
+ filter:brightness(1.08);
+ box-shadow:0 3px 12px #9bc58a25;
+}
+button:focus-visible,a:focus-visible{
+ outline:2px solid var(--green2);
+ outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+ .action,.link,.quick-card,.how-card,.lang button{animation:none!important;transition:none!important}
+ .action:hover,.link:hover,.quick-card:hover,.how-card:hover,.lang button:hover,
+ .action:active,.link:active,.quick-card:active,.how-card:active,.lang button:active{transform:none}
+}
+
+/* ARVELLE entrance and scroll animations */
+@keyframes arvFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arvLogoIn{0%{opacity:0;transform:translateY(16px) scale(.88) rotate(-5deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes arvGlow{0%,100%{box-shadow:0 14px 36px #0005}50%{box-shadow:0 18px 42px #9bc58a18}}
+.hero.arv-intro{animation:arvGlow 6s ease-in-out 1.2s infinite}
+.hero .arv-hero-item{animation:arvFadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero #logo.arv-hero-item{animation:arvLogoIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero #cover.arv-hero-item{animation:arvFadeUp .9s .12s both}
+.hero #eyebrow.arv-hero-item{animation:arvFadeUp .8s .16s both}
+.hero #name.arv-hero-item{animation:arvFadeUp .85s .25s both}
+.hero #description.arv-hero-item{animation:arvFadeUp .85s .36s both}
+.hero #category.arv-hero-item{animation:arvFadeUp .8s .44s both}
+.arv-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.arv-reveal.arv-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+ .hero.arv-intro{animation:none}
+ .hero .arv-hero-item{animation:none!important}
+ .arv-reveal{opacity:1;transform:none;transition:none}
+}
+
+/* Compact expandable restaurant booking */
+.booking-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#202326,#17191b);color:var(--text);font:inherit;font-weight:800;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.booking-toggle span{color:var(--text);font-size:22px}
+.booking-toggle:active{transform:scale(.985)}
+#restaurantBookingForm{margin-top:12px;animation:arvFadeUp .35s ease both}
+
+/* ARVELLE PREMIUM DEMO: visual-only layer. Original page sections and functionality stay intact. */
+:root{color-scheme:dark;--arv-gold:#c8a875;--arv-cream:#f2eadc;--arv-line:rgba(220,190,132,.18)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(153,119,69,.19),transparent 42%),#090a09;color:var(--arv-cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em}
+.container{width:min(100% - 32px,760px)}
+.brand{font-size:13px;letter-spacing:.34em;font-weight:700;color:#e8d8bd;padding:30px 2px 24px}
+.brand span{color:var(--arv-gold)}
+.lang{gap:7px;margin-bottom:20px}
+.lang button{border:1px solid var(--arv-line);background:rgba(255,255,255,.035);color:#d8cbb7;border-radius:999px;padding:9px 15px;font-size:11px;letter-spacing:.12em}
+.lang button.active{background:var(--arv-cream);color:#17130e;border-color:var(--arv-cream)}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(125deg,rgba(40,34,25,.96),rgba(17,18,15,.98) 60%,rgba(31,26,19,.96));border:1px solid var(--arv-line);border-radius:8px;padding:clamp(25px,6vw,54px);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.hero:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-100px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,105,.22),transparent 68%);filter:blur(8px)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,8vw,64px);font-weight:400;line-height:1.02;letter-spacing:-.045em;margin:18px 0 16px}
+.description{color:#c9c0b2;line-height:1.85;font-size:14px;max-width:58ch}
+.logo{max-width:112px;max-height:112px;border-radius:4px;object-fit:cover;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.cover{max-height:340px;border-radius:4px;object-fit:cover;filter:saturate(.82)}
+.category{background:rgba(201,168,117,.1);border:1px solid var(--arv-line);border-radius:999px;color:#ddc59f;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:8px 13px}
+.section{margin-top:34px}
+.section-title{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:400;letter-spacing:-.025em;margin-bottom:16px;color:#f0e6d6}
+.card{background:linear-gradient(145deg,rgba(27,27,23,.96),rgba(17,18,16,.96));border:1px solid var(--arv-line);border-radius:7px;padding:20px;box-shadow:0 12px 35px rgba(0,0,0,.15)}
+button,.action,.link{transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.action,.link{border-radius:5px!important;border:1px solid rgba(201,168,117,.28)!important;background:linear-gradient(135deg,#c8a875,#a98551)!important;color:#17130e!important;font-weight:650;letter-spacing:.015em;box-shadow:0 8px 24px rgba(155,117,63,.12)}
+.action:hover,.link:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(155,117,63,.2)}
+.booking-toggle{background:linear-gradient(135deg,#29251e,#191914)!important;color:#ead9bd!important;border:1px solid var(--arv-line)!important;border-radius:5px!important}
+input,textarea,select{background:#10110f!important;border:1px solid rgba(201,168,117,.24)!important;border-radius:5px!important;color:#f2eadc!important}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--arv-gold)!important}
+@media(max-width:480px){.brand{padding-top:23px}.hero{padding:25px 21px}h1{font-size:42px}.section{margin-top:29px}.card{padding:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
-<header class="shell topbar">
-<a class="brand" href="#">ARVELLE<span>.</span></a>
-<nav class="nav"><a href="#story">О нас</a><a href="#menu">Меню</a><a href="#experience">Атмосфера</a></nav>
-<div class="right"><button class="lang" id="lang">RU⌄</button><a class="reserve" href="#menu">Открыть меню ↗</a></div>
+<div class="container">
+<header>
+<div class="brand">ARVELLE</div>
+<div class="lang">
+<button id="btnru" onclick="setLang('ru')">RU</button>
+<button id="btnkg" onclick="setLang('kg')">KG</button>
+<button id="btnen" onclick="setLang('en')">EN</button>
+</div>
 </header>
+
 <main>
-<section class="shell hero">
-<div class="hero-copy">
-<div class="eyebrow">Кофейня · Бишкек</div>
-<h1>Вкус<br>в <em>деталях.</em></h1>
-<p class="lead">Место, где хороший кофе встречается с тихими моментами. Создано для тех, кто ценит настоящее.</p>
-<div class="hero-actions"><a class="primary" href="#menu">Исследовать меню <span>↗</span></a><a class="textlink" href="#story">Наша история</a></div>
-</div>
-<div class="visual" aria-label="Декоративная композиция с кофейной чашкой">
-<div class="halo"></div><div class="orb"></div><div class="orb two"></div>
-<div class="cup-scene"><div class="steam"></div><div class="cup-handle"></div><div class="cup"><div class="cup-mark">ARVELLE<small>COFFEE HOUSE</small></div></div></div>
-<div class="stamp">CRAFTED<br>WITH CARE<br>✳</div><div class="vertical">A MOMENT FOR YOURSELF · 2026</div>
-</div>
-<div class="scroll">Листайте вниз</div>
+<section class="hero">
+<img id="logo" class="logo" hidden>
+<img id="cover" class="cover" hidden>
+<div id="eyebrow">ИНФОРМАЦИЯ О КОМПАНИИ</div>
+<h1 id="name">Загрузка...</h1>
+<p class="description" id="description"></p>
+<div id="category" class="category" hidden></div>
 </section>
-<div class="ticker"><span>Кофе с характером</span>✳<span>Моменты со вкусом</span>✳<span>Создано с заботой</span>✳<span>Кофе с характером</span></div>
-<section class="shell section" id="story">
-<div class="section-head reveal"><div><div class="eyebrow">Философия ARVELLE</div><h2>Не просто кофе.<br><em>Ваш момент.</em></h2></div><p class="section-note">Мы верим, что впечатление складывается из мелочей: аромата, света, вкуса и атмосферы.</p></div>
-<div class="features reveal">
-<article class="feature"><div class="num">01 / ВКУС</div><h3>Отборные зёрна</h3><p>Внимательно выбираем кофе и раскрываем его естественный характер.</p></article>
-<article class="feature"><div class="num">02 / АТМОСФЕРА</div><h3>Спокойный ритм</h3><p>Пространство, в котором можно замедлиться и побыть в моменте.</p></article>
-<article class="feature"><div class="num">03 / ЗАБОТА</div><h3>В каждой детали</h3><p>От первого приветствия до последнего глотка — всё имеет значение.</p></article>
+
+<section id="customSection" class="section" hidden>
+<div class="card">
+<img id="customSectionImage" class="cover" hidden>
+<h2 class="section-title" id="customSectionTitle"></h2>
+<p class="description" id="customSectionText"></p>
 </div>
 </section>
-<section class="shell section experience" id="experience">
-<div class="photo reveal"><div class="photo-label">A little pause in your day.</div></div>
-<div class="experience-copy reveal"><div class="eyebrow">Пространство</div><h2>Останьтесь<br>ещё <em>на минуту.</em></h2><p>Загляните по пути, назначьте встречу или просто выберите столик у окна. Здесь всегда найдётся место для вашего момента.</p><a class="textlink" href="#menu">Посмотреть меню ↗</a></div>
-</section>
-<section class="shell section" id="menu">
-<div class="section-head reveal"><div><div class="eyebrow">Выбор бариста</div><h2>Меню <em>сегодня.</em></h2></div><p class="section-note">Небольшая подборка любимых напитков. Полное меню можно открыть по NFC-карте.</p></div>
-<div class="menu reveal">
-<div class="menu-item"><div><h3>Эспрессо</h3><p>Насыщенный вкус · классика</p></div><div class="price">150 сом</div></div>
-<div class="menu-item"><div><h3>Капучино</h3><p>Двойной эспрессо · нежная текстура</p></div><div class="price">220 сом</div></div>
-<div class="menu-item"><div><h3>Латте</h3><p>Мягкий кофе · молоко</p></div><div class="price">240 сом</div></div>
-<div class="menu-item"><div><h3>Раф ванильный</h3><p>Сливочный · аромат ванили</p></div><div class="price">280 сом</div></div>
+
+<section id="wifiSection" class="section" hidden>
+<h2 class="section-title">📶 Wi-Fi</h2>
+<div class="card">
+<strong id="wifiName"></strong>
+<p id="wifiPassword" class="muted"></p>
+<button class="action" onclick="copyPassword()" id="copyButton">Скопировать пароль</button>
 </div>
 </section>
-<section class="closing"><div class="eyebrow" style="justify-content:center">Ваш следующий любимый момент</div><h2>Хороший день<br>начинается <em>здесь.</em></h2><p>Будем рады видеть вас в ARVELLE.</p><a class="primary" href="#menu">Выбрать напиток <span>↗</span></a></section>
-</main>
-<footer class="shell footer"><span>© 2026 ARVELLE</span><span>PREMIUM DIGITAL EXPERIENCE</span><span>СОЗДАНО С ARVELLE</span></footer>
+
+<section id="linksSection" class="section" hidden>
+<h2 class="section-title" id="linksTitle">Google · WhatsApp · Instagram</h2>
+<div class="links" id="links"></div>
+</section>
+
+<section id="restaurantBooking" class="section" hidden>
+<button id="restaurantBookingToggle" class="booking-toggle" type="button" aria-expanded="false" onclick="toggleRestaurantBooking()">🍽️ Забронировать столик</button>
+<div id="restaurantBookingForm" class="card" hidden>
+<label class="field-label">Ваше имя</label>
+<input class="field" id="restaurantName" placeholder="Как вас зовут?">
+<label class="field-label">Телефон</label>
+<input class="field" id="restaurantPhone" placeholder="+996..." type="tel">
+<label class="field-label">Дата</label>
+<input class="field" id="restaurantDate" type="date">
+<label class="field-label">Время</label>
+<input class="field" id="restaurantTime" type="time">
+<label class="field-label">Количество гостей</label>
+<select class="field" id="restaurantGuests">
+<option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+</select>
+<label class="field-label">Комментарий</label>
+<input class="field" id="restaurantComment" placeholder="Пожелания">
+<button class="action whatsapp" onclick="sendRestaurantBooking()">Забронировать через WhatsApp</button>
+<p class="muted">Бронь подтвердит владелец.</p>
+</div>
+</section>
+
+
+<section id="dentalBooking" class="section" hidden>
+<h2 class="section-title">🦷 Запись на приём</h2>
+<div class="card">
+<label class="field-label">Услуга</label>
+<select class="field" id="dentalService"><option>Консультация стоматолога</option><option>Лечение зубов</option><option>Профессиональная чистка</option><option>Отбеливание</option><option>Удаление зуба</option><option>Другая услуга</option></select>
+<label class="field-label">Ваше имя</label><input class="field" id="dentalName" placeholder="Ваше имя">
+<label class="field-label">Телефон</label><input class="field" id="dentalPhone" placeholder="+996..." type="tel">
+<label class="field-label">Дата</label><input class="field" id="dentalDate" type="date">
+<label class="field-label">Время</label><input class="field" id="dentalTime" type="time">
+<label class="field-label">Комментарий</label><input class="field" id="dentalComment" placeholder="Пожелания или вопрос">
+<button class="action whatsapp" onclick="sendDentalBooking()">Записаться через WhatsApp</button>
+<p class="muted">Запись подтвердит клиника.</p>
+</div>
+</section>
+<section id="barberBooking" class="section" hidden>
+<h2 class="section-title">💈 Записаться на услугу</h2>
+<div class="card">
+<label class="field-label">Услуга</label>
+<select class="field" id="barberService">
+<option>Мужская стрижка</option><option>Стрижка машинкой</option><option>Оформление бороды</option><option>Стрижка + борода</option><option>Детская стрижка</option><option>Другая услуга</option>
+</select>
+<label class="field-label">Мастер</label>
+<input class="field" id="barberMaster" placeholder="Имя мастера">
+<label class="field-label">Ваше имя</label>
+<input class="field" id="barberName" placeholder="Ваше имя">
+<label class="field-label">Телефон</label>
+<input class="field" id="barberPhone" placeholder="+996..." type="tel">
+<label class="field-label">Дата</label>
+<input class="field" id="barberDate" type="date">
+<label class="field-label">Время</label>
+<input class="field" id="barberTime" type="time">
+<button class="action whatsapp" onclick="sendBarberBooking()">Записаться через WhatsApp</button>
+<p class="muted">Время подтвердит мастер.</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">⭐ Оцените наше заведение</h2>
+<div class="card">
+<p class="muted" style="text-align:center">Нам важно ваше мнение</p>
+<div id="stars" style="display:flex;justify-content:center;gap:10px">
+<span onclick="chooseRating(1)">☆</span>
+<span onclick="chooseRating(2)">☆</span>
+<span onclick="chooseRating(3)">☆</span>
+<span onclick="chooseRating(4)">☆</span>
+<span onclick="chooseRating(5)">☆</span>
+</div>
+<div id="ratingForm" hidden>
+<textarea id="feedbackMessage" placeholder="Ваше замечание..."></textarea>
+<button class="action" onclick="sendFeedback()">Отправить отзыв</button>
+</div>
+<p id="ratingMessage" style="text-align:center"></p>
+</div>
+</section>
+
+<section id="addressSection" class="section" hidden>
+<h2 class="section-title">📍 Адрес</h2>
+<div class="card" id="address"></div>
+</section>
+
+<section id="reviewsSection" class="section" hidden>
+<h2 class="section-title">⭐ Отзывы</h2>
+<a class="link" id="reviews" target="_blank" rel="noopener">Посмотреть отзывы ↗</a>
+</section>
+
+<section class="section">
+<button id="shareButton" class="action" onclick="sharePage()">↗ Поделиться страницей</button>
+</section>
+<section id="qrSection" class="section" hidden><div class="card" style="text-align:center;padding:14px"><div style="font-weight:700;margin-bottom:8px">📱 QR-код страницы</div><img id="pageQr" alt="QR-код страницы заведения" width="100" height="100" style="display:block;width:100px;height:100px;object-fit:contain;margin:0 auto;border-radius:8px;background:#fff;padding:4px"><p class="muted" style="font-size:12px;margin:8px 0 0">Наведите камеру телефона, чтобы открыть страницу</p></div></section></main>
+<div id="status"></div>
+<footer class="footer">ARVELLE</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-const lang=document.getElementById('lang');let isEn=false;
-lang.addEventListener('click',()=>{isEn=!isEn;lang.textContent=isEn?'EN⌄':'RU⌄';document.documentElement.lang=isEn?'en':'ru';document.querySelector('.eyebrow').textContent=isEn?'COFFEE HOUSE · BISHKEK':'Кофейня · Бишкек';document.querySelector('h1').innerHTML=isEn?'Taste<br>in <em>details.</em>':'Вкус<br>в <em>деталях.</em>';document.querySelector('.lead').textContent=isEn?'A place where good coffee meets quiet moments. Made for those who value the real thing.':'Место, где хороший кофе встречается с тихими моментами. Создано для тех, кто ценит настоящее.';});
+const client=window.supabase.createClient(
+"https://pyeydqohexospkzzehtz.supabase.co",
+"sb_publishable_X_pgMWZNfTyELx6z-Y4f1Q_3qwj6FEc"
+);
+const demoBusinessId="797bc6ec-0df3-4198-bb06-90c1456efc69";
+const requestedSlug=new URLSearchParams(location.search).get("slug");
+let loadedBusiness=null,wifiPass="",selectedRating=0,activeLang="ru";
+
+const T={
+ru:{top:"ИНФОРМАЦИЯ О КОМПАНИИ",copy:"Скопировать пароль",pass:"Пароль:",none:"Пароль не указан",copied:"Пароль скопирован!",error:"Не удалось загрузить компанию",labels:["Меню и услуги","Позвонить","Instagram","WhatsApp","Google Maps"]},
+kg:{top:"КОМПАНИЯ ЖӨНҮНӨ МААЛЫМАТ",copy:"Сырсөздү көчүрүү",pass:"Сырсөз:",none:"Сырсөз көрсөтүлгөн эмес",copied:"Сырсөз көчүрүлдү!",error:"Компания жүктөлгөн жок",labels:["Меню жана кызматтар","Чалуу","Instagram","WhatsApp","Google Maps"]},
+en:{top:"BUSINESS INFORMATION",copy:"Copy password",pass:"Password:",none:"No password",copied:"Password copied!",error:"Could not load business",labels:["Menu & services","Call","Instagram","WhatsApp","Google Maps"]}
+};
+
+function setLang(lang){
+const loyaltyTexts={ru:["7+1 — бонусная программа","Покупаете 7 кофе — 8-й получаете бесплатно!","Спросите у бариста о бонусной карточке."],kg:["7+1 — бонусдук программа","7 кофе сатып алыңыз — 8-чи акысыз!","Бонус картасы тууралуу баристадан сураңыз."],en:["7+1 — loyalty program","Buy 7 coffees — get the 8th free!","Ask the barista about the loyalty card."]};
+["loyaltyTitle","loyaltyText","loyaltyNote"].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=loyaltyTexts[lang][i];});
+activeLang=lang;
+document.documentElement.lang=lang;
+["ru","kg","en"].forEach(x=>document.getElementById("btn"+x).classList.toggle("active",x===lang));
+document.getElementById("eyebrow").textContent=T[lang].top;
+document.getElementById("copyButton").textContent=T[lang].copy;
+if(loadedBusiness)renderBusiness(loadedBusiness);
+applyStaticTexts(lang);
+}
+function applyStaticTexts(lang){
+const dict={
+ru:{
+linksTitle:"Google · WhatsApp · Instagram",wifiTitle:"📶 Wi-Fi",copy:"Скопировать пароль",
+restaurantTitle:"🍽️ Забронировать столик",yourName:"Ваше имя",namePlaceholder:"Как вас зовут?",phone:"Телефон",phonePlaceholder:"+996...",date:"Дата",time:"Время",guests:"Количество гостей",comment:"Комментарий",wishes:"Пожелания",book:"Забронировать через WhatsApp",ownerConfirm:"Бронь подтвердит владелец.",
+dentalTitle:"🦷 Запись на приём",service:"Услуга",dentalOptions:["Консультация стоматолога","Лечение зубов","Профессиональная чистка","Отбеливание","Удаление зуба","Другая услуга"],dentalComment:"Пожелания или вопрос",clinicConfirm:"Запись подтвердит клиника.",
+barberTitle:"💈 Записаться на услугу",master:"Мастер",masterName:"Имя мастера",barberOptions:["Мужская стрижка","Стрижка машинкой","Оформление бороды","Стрижка + борода","Детская стрижка","Другая услуга"],masterConfirm:"Время подтвердит мастер.",
+ratingTitle:"⭐ Оцените наше заведение",feedbackMatters:"Нам важно ваше мнение",feedbackPlaceholder:"Ваше замечание...",send:"Отправить отзыв",address:"📍 Адрес",reviews:"⭐ Отзывы",viewReviews:"Посмотреть отзывы ↗",share:"↗ Поделиться страницей",qr:"📱 QR-код страницы",qrHint:"Наведите камеру телефона, чтобы открыть страницу",
+menu:"Меню",call:"Телефон",instagram:"Instagram",whatsapp:"WhatsApp",maps:"Google Карты",open2gis:"📍 Открыть в 2ГИС ↗"
+},
+kg:{
+linksTitle:"Google · WhatsApp · Instagram",wifiTitle:"📶 Wi-Fi",copy:"Сырсөздү көчүрүү",
+restaurantTitle:"🍽️ Стол брондоо",yourName:"Атыңыз",namePlaceholder:"Атыңыз ким?",phone:"Телефон",phonePlaceholder:"+996...",date:"Күн",time:"Убакыт",guests:"Коноктордун саны",comment:"Комментарий",wishes:"Каалоолор",book:"WhatsApp аркылуу брондоо",ownerConfirm:"Бронду ээси ырастайт.",
+dentalTitle:"🦷 Кабыл алууга жазылуу",service:"Кызмат",dentalOptions:["Стоматологдун кеңеши","Тишти дарылоо","Кесиптик тазалоо","Тишти агартуу","Тишти жулдуруу","Башка кызмат"],dentalComment:"Каалоо же суроо",clinicConfirm:"Жазылууну клиника ырастайт.",
+barberTitle:"💈 Кызматка жазылуу",master:"Уста",masterName:"Устанын аты",barberOptions:["Эркектердин чач кыркуусу","Машинка менен кыркуу","Сакалды жасалгалоо","Чач кыркуу + сакал","Балдардын чач кыркуусу","Башка кызмат"],masterConfirm:"Убакытты уста ырастайт.",
+ratingTitle:"⭐ Бизге баа бериңиз",feedbackMatters:"Сиздин пикириңиз биз үчүн маанилүү",feedbackPlaceholder:"Сиздин комментарий...",send:"Пикир жөнөтүү",address:"📍 Дарек",reviews:"⭐ Пикирлер",viewReviews:"Пикирлерди көрүү ↗",share:"↗ Баракчаны бөлүшүү",qr:"📱 Баракчанын QR-коду",qrHint:"Баракчаны ачуу үчүн телефондун камерасын багыттаңыз",
+menu:"Меню",call:"Телефон",instagram:"Instagram",whatsapp:"WhatsApp",maps:"Google Карта",open2gis:"📍 2ГИСте ачуу ↗"
+},
+en:{
+linksTitle:"Google · WhatsApp · Instagram",wifiTitle:"📶 Wi-Fi",copy:"Copy password",
+restaurantTitle:"🍽️ Book a table",yourName:"Your name",namePlaceholder:"What is your name?",phone:"Phone",phonePlaceholder:"+996...",date:"Date",time:"Time",guests:"Number of guests",comment:"Comment",wishes:"Your wishes",book:"Book via WhatsApp",ownerConfirm:"The owner will confirm your booking.",
+dentalTitle:"🦷 Book an appointment",service:"Service",dentalOptions:["Dentist consultation","Dental treatment","Professional cleaning","Whitening","Tooth extraction","Other service"],dentalComment:"Wishes or questions",clinicConfirm:"The clinic will confirm your appointment.",
+barberTitle:"💈 Book a service",master:"Master",masterName:"Master's name",barberOptions:["Men's haircut","Clipper haircut","Beard trim","Haircut + beard","Children's haircut","Other service"],masterConfirm:"The master will confirm the time.",
+ratingTitle:"⭐ Rate our establishment",feedbackMatters:"Your feedback matters",feedbackPlaceholder:"Your comment...",send:"Send review",address:"📍 Address",reviews:"⭐ Reviews",viewReviews:"View reviews ↗",share:"↗ Share page",qr:"📱 Page QR code",qrHint:"Point your phone camera to open this page",
+menu:"Menu",call:"Phone",instagram:"Instagram",whatsapp:"WhatsApp",maps:"Google Maps",open2gis:"📍 Open in 2GIS ↗"
+}
+};
+const t=dict[lang]||dict.ru;
+const set=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.textContent=value};
+const placeholder=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.placeholder=value};
+set("#linksTitle",t.linksTitle);set("#wifiSection h2",t.wifiTitle);set("#copyButton",t.copy);
+set("#restaurantBookingToggle",t.restaurantTitle);set("#dentalBooking h2",t.dentalTitle);set("#barberBooking h2",t.barberTitle);
+set("#ratingForm button",t.send);set("#addressSection h2",t.address);set("#reviewsSection h2",t.reviews);set("#reviews",t.viewReviews);
+set("#shareButton",t.share);
+set("#qrSection .card > div",t.qr);set("#qrSection .muted",t.qrHint);
+set("#restaurantBooking label:nth-of-type(1)",t.yourName);set("#restaurantBooking label:nth-of-type(2)",t.phone);set("#restaurantBooking label:nth-of-type(3)",t.date);set("#restaurantBooking label:nth-of-type(4)",t.time);set("#restaurantBooking label:nth-of-type(5)",t.guests);set("#restaurantBooking label:nth-of-type(6)",t.comment);
+placeholder("#restaurantName",t.namePlaceholder);placeholder("#restaurantPhone",t.phonePlaceholder);placeholder("#restaurantComment",t.wishes);
+set("#restaurantBookingForm button",t.book);set("#restaurantBooking .muted",t.ownerConfirm);
+set("#dentalBooking label:nth-of-type(1)",t.service);set("#dentalBooking label:nth-of-type(2)",t.yourName);set("#dentalBooking label:nth-of-type(3)",t.phone);set("#dentalBooking label:nth-of-type(4)",t.date);set("#dentalBooking label:nth-of-type(5)",t.time);set("#dentalBooking label:nth-of-type(6)",t.comment);
+placeholder("#dentalName",t.namePlaceholder);placeholder("#dentalPhone",t.phonePlaceholder);placeholder("#dentalComment",t.dentalComment);
+set("#dentalBooking button",t.book);set("#dentalBooking .muted",t.clinicConfirm);
+document.querySelectorAll("#dentalService option").forEach((el,i)=>el.textContent=t.dentalOptions[i]||el.textContent);
+set("#barberBooking label:nth-of-type(1)",t.service);set("#barberBooking label:nth-of-type(2)",t.master);set("#barberBooking label:nth-of-type(3)",t.yourName);set("#barberBooking label:nth-of-type(4)",t.phone);set("#barberBooking label:nth-of-type(5)",t.date);set("#barberBooking label:nth-of-type(6)",t.time);
+placeholder("#barberMaster",t.masterName);placeholder("#barberName",t.namePlaceholder);placeholder("#barberPhone",t.phonePlaceholder);
+set("#barberBooking button",t.book);set("#barberBooking .muted",t.masterConfirm);
+document.querySelectorAll("#barberService option").forEach((el,i)=>el.textContent=t.barberOptions[i]||el.textContent);
+const ratingTitle=[...document.querySelectorAll("main > section.section h2")].find(el=>el.textContent.includes("Оцените")||el.textContent.includes("Rate")||el.textContent.includes("баа"));
+if(ratingTitle)ratingTitle.textContent=t.ratingTitle;
+const feedbackHint=document.querySelector("#stars")?.previousElementSibling;if(feedbackHint)feedbackHint.textContent=t.feedbackMatters;
+placeholder("#feedbackMessage",t.feedbackPlaceholder);
+const linkLabels=[t.menu,t.call,t.instagram,t.whatsapp,t.maps];
+window.ARVELLE_LINK_LABELS=linkLabels;
+document.querySelectorAll("#links .link").forEach(el=>{
+const raw=el.textContent;
+const icon=raw.match(/^\S+/)?.[0]||"";
+const idx=["📋","📞","📷","🟢","📍"].indexOf(icon);
+if(idx>=0)el.textContent=icon+" "+linkLabels[idx]+" ↗";
+});
+const mapLink=document.querySelector("#address a.link");if(mapLink)mapLink.textContent=t.open2gis;
+}
+function show(id,yes){document.getElementById(id).hidden=!yes}
+function addLink(label,url,icon){
+const a=document.createElement(url?"a":"div");
+a.className="link"+(url?"":" link-disabled");
+if(url){a.href=url;a.target="_blank";a.rel="noopener";a.textContent=icon+" "+label+" ↗";}
+else{a.setAttribute("aria-disabled","true");a.textContent=icon+" "+label;}
+document.getElementById("links").appendChild(a);
+}
+function waNumber(raw){
+let s=String(raw||"").trim();
+if(s.startsWith("http")){
+try{const u=new URL(s);return (u.pathname.replace(/\D/g,"")||u.searchParams.get("phone")||"").replace(/\D/g,"")}catch(e){}
+}
+return s.replace(/\D/g,"");
+}
+function openWhatsApp(message){
+const n=waNumber(loadedBusiness?.whatsapp);
+if(!n){alert("Владелец не указал WhatsApp.");return}
+window.open("https://wa.me/"+n+"?text="+encodeURIComponent(message),"_blank");
+}
+function toggleRestaurantBooking(){
+const form=document.getElementById("restaurantBookingForm");
+const button=document.getElementById("restaurantBookingToggle");
+const opening=form.hidden;
+form.hidden=!opening;
+button.setAttribute("aria-expanded",String(opening));
+button.textContent=opening?({ru:"✕ Скрыть форму",kg:"✕ Форманы жабуу",en:"✕ Hide booking form"}[activeLang]||"✕ Скрыть форму"):({ru:"🍽️ Забронировать столик",kg:"🍽️ Стол брондоо",en:"🍽️ Book a table"}[activeLang]||"🍽️ Забронировать столик");
+}
+function sendRestaurantBooking(){
+const v=id=>document.getElementById(id).value.trim();
+if(!v("restaurantName")||!v("restaurantPhone")||!v("restaurantDate")||!v("restaurantTime")){alert("Заполните имя, телефон, дату и время.");return}
+openWhatsApp("Здравствуйте! Хочу забронировать столик.\nЗаведение: "+loadedBusiness.name+"\nИмя: "+v("restaurantName")+"\nТелефон: "+v("restaurantPhone")+"\nДата: "+v("restaurantDate")+"\nВремя: "+v("restaurantTime")+"\nГостей: "+v("restaurantGuests")+"\nКомментарий: "+v("restaurantComment"));
+}
+function sendBarberBooking(){
+const v=id=>document.getElementById(id).value.trim();
+if(!v("barberName")||!v("barberPhone")||!v("barberDate")||!v("barberTime")){alert("Заполните имя, телефон, дату и время.");return}
+openWhatsApp("Здравствуйте! Хочу записаться.\nБарбершоп: "+loadedBusiness.name+"\nУслуга: "+v("barberService")+"\nМастер: "+v("barberMaster")+"\nИмя: "+v("barberName")+"\nТелефон: "+v("barberPhone")+"\nДата: "+v("barberDate")+"\nВремя: "+v("barberTime"));
+}
+
+
+function sendDentalBooking(){
+const v=id=>document.getElementById(id).value.trim();
+if(!v("dentalName")||!v("dentalPhone")||!v("dentalDate")||!v("dentalTime")){alert("Заполните имя, телефон, дату и время.");return}
+openWhatsApp("Здравствуйте! Хочу записаться в стоматологию.\\nКлиника: "+loadedBusiness.name+"\\nУслуга: "+v("dentalService")+"\\nИмя: "+v("dentalName")+"\\nТелефон: "+v("dentalPhone")+"\\nДата: "+v("dentalDate")+"\\nВремя: "+v("dentalTime")+"\\nКомментарий: "+v("dentalComment"));
+}
+
+function initArvelleAnimations(){
+ const hero=document.querySelector(".hero");
+ if(hero){
+  hero.classList.add("arv-intro");
+  ["logo","cover","eyebrow","name","description","category"].forEach(id=>{
+   const el=document.getElementById(id);
+   if(el && !el.hidden)el.classList.add("arv-hero-item");
+  });
+ }
+ const sections=[...document.querySelectorAll("main > section.section")].filter(el=>!el.hidden);
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)){
+  sections.forEach(el=>el.classList.add("arv-visible"));
+  return;
+ }
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("arv-visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12,rootMargin:"0px 0px -25px 0px"});
+ sections.forEach((el,index)=>{
+  el.classList.add("arv-reveal");
+  observer.observe(el);
+ });
+}
+
+function renderBusiness(d){
+loadedBusiness=d;
+const designs=["forest","gold","light","ocean","rose","graphite"];
+const design=designs.includes(d.page_design)?d.page_design:"forest";
+document.body.classList.remove("design-gold","design-light","design-ocean","design-rose","design-graphite");
+if(design!=="forest")document.body.classList.add("design-"+design);
+const custom=Array.isArray(d.page_sections)?d.page_sections.find(x=>x&&x.type==="custom"&&x.title):null;
+show("customSection",!!custom);
+if(custom){
+document.getElementById("customSectionTitle").textContent=custom.title||"";
+document.getElementById("customSectionText").textContent=custom.text||"";
+const ci=document.getElementById("customSectionImage");
+ci.hidden=!custom.image_url;
+if(custom.image_url)ci.src=custom.image_url;
+}
+document.getElementById("name").textContent=d.name||"";
+document.getElementById("description").textContent=d.description||"";
+document.title=(d.name||"Компания")+" — ARVELLE";
+for(const [id,url] of [["logo",d.logo_url],["cover",d.cover_url]]){
+const el=document.getElementById(id);
+el.hidden=!url;
+if(url)el.src=url;
+}
+const cat=String(d.category||"").toLowerCase();
+const category=document.getElementById("category");
+category.textContent=d.category||"";
+show("category",!!d.category);
+
+show("restaurantBooking",/кафе|кофейня|cafe|coffee\s*shop/.test(cat));
+
+show("barberBooking",/барбер|barbershop|barber|парикмах|салон красоты|beauty\s*salon/.test(cat));
+show("dentalBooking",/стомат|dentist|dental\s*clinic/.test(cat));
+
+wifiPass=d.wifi_password||"";
+show("wifiSection",!!(d.wifi_name||wifiPass));
+document.getElementById("wifiName").textContent=d.wifi_name||"Wi-Fi";
+document.getElementById("wifiPassword").textContent=wifiPass?T[activeLang].pass+" "+wifiPass:T[activeLang].none;
+
+const links=document.getElementById("links");
+links.innerHTML="";
+const instagram=d.instagram?(d.instagram.startsWith("http")?d.instagram:"https://instagram.com/"+d.instagram.replace("@","")):null;
+const whatsapp=d.whatsapp?(d.whatsapp.startsWith("http")?d.whatsapp:"https://wa.me/"+waNumber(d.whatsapp)):null;
+const items=[
+["Меню",d.menu_url,"📋"],
+["Телефон",d.phone?"tel:"+d.phone:null,"📞"],
+["Instagram",instagram,"📷"],
+["WhatsApp",whatsapp,"🟢"],
+["Google Карты",d.maps_url,"📍"]
+];
+items.filter(x=>!!x[1]).forEach(x=>addLink(x[0],x[1],x[2]));
+show("linksSection",items.some(x=>!!x[1]));
+
+show("addressSection",!!(d.address||d.two_gis_url));
+const addressBox=document.getElementById("address");
+addressBox.textContent=d.address||"";
+if(d.two_gis_url){const mapLink=document.createElement("a");mapLink.className="link";mapLink.href=d.two_gis_url;mapLink.target="_blank";mapLink.rel="noopener";mapLink.textContent="📍 Открыть в 2ГИС ↗";addressBox.appendChild(mapLink)}
+const reviews=d.reviews_url;
+document.getElementById("reviews").href=reviews||"#";
+show("reviewsSection",!!reviews);
+
+const qrSettings=(Array.isArray(d.page_sections)?d.page_sections:[]).find(x=>x&&x.type==="qr_settings");
+const qrEnabled=!qrSettings || qrSettings.enabled!==false;
+show("qrSection",qrEnabled);
+if(qrEnabled){
+  const pageUrl=location.origin+location.pathname+(d.slug?"?slug="+encodeURIComponent(d.slug):location.search);
+  document.getElementById("pageQr").src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data="+encodeURIComponent(pageUrl);
+}
+initArvelleAnimations();
+}
+
+async function load(){
+try{
+let q=client.from("businesses").select("*");
+q=requestedSlug?q.eq("slug",requestedSlug):q.eq("id",demoBusinessId);
+const {data,error}=await q.maybeSingle();
+if(error)throw error;
+if(!data)throw new Error("Компания не найдена.");
+renderBusiness(data);
+document.getElementById("status").textContent="";
+const {error:visitError}=await client.from("visits").insert({business_id:data.id});
+if(visitError)console.error("Visit error:",visitError);
+}catch(e){
+document.getElementById("name").textContent=T[activeLang].error;
+document.getElementById("status").textContent=e.message||"Ошибка загрузки";
+console.error(e);
+}
+}
+
+async function copyPassword(){
+if(!wifiPass){alert(T[activeLang].none);return}
+try{await navigator.clipboard.writeText(wifiPass);alert(T[activeLang].copied)}
+catch(e){prompt(T[activeLang].pass,wifiPass)}
+}
+async function sharePage(){
+try{
+if(navigator.share)await navigator.share({title:document.title,url:location.href});
+else{await navigator.clipboard.writeText(location.href);alert("Ссылка скопирована!")}
+}catch(e){if(e.name!=="AbortError")prompt("Скопируйте ссылку:",location.href)}
+}
+function chooseRating(r){
+selectedRating=r;
+document.querySelectorAll("#stars span").forEach((s,i)=>{s.textContent=i<r?"★":"☆";s.style.color=i<r?"#c49a40":"#777"});
+const msg=document.getElementById("ratingMessage");
+msg.textContent="";
+if(r<=3){show("ratingForm",true);return}
+show("ratingForm",false);
+const rawUrl=String(loadedBusiness?.two_gis_url||"").trim();
+let targetUrl="";
+if(rawUrl){
+  try{
+    const candidate=/^https?:\/\//i.test(rawUrl)?rawUrl:"https://"+rawUrl.replace(/^\/\//,"");
+    const parsed=new URL(candidate);
+    const host=parsed.hostname.toLowerCase();
+    if(host.includes("2gis") && !host.startsWith("xn--")) targetUrl=parsed.href;
+  }catch(e){}
+}
+if(!targetUrl){
+  targetUrl="https://2gis.kg/search/"+encodeURIComponent(loadedBusiness?.name||"");
+  msg.textContent="Спасибо! Ищем заведение в 2ГИС...";
+}else{
+  msg.textContent="Спасибо! Открываем профиль 2ГИС...";
+}
+window.location.assign(targetUrl);
+}
+async function sendFeedback(){
+const message=document.getElementById("feedbackMessage").value.trim();
+const msg=document.getElementById("ratingMessage");
+if(selectedRating<1||selectedRating>3){msg.textContent="Выберите оценку от 1 до 3 звёзд.";return}
+if(message.length<2){msg.textContent="Напишите замечание.";return}
+if(!loadedBusiness?.id){msg.textContent="Не удалось определить заведение.";return}
+msg.textContent="Отправка...";
+try{
+const {error}=await client.from("feedback").insert({
+business_id:loadedBusiness.id,
+rating:selectedRating,
+message:message,
+status:"new"
+});
+if(error)throw error;
+msg.textContent="Спасибо! Ваш отзыв отправлен владельцу.";
+document.getElementById("feedbackMessage").value="";
+show("ratingForm",false);
+}catch(e){
+msg.textContent="Ошибка отправки. Попробуйте ещё раз.";
+console.error(e);
+}
+}
+
+setLang("ru");
+const today=new Date();
+const minDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById("restaurantDate").min=minDate;
+document.getElementById("barberDate").min=minDate;
+document.getElementById("dentalDate").min=minDate;
+load();
 </script>
 </body>
 </html>
