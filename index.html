@@ -223,7 +223,7 @@ button:focus-visible,a:focus-visible{
 </section>
 
 <section id="restaurantBooking" class="section" hidden>
-<button id="restaurantBookingToggle" class="action" type="button" aria-expanded="false" onclick="toggleRestaurantBooking()">🍽️ Забронировать столик</button>
+<button id="restaurantBookingToggle" class="booking-toggle" type="button" aria-expanded="false" onclick="toggleRestaurantBooking()">🍽️ Забронировать столик</button>
 <div id="restaurantBookingForm" class="card" hidden>
 <label class="field-label">Ваше имя</label>
 <input class="field" id="restaurantName" placeholder="Как вас зовут?">
@@ -311,7 +311,7 @@ button:focus-visible,a:focus-visible{
 </section>
 
 <section class="section">
-<button class="action" onclick="sharePage()">↗ Поделиться страницей</button>
+<button id="shareButton" class="action" onclick="sharePage()">↗ Поделиться страницей</button>
 </section>
 <section id="qrSection" class="section" hidden><div class="card" style="text-align:center;padding:14px"><div style="font-weight:700;margin-bottom:8px">📱 QR-код страницы</div><img id="pageQr" alt="QR-код страницы заведения" width="100" height="100" style="display:block;width:100px;height:100px;object-fit:contain;margin:0 auto;border-radius:8px;background:#fff;padding:4px"><p class="muted" style="font-size:12px;margin:8px 0 0">Наведите камеру телефона, чтобы открыть страницу</p></div></section></main>
 <div id="status"></div>
@@ -378,7 +378,7 @@ const placeholder=(selector,value)=>{const el=document.querySelector(selector);i
 set("#linksTitle",t.linksTitle);set("#wifiSection h2",t.wifiTitle);set("#copyButton",t.copy);
 set("#restaurantBookingToggle",t.restaurantTitle);set("#dentalBooking h2",t.dentalTitle);set("#barberBooking h2",t.barberTitle);
 set("#ratingForm button",t.send);set("#addressSection h2",t.address);set("#reviewsSection h2",t.reviews);set("#reviews",t.viewReviews);
-set("main > section.section > button.action",t.share);
+set("#shareButton",t.share);
 set("#qrSection .card > div",t.qr);set("#qrSection .muted",t.qrHint);
 set("#restaurantBooking label:nth-of-type(1)",t.yourName);set("#restaurantBooking label:nth-of-type(2)",t.phone);set("#restaurantBooking label:nth-of-type(3)",t.date);set("#restaurantBooking label:nth-of-type(4)",t.time);set("#restaurantBooking label:nth-of-type(5)",t.guests);set("#restaurantBooking label:nth-of-type(6)",t.comment);
 placeholder("#restaurantName",t.namePlaceholder);placeholder("#restaurantPhone",t.phonePlaceholder);placeholder("#restaurantComment",t.wishes);
