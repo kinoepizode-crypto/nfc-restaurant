@@ -124,6 +124,34 @@ body.design-graphite .lang button{background:#202428;border-color:#4a5056;color:
 body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 
 
+
+/* ARVELLE button interactions */
+@keyframes arvButtonIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.action,.link,.quick-card,.how-card,.lang button{
+ transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,border-color .22s ease,filter .22s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.action,.link{animation:arvButtonIn .55s cubic-bezier(.2,.7,.2,1) both}
+.action:hover,.link:hover,.quick-card:hover,.how-card:hover,.lang button:hover{
+ transform:translateY(-2px);
+ border-color:var(--green);
+ box-shadow:0 9px 24px #9bc58a20;
+}
+.action:active,.link:active,.quick-card:active,.how-card:active,.lang button:active{
+ transform:scale(.975);
+ filter:brightness(1.08);
+ box-shadow:0 3px 12px #9bc58a25;
+}
+button:focus-visible,a:focus-visible{
+ outline:2px solid var(--green2);
+ outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+ .action,.link,.quick-card,.how-card,.lang button{animation:none!important;transition:none!important}
+ .action:hover,.link:hover,.quick-card:hover,.how-card:hover,.lang button:hover,
+ .action:active,.link:active,.quick-card:active,.how-card:active,.lang button:active{transform:none}
+}
+
 /* ARVELLE entrance and scroll animations */
 @keyframes arvFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes arvLogoIn{0%{opacity:0;transform:translateY(16px) scale(.88) rotate(-5deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
