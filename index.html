@@ -123,6 +123,27 @@ body.design-graphite .field,body.design-graphite #feedbackMessage{background:#10
 body.design-graphite .lang button{background:#202428;border-color:#4a5056;color:#f1f3f4}
 body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 
+
+/* ARVELLE entrance and scroll animations */
+@keyframes arvFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arvLogoIn{0%{opacity:0;transform:translateY(16px) scale(.88) rotate(-5deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes arvGlow{0%,100%{box-shadow:0 14px 36px #0005}50%{box-shadow:0 18px 42px #9bc58a18}}
+.hero.arv-intro{animation:arvGlow 6s ease-in-out 1.2s infinite}
+.hero .arv-hero-item{animation:arvFadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.hero #logo.arv-hero-item{animation:arvLogoIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero #cover.arv-hero-item{animation:arvFadeUp .9s .12s both}
+.hero #eyebrow.arv-hero-item{animation:arvFadeUp .8s .16s both}
+.hero #name.arv-hero-item{animation:arvFadeUp .85s .25s both}
+.hero #description.arv-hero-item{animation:arvFadeUp .85s .36s both}
+.hero #category.arv-hero-item{animation:arvFadeUp .8s .44s both}
+.arv-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.arv-reveal.arv-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+ .hero.arv-intro{animation:none}
+ .hero .arv-hero-item{animation:none!important}
+ .arv-reveal{opacity:1;transform:none;transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -338,6 +359,35 @@ const v=id=>document.getElementById(id).value.trim();
 if(!v("dentalName")||!v("dentalPhone")||!v("dentalDate")||!v("dentalTime")){alert("Заполните имя, телефон, дату и время.");return}
 openWhatsApp("Здравствуйте! Хочу записаться в стоматологию.\\nКлиника: "+loadedBusiness.name+"\\nУслуга: "+v("dentalService")+"\\nИмя: "+v("dentalName")+"\\nТелефон: "+v("dentalPhone")+"\\nДата: "+v("dentalDate")+"\\nВремя: "+v("dentalTime")+"\\nКомментарий: "+v("dentalComment"));
 }
+
+function initArvelleAnimations(){
+ const hero=document.querySelector(".hero");
+ if(hero){
+  hero.classList.add("arv-intro");
+  ["logo","cover","eyebrow","name","description","category"].forEach(id=>{
+   const el=document.getElementById(id);
+   if(el && !el.hidden)el.classList.add("arv-hero-item");
+  });
+ }
+ const sections=[...document.querySelectorAll("main > section.section")].filter(el=>!el.hidden);
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)){
+  sections.forEach(el=>el.classList.add("arv-visible"));
+  return;
+ }
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("arv-visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12,rootMargin:"0px 0px -25px 0px"});
+ sections.forEach((el,index)=>{
+  el.classList.add("arv-reveal");
+  observer.observe(el);
+ });
+}
+
 function renderBusiness(d){
 loadedBusiness=d;
 const designs=["forest","gold","light","ocean","rose","graphite"];
@@ -405,6 +455,7 @@ if(qrEnabled){
   const pageUrl=location.origin+location.pathname+(d.slug?"?slug="+encodeURIComponent(d.slug):location.search);
   document.getElementById("pageQr").src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data="+encodeURIComponent(pageUrl);
 }
+initArvelleAnimations();
 }
 
 async function load(){
