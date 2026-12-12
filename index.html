@@ -172,6 +172,11 @@ button:focus-visible,a:focus-visible{
  .arv-reveal{opacity:1;transform:none;transition:none}
 }
 
+/* Compact expandable restaurant booking */
+.booking-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#17221b,#111914);color:var(--text);font:inherit;font-weight:800;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.booking-toggle span{color:var(--green);font-size:22px}
+.booking-toggle:active{transform:scale(.985)}
+#restaurantBookingForm{margin-top:12px;animation:arvFadeUp .35s ease both}
 </style>
 </head>
 <body>
