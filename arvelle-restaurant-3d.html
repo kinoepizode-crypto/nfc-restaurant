@@ -2,70 +2,88 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b09"><title>ARVELLE — 3D Coffee Cup Demo</title>
+<meta name="theme-color" content="#080a0d"><title>ARVELLE — Nitro 3D Can</title>
 <style>
-:root{color-scheme:dark;--lime:#b8f36b}
+:root{color-scheme:dark;--acid:#c7ff28}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 50% 42%,#263126 0%,#101510 44%,#080a08 82%);color:#f5f7f2;font-family:Inter,system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px 14px;background:radial-gradient(ellipse at 50% 43%,#202b35 0%,#0c1118 48%,#05070a 85%);color:#f4f7fa;font-family:Inter,system-ui,sans-serif}
 main{width:min(100%,720px);text-align:center}
-.eyebrow{font-size:10px;letter-spacing:.35em;color:var(--lime)}
-h1{font-size:clamp(30px,7vw,50px);margin:14px 0 8px;letter-spacing:-.04em}
-p{font-size:14px;color:#aab2a7;line-height:1.6;margin:0 auto;max-width:440px}
-.stage{height:390px;display:grid;place-items:center;perspective:1000px;position:relative;overflow:hidden;touch-action:pan-y}
-.stage:after{content:"";position:absolute;bottom:52px;width:220px;height:38px;background:#000;filter:blur(24px);border-radius:50%;opacity:.8}
-.cup-scene{width:260px;height:270px;display:grid;place-items:center;transform-style:preserve-3d;position:relative;z-index:1}
-.cup{width:230px;height:230px;position:relative;transform-style:preserve-3d;will-change:transform}
-.cup svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 22px 17px #0009)}
+.eyebrow{font-size:10px;letter-spacing:.36em;color:var(--acid)}
+h1{font-size:clamp(32px,8vw,54px);margin:13px 0 8px;letter-spacing:-.045em}
+p{font-size:14px;color:#aab4bf;line-height:1.6;margin:0 auto;max-width:460px}
+.stage{height:420px;display:grid;place-items:center;perspective:1100px;position:relative;overflow:hidden;touch-action:pan-y}
+.stage:after{content:"";position:absolute;bottom:47px;width:190px;height:32px;background:#000;filter:blur(24px);border-radius:50%;opacity:.9}
+.can-scene{width:260px;height:330px;display:grid;place-items:center;position:relative;z-index:1;transform-style:preserve-3d}
+.can{width:190px;height:310px;position:relative;transform-style:preserve-3d;will-change:transform;animation:float 4s ease-in-out infinite}
+.can svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 25px 22px #000b)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -7px}}
 .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
-button{border:1px solid #465044;background:#171e17;color:#f4f6f1;padding:12px 18px;border-radius:999px;font-size:12px;cursor:pointer}
-button.primary{background:var(--lime);border-color:var(--lime);color:#10150c;font-weight:700}
-.hint{font-size:12px;color:#929b91}
-footer{margin-top:26px;color:#697467;font-size:10px;letter-spacing:.2em}
-@media(max-width:420px){.stage{height:330px}.cup-scene{transform:scale(.88)}}
+button{border:1px solid #45515c;background:#151d26;color:#f4f7fa;padding:12px 18px;border-radius:999px;font-size:12px;cursor:pointer}
+button.primary{background:var(--acid);border-color:var(--acid);color:#101506;font-weight:800}
+.hint{font-size:12px;color:#929eaa}
+footer{margin-top:25px;color:#66727e;font-size:10px;letter-spacing:.2em}
+@media(max-width:420px){.stage{height:360px}.can-scene{transform:scale(.9)}}
 </style></head>
 <body><main>
-<div class="eyebrow">ARVELLE · 3D DEMO</div>
-<h1>Стакан кофе 360°</h1>
-<p>Объёмный стакан кофе вращается по кругу. Его можно остановить или покрутить пальцем.</p>
-<div class="stage" id="stage">
-<div class="cup-scene"><div class="cup" id="cup">
-<svg viewBox="0 0 260 260" role="img" aria-label="Объёмный стакан кофе">
+<div class="eyebrow">ARVELLE · 3D PRODUCT DEMO</div>
+<h1>NITRO ENERGY</h1>
+<p>Объёмная банка энергетика с металлическим корпусом, бликами и вращением на 360°.</p>
+<div class="stage" id="stage"><div class="can-scene"><div class="can" id="can">
+<svg viewBox="0 0 240 390" role="img" aria-label="Серебристая банка Nitro Energy">
 <defs>
-<linearGradient id="body" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#f5eee2"/><stop offset=".22" stop-color="#d9c9b2"/><stop offset=".5" stop-color="#fff9ef"/><stop offset=".78" stop-color="#b7a48d"/><stop offset="1" stop-color="#756653"/></linearGradient>
-<linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a421f"/><stop offset=".45" stop-color="#4b2412"/><stop offset="1" stop-color="#24130d"/></linearGradient>
-<linearGradient id="rim"><stop stop-color="#fffdf7"/><stop offset=".5" stop-color="#c9b9a3"/><stop offset="1" stop-color="#8b7965"/></linearGradient>
-<linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#222820"/><stop offset=".5" stop-color="#414c3c"/><stop offset="1" stop-color="#151b14"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+<stop stop-color="#303b46"/><stop offset=".12" stop-color="#aab5bf"/><stop offset=".24" stop-color="#edf3f6"/><stop offset=".38" stop-color="#77838e"/><stop offset=".52" stop-color="#f7fbff"/><stop offset=".68" stop-color="#9da9b4"/><stop offset=".84" stop-color="#e8edf1"/><stop offset="1" stop-color="#39444f"/>
+</linearGradient>
+<linearGradient id="label" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#06121c"/><stop offset=".22" stop-color="#102b3b"/><stop offset=".5" stop-color="#07131d"/><stop offset=".78" stop-color="#18374a"/><stop offset="1" stop-color="#050d15"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7fbff"/><stop offset=".35" stop-color="#9ba7b1"/><stop offset="1" stop-color="#414c57"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
-<!-- handle -->
-<path d="M181 104 C236 83 245 157 187 171" fill="none" stroke="#9d8b76" stroke-width="23" stroke-linecap="round"/>
-<path d="M183 105 C222 94 228 151 188 166" fill="none" stroke="url(#body)" stroke-width="15" stroke-linecap="round"/>
-<!-- cup body -->
-<path d="M49 73 Q130 91 211 73 L192 207 Q130 231 68 207Z" fill="url(#body)" stroke="#a99780" stroke-width="2"/>
-<path d="M61 139 Q130 153 199 139 L191 198 Q130 217 69 198Z" fill="url(#sleeve)" opacity=".97"/>
-<path d="M61 139 Q130 153 199 139" fill="none" stroke="#718066" stroke-width="2"/>
-<text x="130" y="174" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="2" fill="#e8eddf">COFFEE</text>
-<text x="130" y="188" text-anchor="middle" font-size="6" font-family="Arial,sans-serif" letter-spacing="2.5" fill="#b8f36b">ARVELLE</text>
-<!-- lid and coffee opening -->
-<ellipse cx="130" cy="76" rx="82" ry="24" fill="url(#rim)" stroke="#fff9ee" stroke-width="3"/>
-<ellipse cx="130" cy="72" rx="69" ry="15" fill="url(#coffee)" stroke="#70543d" stroke-width="2"/>
-<path d="M80 70 Q111 59 148 69" fill="none" stroke="#c58a52" stroke-width="3" opacity=".65" stroke-linecap="round"/>
-<path d="M112 50 C100 37 123 30 113 15 M143 51 C157 36 135 29 147 13" fill="none" stroke="#e6e6d8" stroke-width="4" opacity=".55" stroke-linecap="round"/>
-<ellipse cx="130" cy="211" rx="62" ry="10" fill="#8f7b65" opacity=".45"/>
+<!-- pull tab and lid -->
+<ellipse cx="120" cy="35" rx="73" ry="17" fill="#303a44"/>
+<path d="M47 34 Q120 17 193 34 L188 53 Q120 68 52 53Z" fill="url(#top)" stroke="#dce4e9" stroke-width="1.5"/>
+<ellipse cx="120" cy="34" rx="72" ry="15" fill="#cbd3d9" stroke="#f8fbff" stroke-width="2"/>
+<ellipse cx="120" cy="33" rx="56" ry="9" fill="#65717b"/>
+<path d="M104 28 Q119 19 136 29 Q145 39 130 42 L111 40 Q99 37 104 28Z" fill="#dce3e8" stroke="#78838c" stroke-width="2"/>
+<ellipse cx="120" cy="29" rx="8" ry="3" fill="#65717b"/>
+<!-- can body -->
+<path d="M48 48 Q120 63 192 48 L184 344 Q180 365 120 370 Q60 365 56 344Z" fill="url(#metal)" stroke="#d5dde4" stroke-width="2"/>
+<!-- top shoulder -->
+<path d="M48 48 Q120 65 192 48 L189 75 Q120 91 51 75Z" fill="url(#top)" opacity=".9"/>
+<!-- main label wrap -->
+<path d="M51 91 Q120 105 189 91 L184 313 Q120 330 56 313Z" fill="url(#label)" stroke="#263d4c" stroke-width="1.5"/>
+<path d="M54 100 Q120 114 186 100" fill="none" stroke="#c7ff28" stroke-width="3"/>
+<path d="M57 303 Q120 319 183 303" fill="none" stroke="#c7ff28" stroke-width="2" opacity=".8"/>
+<!-- lightning motif -->
+<path d="M142 105 L99 194 L126 188 L104 260 L159 166 L131 174Z" fill="#c7ff28" opacity=".95"/>
+<path d="M142 105 L99 194 L126 188 L104 260 L159 166 L131 174Z" fill="#dfff80" opacity=".25" filter="url(#glow)"/>
+<text x="120" y="145" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="900" letter-spacing="5" fill="#d9e3e9">NITRO</text>
+<text x="120" y="174" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="900" letter-spacing="1.5" fill="#f7fbff">NITRO</text>
+<text x="120" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="bold" letter-spacing="4" fill="#c7ff28">ENERGY</text>
+<text x="120" y="284" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="3" fill="#e8f0f5">POWER YOUR MOMENT</text>
+<text x="120" y="298" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" letter-spacing="2" fill="#aab8c2">500 ml · CONCEPT DESIGN</text>
+<!-- reflections -->
+<path d="M65 83 Q72 210 69 318" fill="none" stroke="#fff" stroke-width="5" opacity=".28" stroke-linecap="round"/>
+<path d="M173 87 Q166 210 171 310" fill="none" stroke="#fff" stroke-width="3" opacity=".18" stroke-linecap="round"/>
+<path d="M85 83 Q91 205 88 319" fill="none" stroke="url(#shine)" stroke-width="9" opacity=".35"/>
+<!-- bottom rim -->
+<path d="M56 338 Q120 356 184 338 L183 350 Q120 372 57 350Z" fill="url(#top)" stroke="#e7edf1" stroke-width="1.5"/>
+<ellipse cx="120" cy="350" rx="63" ry="13" fill="none" stroke="#f6fbff" stroke-width="2" opacity=".7"/>
 </svg>
 </div></div></div>
-<div class="hint">Автоматическое вращение на 360°</div>
+<div class="hint">Автоматическое вращение · 360°</div>
 <div class="controls"><button class="primary" id="toggle">Остановить вращение</button><button id="reset">Сбросить вид</button></div>
-<footer>ARVELLE · COFFEE CUP CONCEPT</footer>
+<footer>ARVELLE · NITRO CAN CONCEPT</footer>
 </main>
 <script>
-const cup=document.getElementById('cup'),stage=document.getElementById('stage'),toggle=document.getElementById('toggle');
-let angle=0,tilt=-8,drag=false,lastX=0,lastY=0,auto=true,raf;
-function draw(){cup.style.transform='rotateX('+tilt+'deg) rotateY('+angle+'deg)'}
-function loop(){if(auto&&!drag){angle=(angle+.65)%360;draw()}raf=requestAnimationFrame(loop)}
+const can=document.getElementById('can'),stage=document.getElementById('stage'),toggle=document.getElementById('toggle');
+let angle=0,tilt=-5,drag=false,lastX=0,lastY=0,auto=true;
+function draw(){can.style.transform='rotateX('+tilt+'deg) rotateY('+angle+'deg)'}
+function loop(){if(auto&&!drag){angle=(angle+.55)%360;draw()}requestAnimationFrame(loop)}
 stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture(e.pointerId);auto=false;toggle.textContent='Запустить вращение'});
-stage.addEventListener('pointermove',e=>{if(!drag)return;angle+= (e.clientX-lastX)*.8;tilt=Math.max(-35,Math.min(35,tilt-(e.clientY-lastY)*.5));lastX=e.clientX;lastY=e.clientY;draw()});
+stage.addEventListener('pointermove',e=>{if(!drag)return;angle+=(e.clientX-lastX)*.8;tilt=Math.max(-25,Math.min(25,tilt-(e.clientY-lastY)*.45));lastX=e.clientX;lastY=e.clientY;draw()});
 function end(){drag=false}stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 toggle.addEventListener('click',()=>{auto=!auto;toggle.textContent=auto?'Остановить вращение':'Запустить вращение'});
-document.getElementById('reset').addEventListener('click',()=>{angle=0;tilt=-8;auto=true;toggle.textContent='Остановить вращение';draw()});
+document.getElementById('reset').addEventListener('click',()=>{angle=0;tilt=-5;auto=true;toggle.textContent='Остановить вращение';draw()});
 draw();loop();
 </script></body></html>
