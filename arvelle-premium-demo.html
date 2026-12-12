@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<title>ARVELLE — Premium Demo</title>
+<style>
+:root{--bg:#11110f;--paper:#eae5db;--muted:#aaa69d;--line:rgba(234,229,219,.16);--gold:#c6a77b;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.shell{max-width:1440px;margin:auto;padding:0 5.5vw}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:20px;letter-spacing:.28em;font-weight:600}.brand span{color:var(--gold)}.nav{display:flex;gap:34px;color:#c5c0b6;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.nav a{transition:color .25s}.nav a:hover{color:var(--gold)}.right{display:flex;align-items:center;gap:18px}.lang{border:1px solid var(--line);background:transparent;color:var(--paper);padding:9px 12px;font-size:11px;letter-spacing:.1em}.reserve{border:1px solid var(--gold);padding:13px 18px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;transition:.3s}.reserve:hover{background:var(--gold);color:#171613}.hero{min-height:690px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:4vw;padding-top:46px;padding-bottom:70px;position:relative;overflow:hidden}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase;display:flex;align-items:center;gap:14px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}h1{font:clamp(64px,8.5vw,132px)/.88 var(--serif);font-weight:400;letter-spacing:-.065em;margin:32px 0 28px;max-width:700px}h1 em{color:var(--gold);font-weight:400}.lead{max-width:390px;color:#b5b0a6;font:16px/1.8 var(--serif)}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:42px}.primary{display:inline-flex;align-items:center;gap:28px;background:var(--paper);color:#171613;padding:17px 20px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:transform .3s,background .3s}.primary:hover{transform:translateY(-4px);background:var(--gold)}.textlink{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#c8c2b7;border-bottom:1px solid var(--gold);padding-bottom:8px}.visual{height:570px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:min(40vw,500px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(177,132,82,.22),rgba(177,132,82,.05) 48%,transparent 70%);filter:blur(8px)}.orb{position:absolute;width:76%;aspect-ratio:1;border:1px solid rgba(198,167,123,.23);border-radius:50%;transform:rotate(-22deg) scaleY(.42)}.orb.two{width:91%;transform:rotate(35deg) scaleY(.4);border-color:rgba(234,229,219,.12)}.cup-scene{position:relative;width:310px;height:390px;display:grid;place-items:center;filter:drop-shadow(0 35px 35px rgba(0,0,0,.55));animation:float 6s ease-in-out infinite}.cup{position:relative;width:225px;height:285px;border-radius:28px 28px 70px 70px;background:linear-gradient(100deg,#24231f 0%,#5a4939 22%,#171715 48%,#3a3026 72%,#151513 100%);border:1px solid rgba(225,194,150,.5);box-shadow:inset 10px 0 18px rgba(255,255,255,.06),inset -12px 0 22px rgba(0,0,0,.5)}.cup:before{content:"";position:absolute;left:0;right:0;top:-13px;height:26px;border-radius:50%;background:linear-gradient(90deg,#171613,#776047,#211d18);border:1px solid #9b7954}.cup:after{content:"";position:absolute;left:13px;right:13px;top:2px;height:13px;border-radius:50%;background:#100f0d;box-shadow:inset 0 3px 4px #5b4027}.cup-handle{position:absolute;right:16px;top:90px;width:95px;height:125px;border:17px solid #5c4936;border-left:0;border-radius:0 70px 70px 0;z-index:-1;box-shadow:inset -5px 0 8px rgba(0,0,0,.5)}.cup-mark{position:absolute;top:112px;left:0;right:0;text-align:center;color:#dfc9a8;font:24px var(--serif);letter-spacing:.17em}.cup-mark small{display:block;font:8px Arial;letter-spacing:.35em;margin-top:8px;color:#c4a77f}.steam{position:absolute;top:-30px;left:45%;width:50px;height:90px;border-left:2px solid rgba(231,220,203,.25);border-radius:50%;transform:rotate(14deg);filter:blur(2px)}.stamp{position:absolute;bottom:40px;right:3%;width:105px;height:105px;border:1px solid rgba(198,167,123,.55);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--gold);font:11px/1.5 var(--serif);letter-spacing:.13em;transform:rotate(12deg)}.vertical{position:absolute;right:0;top:45%;writing-mode:vertical-rl;color:#827d73;font-size:9px;letter-spacing:.3em;text-transform:uppercase}.scroll{position:absolute;bottom:28px;left:5.5vw;display:flex;align-items:center;gap:15px;color:#77736b;font-size:9px;letter-spacing:.22em;text-transform:uppercase}.scroll:before{content:"";width:48px;height:1px;background:var(--gold)}.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:25px 0;overflow:hidden;white-space:nowrap;color:#b4a58e;font:italic 22px var(--serif);letter-spacing:.06em}.ticker span{padding:0 42px}.section{padding:120px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px}.section h2{font:clamp(42px,6vw,76px)/.98 var(--serif);font-weight:400;letter-spacing:-.045em;margin:18px 0 0}.section h2 em{color:var(--gold);font-weight:400}.section-note{max-width:280px;color:#aaa69d;font:14px/1.7 var(--serif)}.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.feature{padding:34px 30px 38px 0;min-height:190px}.feature+.feature{border-left:1px solid var(--line);padding-left:30px}.num{color:var(--gold);font:italic 14px var(--serif)}.feature h3{font:26px var(--serif);font-weight:400;margin:24px 0 12px}.feature p{color:#9f9a90;font:13px/1.7 Arial;max-width:260px}.experience{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.photo{height:540px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#987454 0,#443426 27%,#201b16 62%,#12110f 100%)}.photo:before,.photo:after{content:"";position:absolute;border:1px solid rgba(228,199,161,.3);border-radius:50%;width:440px;height:440px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(30deg) scaleY(.38)}.photo:after{width:340px;height:340px;transform:translate(-50%,-50%) rotate(-35deg) scaleY(.45)}.photo-label{position:absolute;bottom:28px;left:28px;font:italic 22px var(--serif);color:#e8d9c2}.experience-copy p{color:#aaa69d;font:16px/1.9 var(--serif);max-width:420px;margin:28px 0 36px}.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;border-top:1px solid var(--line)}.menu-item{display:flex;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}.menu-item h3{font:22px var(--serif);font-weight:400;margin:0 0 8px}.menu-item p{color:#8e897f;font-size:11px;margin:0}.price{color:var(--gold);font:italic 18px var(--serif);white-space:nowrap}.closing{padding:100px 0 120px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(150,109,65,.17),transparent 60%);border-top:1px solid var(--line)}.closing h2{font:clamp(48px,7vw,90px)/.95 var(--serif);font-weight:400;letter-spacing:-.05em;margin:22px auto 28px;max-width:800px}.closing p{color:#aaa69d;font:15px var(--serif);margin-bottom:35px}.footer{border-top:1px solid var(--line);padding:28px 0;display:flex;justify-content:space-between;color:#77736b;font-size:10px;letter-spacing:.12em}.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.show{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+@media(max-width:800px){.shell{padding:0 22px}.topbar{height:70px}.nav{display:none}.brand{font-size:17px}.reserve{padding:11px 12px;font-size:9px}.hero{grid-template-columns:1fr;padding-top:65px;min-height:auto}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(65px,16vw,100px);margin:25px 0}.lead{font-size:15px}.visual{height:410px;margin-top:-10px}.cup-scene{transform:scale(.8)}.stamp{right:5%;bottom:12px}.vertical{display:none}.scroll{display:none}.section{padding:80px 0}.section-head{display:block}.section-note{margin-top:22px}.features{grid-template-columns:1fr}.feature,.feature+.feature{border-left:0;padding:27px 0;min-height:auto;border-bottom:1px solid var(--line)}.feature:last-child{border-bottom:0}.experience{grid-template-columns:1fr;gap:35px}.photo{height:390px}.menu{grid-template-columns:1fr}.closing{padding:80px 0}.footer{gap:16px;flex-wrap:wrap}.ticker{font-size:18px}.hero-actions{gap:20px}.primary{gap:15px;padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+<a class="brand" href="#">ARVELLE<span>.</span></a>
+<nav class="nav"><a href="#story">О нас</a><a href="#menu">Меню</a><a href="#experience">Атмосфера</a></nav>
+<div class="right"><button class="lang" id="lang">RU⌄</button><a class="reserve" href="#menu">Открыть меню ↗</a></div>
+</header>
+<main>
+<section class="shell hero">
+<div class="hero-copy">
+<div class="eyebrow">Кофейня · Бишкек</div>
+<h1>Вкус<br>в <em>деталях.</em></h1>
+<p class="lead">Место, где хороший кофе встречается с тихими моментами. Создано для тех, кто ценит настоящее.</p>
+<div class="hero-actions"><a class="primary" href="#menu">Исследовать меню <span>↗</span></a><a class="textlink" href="#story">Наша история</a></div>
+</div>
+<div class="visual" aria-label="Декоративная композиция с кофейной чашкой">
+<div class="halo"></div><div class="orb"></div><div class="orb two"></div>
+<div class="cup-scene"><div class="steam"></div><div class="cup-handle"></div><div class="cup"><div class="cup-mark">ARVELLE<small>COFFEE HOUSE</small></div></div></div>
+<div class="stamp">CRAFTED<br>WITH CARE<br>✳</div><div class="vertical">A MOMENT FOR YOURSELF · 2026</div>
+</div>
+<div class="scroll">Листайте вниз</div>
+</section>
+<div class="ticker"><span>Кофе с характером</span>✳<span>Моменты со вкусом</span>✳<span>Создано с заботой</span>✳<span>Кофе с характером</span></div>
+<section class="shell section" id="story">
+<div class="section-head reveal"><div><div class="eyebrow">Философия ARVELLE</div><h2>Не просто кофе.<br><em>Ваш момент.</em></h2></div><p class="section-note">Мы верим, что впечатление складывается из мелочей: аромата, света, вкуса и атмосферы.</p></div>
+<div class="features reveal">
+<article class="feature"><div class="num">01 / ВКУС</div><h3>Отборные зёрна</h3><p>Внимательно выбираем кофе и раскрываем его естественный характер.</p></article>
+<article class="feature"><div class="num">02 / АТМОСФЕРА</div><h3>Спокойный ритм</h3><p>Пространство, в котором можно замедлиться и побыть в моменте.</p></article>
+<article class="feature"><div class="num">03 / ЗАБОТА</div><h3>В каждой детали</h3><p>От первого приветствия до последнего глотка — всё имеет значение.</p></article>
+</div>
+</section>
+<section class="shell section experience" id="experience">
+<div class="photo reveal"><div class="photo-label">A little pause in your day.</div></div>
+<div class="experience-copy reveal"><div class="eyebrow">Пространство</div><h2>Останьтесь<br>ещё <em>на минуту.</em></h2><p>Загляните по пути, назначьте встречу или просто выберите столик у окна. Здесь всегда найдётся место для вашего момента.</p><a class="textlink" href="#menu">Посмотреть меню ↗</a></div>
+</section>
+<section class="shell section" id="menu">
+<div class="section-head reveal"><div><div class="eyebrow">Выбор бариста</div><h2>Меню <em>сегодня.</em></h2></div><p class="section-note">Небольшая подборка любимых напитков. Полное меню можно открыть по NFC-карте.</p></div>
+<div class="menu reveal">
+<div class="menu-item"><div><h3>Эспрессо</h3><p>Насыщенный вкус · классика</p></div><div class="price">150 сом</div></div>
+<div class="menu-item"><div><h3>Капучино</h3><p>Двойной эспрессо · нежная текстура</p></div><div class="price">220 сом</div></div>
+<div class="menu-item"><div><h3>Латте</h3><p>Мягкий кофе · молоко</p></div><div class="price">240 сом</div></div>
+<div class="menu-item"><div><h3>Раф ванильный</h3><p>Сливочный · аромат ванили</p></div><div class="price">280 сом</div></div>
+</div>
+</section>
+<section class="closing"><div class="eyebrow" style="justify-content:center">Ваш следующий любимый момент</div><h2>Хороший день<br>начинается <em>здесь.</em></h2><p>Будем рады видеть вас в ARVELLE.</p><a class="primary" href="#menu">Выбрать напиток <span>↗</span></a></section>
+</main>
+<footer class="shell footer"><span>© 2026 ARVELLE</span><span>PREMIUM DIGITAL EXPERIENCE</span><span>СОЗДАНО С ARVELLE</span></footer>
+<script>
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const lang=document.getElementById('lang');let isEn=false;
+lang.addEventListener('click',()=>{isEn=!isEn;lang.textContent=isEn?'EN⌄':'RU⌄';document.documentElement.lang=isEn?'en':'ru';document.querySelector('.eyebrow').textContent=isEn?'COFFEE HOUSE · BISHKEK':'Кофейня · Бишкек';document.querySelector('h1').innerHTML=isEn?'Taste<br>in <em>details.</em>':'Вкус<br>в <em>деталях.</em>';document.querySelector('.lead').textContent=isEn?'A place where good coffee meets quiet moments. Made for those who value the real thing.':'Место, где хороший кофе встречается с тихими моментами. Создано для тех, кто ценит настоящее.';});
+</script>
+</body>
+</html>
