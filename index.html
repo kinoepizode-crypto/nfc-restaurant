@@ -341,15 +341,65 @@ applyStaticTexts(lang);
 if(loadedBusiness)renderBusiness(loadedBusiness);
 }
 function applyStaticTexts(lang){
-const translations={
-ru:["Google · WhatsApp · Instagram","🍽️ Забронировать столик","Ваше имя","Как вас зовут?","Телефон","+996...","Дата","Время","Количество гостей","Комментарий","Пожелания","Забронировать через WhatsApp","Бронь подтвердит владелец.","💈 Записаться на услугу","Услуга","Мужская стрижка","Стрижка машинкой","Оформление бороды","Стрижка + борода","Детская стрижка","Другая услуга","Мастер","Имя мастера","Ваше имя","Записаться через WhatsApp","Время подтвердит мастер.","⭐ Оцените наше заведение","Нам важно ваше мнение","Ваше замечание...","Отправить отзыв","📍 Адрес","⭐ Отзывы","Посмотреть отзывы ↗","↗ Поделиться страницей","Меню","Телефон","Instagram","WhatsApp","Google Карты"],
-kg:["Google · WhatsApp · Instagram","🍽️ Стол брондоо","Атыңыз","Атыңыз ким?","Телефон","+996...","Күн","Убакыт","Коноктордун саны","Комментарий","Каалоолор","WhatsApp аркылуу брондоо","Бронду ээси ырастайт.","💈 Кызматка жазылуу","Кызмат","Эркектердин чач кыркуусу","Машинка менен кыркуу","Сакалды жасалгалоо","Чач кыркуу + сакал","Балдардын чач кыркуусу","Башка кызмат","Уста","Устанын аты","Атыңыз","WhatsApp аркылуу жазылуу","Убакытты мастер ырастайт.","⭐ Бизге баа бериңиз","Сиздин пикириңиз биз үчүн маанилүү","Сиздин комментарий...","Пикир жөнөтүү","📍 Дарек","⭐ Пикирлер","Пикирлерди көрүү ↗","↗ Баракчаны бөлүшүү","Меню","Телефон","Instagram","WhatsApp","Google Maps"],
-en:["Google · WhatsApp · Instagram","🍽️ Book a table","Your name","What is your name?","Phone","+996...","Date","Time","Number of guests","Comment","Your wishes","Book via WhatsApp","The owner will confirm your booking.","💈 Book a service","Service","Men’s haircut","Clipper haircut","Beard trim","Haircut + beard","Children’s haircut","Other service","Master","Master’s name","Your name","Book via WhatsApp","The master will confirm the time.","⭐ Rate our establishment","Your feedback matters","Your comment...","Send review","📍 Address","⭐ Reviews","View reviews ↗","↗ Share page","Menu","Phone","Instagram","WhatsApp","Google Maps"]
-};
-const selectors=["#linksTitle","#restaurantBooking h2","#restaurantBooking label:nth-of-type(1)","#restaurantName","#restaurantBooking label:nth-of-type(2)","#restaurantPhone","#restaurantBooking label:nth-of-type(3)","#restaurantBooking label:nth-of-type(4)","#restaurantBooking label:nth-of-type(5)","#restaurantBooking label:nth-of-type(6)","#restaurantBooking button","#restaurantBooking .muted","#barberBooking h2","#barberBooking label:nth-of-type(1)","#barberService option:nth-of-type(1)","#barberService option:nth-of-type(2)","#barberService option:nth-of-type(3)","#barberService option:nth-of-type(4)","#barberService option:nth-of-type(5)","#barberService option:nth-of-type(6)","#barberBooking label:nth-of-type(2)","#barberMaster","#barberBooking label:nth-of-type(3)","#barberName","#barberBooking button","#barberBooking .muted","body section:not([hidden]) h2:nth-of-type(1)","body section:not([hidden]) .card p[style*='text-align:center']","#feedbackMessage","#ratingForm button","#addressSection h2","#reviewsSection h2","#reviews","#shareButton","#linkMenu","#linkPhone","#linkInstagram","#linkWhatsApp","#linkMaps"];
-selectors.forEach((s,i)=>{const el=document.querySelector(s);if(el){if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=translations[lang][i];else el.textContent=translations[lang][i];}});
+const dict={
+ru:{
+linksTitle:"Google · WhatsApp · Instagram",wifiTitle:"📶 Wi-Fi",copy:"Скопировать пароль",
+restaurantTitle:"🍽️ Забронировать столик",yourName:"Ваше имя",namePlaceholder:"Как вас зовут?",phone:"Телефон",phonePlaceholder:"+996...",date:"Дата",time:"Время",guests:"Количество гостей",comment:"Комментарий",wishes:"Пожелания",book:"Забронировать через WhatsApp",ownerConfirm:"Бронь подтвердит владелец.",
+dentalTitle:"🦷 Запись на приём",service:"Услуга",dentalOptions:["Консультация стоматолога","Лечение зубов","Профессиональная чистка","Отбеливание","Удаление зуба","Другая услуга"],dentalComment:"Пожелания или вопрос",clinicConfirm:"Запись подтвердит клиника.",
+barberTitle:"💈 Записаться на услугу",master:"Мастер",masterName:"Имя мастера",barberOptions:["Мужская стрижка","Стрижка машинкой","Оформление бороды","Стрижка + борода","Детская стрижка","Другая услуга"],masterConfirm:"Время подтвердит мастер.",
+ratingTitle:"⭐ Оцените наше заведение",feedbackMatters:"Нам важно ваше мнение",feedbackPlaceholder:"Ваше замечание...",send:"Отправить отзыв",address:"📍 Адрес",reviews:"⭐ Отзывы",viewReviews:"Посмотреть отзывы ↗",share:"↗ Поделиться страницей",qr:"📱 QR-код страницы",qrHint:"Наведите камеру телефона, чтобы открыть страницу",
+menu:"Меню",call:"Телефон",instagram:"Instagram",whatsapp:"WhatsApp",maps:"Google Карты",open2gis:"📍 Открыть в 2ГИС ↗"
+},
+kg:{
+linksTitle:"Google · WhatsApp · Instagram",wifiTitle:"📶 Wi-Fi",copy:"Сырсөздү көчүрүү",
+restaurantTitle:"🍽️ Стол брондоо",yourName:"Атыңыз",namePlaceholder:"Атыңыз ким?",phone:"Телефон",phonePlaceholder:"+996...",date:"Күн",time:"Убакыт",guests:"Коноктордун саны",comment:"Комментарий",wishes:"Каалоолор",book:"WhatsApp аркылуу брондоо",ownerConfirm:"Бронду ээси ырастайт.",
+dentalTitle:"🦷 Кабыл алууга жазылуу",service:"Кызмат",dentalOptions:["Стоматологдун кеңеши","Тишти дарылоо","Кесиптик тазалоо","Тишти агартуу","Тишти жулдуруу","Башка кызмат"],dentalComment:"Каалоо же суроо",clinicConfirm:"Жазылууну клиника ырастайт.",
+barberTitle:"💈 Кызматка жазылуу",master:"Уста",masterName:"Устанын аты",barberOptions:["Эркектердин чач кыркуусу","Машинка менен кыркуу","Сакалды жасалгалоо","Чач кыркуу + сакал","Балдардын чач кыркуусу","Башка кызмат"],masterConfirm:"Убакытты уста ырастайт.",
+ratingTitle:"⭐ Бизге баа бериңиз",feedbackMatters:"Сиздин пикириңиз биз үчүн маанилүү",feedbackPlaceholder:"Сиздин комментарий...",send:"Пикир жөнөтүү",address:"📍 Дарек",reviews:"⭐ Пикирлер",viewReviews:"Пикирлерди көрүү ↗",share:"↗ Баракчаны бөлүшүү",qr:"📱 Баракчанын QR-коду",qrHint:"Баракчаны ачуу үчүн телефондун камерасын багыттаңыз",
+menu:"Меню",call:"Телефон",instagram:"Instagram",whatsapp:"WhatsApp",maps:"Google Карта",open2gis:"📍 2ГИСте ачуу ↗"
+},
+en:{
+linksTitle:"Google · WhatsApp · Instagram",wifiTitle:"📶 Wi-Fi",copy:"Copy password",
+restaurantTitle:"🍽️ Book a table",yourName:"Your name",namePlaceholder:"What is your name?",phone:"Phone",phonePlaceholder:"+996...",date:"Date",time:"Time",guests:"Number of guests",comment:"Comment",wishes:"Your wishes",book:"Book via WhatsApp",ownerConfirm:"The owner will confirm your booking.",
+dentalTitle:"🦷 Book an appointment",service:"Service",dentalOptions:["Dentist consultation","Dental treatment","Professional cleaning","Whitening","Tooth extraction","Other service"],dentalComment:"Wishes or questions",clinicConfirm:"The clinic will confirm your appointment.",
+barberTitle:"💈 Book a service",master:"Master",masterName:"Master's name",barberOptions:["Men's haircut","Clipper haircut","Beard trim","Haircut + beard","Children's haircut","Other service"],masterConfirm:"The master will confirm the time.",
+ratingTitle:"⭐ Rate our establishment",feedbackMatters:"Your feedback matters",feedbackPlaceholder:"Your comment...",send:"Send review",address:"📍 Address",reviews:"⭐ Reviews",viewReviews:"View reviews ↗",share:"↗ Share page",qr:"📱 Page QR code",qrHint:"Point your phone camera to open this page",
+menu:"Menu",call:"Phone",instagram:"Instagram",whatsapp:"WhatsApp",maps:"Google Maps",open2gis:"📍 Open in 2GIS ↗"
 }
-
+};
+const t=dict[lang]||dict.ru;
+const set=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.textContent=value};
+const placeholder=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.placeholder=value};
+set("#linksTitle",t.linksTitle);set("#wifiSection h2",t.wifiTitle);set("#copyButton",t.copy);
+set("#restaurantBooking h2",t.restaurantTitle);set("#dentalBooking h2",t.dentalTitle);set("#barberBooking h2",t.barberTitle);
+set("#ratingForm button",t.send);set("#addressSection h2",t.address);set("#reviewsSection h2",t.reviews);set("#reviews",t.viewReviews);
+set("main > section.section > button.action",t.share);
+set("#qrSection .card > div",t.qr);set("#qrSection .muted",t.qrHint);
+set("#restaurantBooking label:nth-of-type(1)",t.yourName);set("#restaurantBooking label:nth-of-type(2)",t.phone);set("#restaurantBooking label:nth-of-type(3)",t.date);set("#restaurantBooking label:nth-of-type(4)",t.time);set("#restaurantBooking label:nth-of-type(5)",t.guests);set("#restaurantBooking label:nth-of-type(6)",t.comment);
+placeholder("#restaurantName",t.namePlaceholder);placeholder("#restaurantPhone",t.phonePlaceholder);placeholder("#restaurantComment",t.wishes);
+set("#restaurantBooking button",t.book);set("#restaurantBooking .muted",t.ownerConfirm);
+set("#dentalBooking label:nth-of-type(1)",t.service);set("#dentalBooking label:nth-of-type(2)",t.yourName);set("#dentalBooking label:nth-of-type(3)",t.phone);set("#dentalBooking label:nth-of-type(4)",t.date);set("#dentalBooking label:nth-of-type(5)",t.time);set("#dentalBooking label:nth-of-type(6)",t.comment);
+placeholder("#dentalName",t.namePlaceholder);placeholder("#dentalPhone",t.phonePlaceholder);placeholder("#dentalComment",t.dentalComment);
+set("#dentalBooking button",t.book);set("#dentalBooking .muted",t.clinicConfirm);
+document.querySelectorAll("#dentalService option").forEach((el,i)=>el.textContent=t.dentalOptions[i]||el.textContent);
+set("#barberBooking label:nth-of-type(1)",t.service);set("#barberBooking label:nth-of-type(2)",t.master);set("#barberBooking label:nth-of-type(3)",t.yourName);set("#barberBooking label:nth-of-type(4)",t.phone);set("#barberBooking label:nth-of-type(5)",t.date);set("#barberBooking label:nth-of-type(6)",t.time);
+placeholder("#barberMaster",t.masterName);placeholder("#barberName",t.namePlaceholder);placeholder("#barberPhone",t.phonePlaceholder);
+set("#barberBooking button",t.book);set("#barberBooking .muted",t.masterConfirm);
+document.querySelectorAll("#barberService option").forEach((el,i)=>el.textContent=t.barberOptions[i]||el.textContent);
+const ratingTitle=[...document.querySelectorAll("main > section.section h2")].find(el=>el.textContent.includes("Оцените")||el.textContent.includes("Rate")||el.textContent.includes("баа"));
+if(ratingTitle)ratingTitle.textContent=t.ratingTitle;
+const feedbackHint=document.querySelector("#stars")?.previousElementSibling;if(feedbackHint)feedbackHint.textContent=t.feedbackMatters;
+placeholder("#feedbackMessage",t.feedbackPlaceholder);
+const linkLabels=[t.menu,t.call,t.instagram,t.whatsapp,t.maps];
+window.ARVELLE_LINK_LABELS=linkLabels;
+document.querySelectorAll("#links .link").forEach(el=>{
+const raw=el.textContent;
+const icon=raw.match(/^\S+/)?.[0]||"";
+const idx=["📋","📞","📷","🟢","📍"].indexOf(icon);
+if(idx>=0)el.textContent=icon+" "+linkLabels[idx]+" ↗";
+});
+const mapLink=document.querySelector("#address a.link");if(mapLink)mapLink.textContent=t.open2gis;
+}
 function show(id,yes){document.getElementById(id).hidden=!yes}
 function addLink(label,url,icon){
 const a=document.createElement(url?"a":"div");
