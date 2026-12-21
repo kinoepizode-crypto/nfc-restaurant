@@ -151,6 +151,16 @@ body.design-black .action{background:#fff;color:#000}
 body.design-black .footer{color:#888}
 body.design-black .booking-toggle{background:#090909;border-color:#333;color:#fff}
 
+
+/* Clean consistent brand-style contact icons */
+.arv-link-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;color:currentColor}
+.arv-link-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arv-link-label{flex:1;min-width:0}
+.arv-link-arrow{font-size:16px;opacity:.65}
+.link{align-items:center}
+body.design-white .arv-link-icon{color:#111}
+body.design-black .arv-link-icon{color:#fff}
+
 /* ARVELLE button interactions */
 @keyframes arvButtonIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 .action,.link,.quick-card,.how-card,.lang button{
@@ -424,11 +434,21 @@ if(idx>=0)el.textContent=icon+" "+linkLabels[idx]+" ↗";
 const mapLink=document.querySelector("#address a.link");if(mapLink)mapLink.textContent=t.open2gis;
 }
 function show(id,yes){document.getElementById(id).hidden=!yes}
+const ARVELLE_ICONS={
+menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.8-3 2-3Z"/></svg>',
+instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>',
+whatsapp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.4 8.4 0 0 1-12.4 7.4L3 20l.9-4.9A8.4 8.4 0 1 1 20.5 11.7Z"/><path d="M8.2 7.7c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.5 2.4.3.2.5.2.7-.1l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-2 .6-1.1-.1-2.5-.8-4-2.1-1.4-1.2-2.4-2.8-2.7-3.9-.3-1 .1-2 .7-2.5Z"/></svg>',
+google:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>'
+};
 function addLink(label,url,icon){
 const a=document.createElement(url?"a":"div");
 a.className="link"+(url?"":" link-disabled");
-if(url){a.href=url;a.target="_blank";a.rel="noopener";a.textContent=icon+" "+label+" ↗";}
-else{a.setAttribute("aria-disabled","true");a.textContent=icon+" "+label;}
+const mark=ARVELLE_ICONS[icon]||ARVELLE_ICONS.menu;
+a.innerHTML='<span class="arv-link-icon">'+mark+'</span><span class="arv-link-label"></span>'+(url?'<span class="arv-link-arrow" aria-hidden="true">↗</span>':'');
+a.querySelector(".arv-link-label").textContent=label;
+if(url){a.href=url;a.target="_blank";a.rel="noopener";}
+else{a.setAttribute("aria-disabled","true");}
 document.getElementById("links").appendChild(a);
 }
 function waNumber(raw){
@@ -531,11 +551,11 @@ links.innerHTML="";
 const instagram=d.instagram?(d.instagram.startsWith("http")?d.instagram:"https://instagram.com/"+d.instagram.replace("@","")):null;
 const whatsapp=d.whatsapp?(d.whatsapp.startsWith("http")?d.whatsapp:"https://wa.me/"+waNumber(d.whatsapp)):null;
 const items=[
-["Меню",d.menu_url,"📋"],
-["Телефон",d.phone?"tel:"+d.phone:null,"📞"],
-["Instagram",instagram,"📷"],
-["WhatsApp",whatsapp,"🟢"],
-["Google Карты",d.maps_url,"📍"]
+["Меню",d.menu_url,"menu"],
+["Телефон",d.phone?"tel:"+d.phone:null,"phone"],
+["Instagram",instagram,"instagram"],
+["WhatsApp",whatsapp,"whatsapp"],
+["Google Карты",d.maps_url,"google"]
 ];
 items.filter(x=>!!x[1]).forEach(x=>addLink(x[0],x[1],x[2]));
 show("linksSection",items.some(x=>!!x[1]));
