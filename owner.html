@@ -140,17 +140,6 @@ label{display:block;font-weight:700;margin-top:13px;font-size:12px;letter-spacin
 <p class="small">Эти настройки изменят внешний вид публичной страницы компании.</p>
 </div>
 <div class="card">
-<h2>Дополнительный раздел</h2>
-<label>Название раздела</label>
-<input id="custom_section_title" placeholder="Например: О нас или Наши преимущества">
-<label>Текст раздела</label>
-<textarea id="custom_section_text" placeholder="Напишите информацию для клиентов"></textarea>
-<label>Ссылка на фотографию (необязательно)</label>
-<input id="custom_section_image" type="url" placeholder="https://...">
-<p class="small">Оставьте название пустым, если раздел не нужен.</p>
-</div>
-
-<div class="card">
 <h2>Статистика</h2>
 
 <div class="stats-grid">
@@ -270,12 +259,8 @@ if(el)el.value=data[k]||"";
 document.getElementById("category").value=data.category||"";
 document.getElementById("page_design").value=data.page_design||"forest";
 const sections=Array.isArray(data.page_sections)?data.page_sections:[];
-const custom=sections.find(x=>x&&x.type==="custom")||{};
 const qrSettings=sections.find(x=>x&&x.type==="qr_settings");
 document.getElementById("qr_enabled").value=(!qrSettings||qrSettings.enabled!==false)?"true":"false";
-document.getElementById("custom_section_title").value=custom.title||"";
-document.getElementById("custom_section_text").value=custom.text||"";
-document.getElementById("custom_section_image").value=custom.image_url||"";
 
 logoUrl=data.logo_url||"";
 coverUrl=data.cover_url||"";
@@ -408,12 +393,7 @@ updates[k]=document.getElementById(k).value.trim();
 
 updates.category=document.getElementById("category").value;
 updates.page_design=document.getElementById("page_design").value;
-const customTitle=document.getElementById("custom_section_title").value.trim();
-const customText=document.getElementById("custom_section_text").value.trim();
-const customImage=document.getElementById("custom_section_image").value.trim();
-updates.page_sections=[];
-if(customTitle)updates.page_sections.push({type:"custom",title:customTitle,text:customText,image_url:customImage});
-updates.page_sections.push({type:"qr_settings",enabled:document.getElementById("qr_enabled").value==="true"});
+updates.page_sections=[{type:"qr_settings",enabled:document.getElementById("qr_enabled").value==="true"}];
 updates.logo_url=logoUrl;
 updates.cover_url=coverUrl;
 
