@@ -158,6 +158,7 @@ body.design-black .booking-toggle{background:#090909;border-color:#333;color:#ff
 .arv-link-icon svg.arv-instagram-svg{width:24px;height:24px;fill:none;stroke:none;overflow:visible}
 .arv-link-icon svg.arv-brand-svg{width:24px;height:24px;fill:none;stroke:none;overflow:visible}
 .arv-link-icon svg.arv-whatsapp-svg{width:24px;height:24px;fill:none;stroke:none;overflow:visible}
+.arv-link-icon svg.arv-phone-svg{width:24px;height:24px;fill:none;stroke:none;overflow:visible}
 .arv-link-label{flex:1;min-width:0}
 .arv-link-arrow{font-size:16px;opacity:.65}
 .link{align-items:center}
@@ -451,7 +452,7 @@ const mapLink=document.querySelector("#address a.link");if(mapLink)mapLink.textC
 function show(id,yes){document.getElementById(id).hidden=!yes}
 const ARVELLE_ICONS={
 menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
-phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.8-3 2-3Z"/></svg>',
+phone:'<svg class="arv-phone-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#249B55" stroke="none"/><path d="M8.1 6.8c.4-.4 1.1-.4 1.4.2l1.2 2.3c.2.4.1.8-.2 1.1l-.8.8a12.2 12.2 0 0 0 3.3 3.3l.8-.8c.3-.3.8-.4 1.1-.2l2.3 1.2c.6.3.6 1 .2 1.4-.7.8-1.7 1.2-2.7 1.1-4.1-.5-7.4-3.8-7.9-7.9-.1-1 .3-1.9 1.3-2.5Z" fill="#fff" stroke="none"/></svg>',
 instagram:'<svg class="arv-instagram-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="arvInstagramGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffd776"/><stop offset=".32" stop-color="#f56040"/><stop offset=".68" stop-color="#c13584"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#arvInstagramGradient)" stroke="none"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.2" cy="7.9" r="1" fill="#fff" stroke="none"/></svg>',
 whatsapp:'<svg class="arv-whatsapp-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366" stroke="none"/><path d="M6.2 18.1 7 15.3a7.1 7.1 0 1 1 2.4 2l-3.2.8Z" fill="none" stroke="#fff" stroke-width="1.45" stroke-linejoin="round"/><path d="M9.1 8.4c.2-.3.4-.4.7-.4h.3c.2 0 .3.1.4.3l.7 1.6c.1.2.1.4-.1.6l-.5.5c-.2.2-.2.3-.1.5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.3.2.3.4 0 .3-.2.9-.6 1.3-.4.4-1 .5-1.7.4-1-.1-2.1-.7-3.3-1.8-1.2-1-2-2.3-2.2-3.3-.2-.8.1-1.5.7-2Z" fill="#fff" stroke="none"/></svg>',
 google:'<svg class="arv-brand-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.1 8-13A8 8 0 0 0 4 9c0 5.9 8 13 8 13Z" fill="#34A853" stroke="none"/><path d="M12 1a8 8 0 0 0-8 8c0 2.2 1 4.4 2.3 6.3l4.1-5.2L12 1Z" fill="#4285F4" stroke="none"/><path d="M12 1a8 8 0 0 1 7.8 6.3l-7.1 2.8L12 1Z" fill="#EA4335" stroke="none"/><path d="M4.8 13.4 12 10.1l7.6 2.5C17.6 17.4 12 22 12 22s-5-4.4-7.2-8.6Z" fill="#FBBC04" stroke="none"/><circle cx="12" cy="9" r="3" fill="#fff" stroke="none"/><circle cx="12" cy="9" r="1.55" fill="#4285F4" stroke="none"/></svg>'
