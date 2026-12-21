@@ -188,6 +188,18 @@ button:focus-visible,a:focus-visible{
  .action:active,.link:active,.quick-card:active,.how-card:active,.lang button:active{transform:none}
 }
 
+/* Restore the original soft light around the business logo */
+.hero #logo{
+ filter:drop-shadow(0 0 8px rgba(255,255,255,.42)) drop-shadow(0 0 18px rgba(155,197,138,.32));
+}
+body.design-light .hero #logo,
+body.design-white .hero #logo{
+ filter:drop-shadow(0 0 7px rgba(75,105,78,.22)) drop-shadow(0 0 16px rgba(155,197,138,.28));
+}
+body.design-black .hero #logo{
+ filter:drop-shadow(0 0 9px rgba(255,255,255,.58)) drop-shadow(0 0 20px rgba(255,255,255,.24));
+}
+
 /* ARVELLE entrance and scroll animations */
 @keyframes arvFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes arvLogoIn{0%{opacity:0;transform:translateY(16px) scale(.88) rotate(-5deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
