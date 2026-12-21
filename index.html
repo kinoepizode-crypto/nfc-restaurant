@@ -125,6 +125,32 @@ body.design-graphite .lang button.active{background:#d6dce1;color:#111518}
 
 
 
+
+/* ARVELLE pure white and black themes */
+body.design-white{background:#fff;color:#111}
+body.design-white .brand,body.design-white h1,body.design-white .section-title{color:#111}
+body.design-white .brand span{color:#555}
+body.design-white .hero,body.design-white .card,body.design-white .link,body.design-white .quick-card,body.design-white .how-card{background:#fff;color:#111;border-color:#e5e5e5;box-shadow:0 10px 28px #0000000a}
+body.design-white .description,body.design-white .muted,body.design-white .field-label{color:#555}
+body.design-white .category{background:#f3f3f3;border-color:#ddd;color:#222}
+body.design-white .field,body.design-white #feedbackMessage{background:#fafafa;color:#111;border-color:#ddd}
+body.design-white .lang button{background:#fff;color:#111;border-color:#ddd}
+body.design-white .lang button.active{background:#111;color:#fff}
+body.design-white .action{background:#111;color:#fff}
+body.design-white .footer{color:#777}
+body.design-black{background:#000;color:#fff}
+body.design-black .brand,body.design-black h1,body.design-black .section-title{color:#fff}
+body.design-black .brand span{color:#aaa}
+body.design-black .hero,body.design-black .card,body.design-black .link,body.design-black .quick-card,body.design-black .how-card{background:#090909;color:#fff;border-color:#292929;box-shadow:0 10px 28px #000}
+body.design-black .description,body.design-black .muted,body.design-black .field-label{color:#bdbdbd}
+body.design-black .category{background:#171717;border-color:#383838;color:#eee}
+body.design-black .field,body.design-black #feedbackMessage{background:#050505;color:#fff;border-color:#333}
+body.design-black .lang button{background:#090909;color:#fff;border-color:#333}
+body.design-black .lang button.active{background:#fff;color:#000}
+body.design-black .action{background:#fff;color:#000}
+body.design-black .footer{color:#888}
+body.design-black .booking-toggle{background:#090909;border-color:#333;color:#fff}
+
 /* ARVELLE button interactions */
 @keyframes arvButtonIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 .action,.link,.quick-card,.how-card,.lang button{
@@ -473,9 +499,9 @@ function initArvelleAnimations(){
 
 function renderBusiness(d){
 loadedBusiness=d;
-const designs=["forest","gold","light","ocean","rose","graphite"];
+const designs=["forest","gold","light","ocean","rose","graphite","white","black"];
 const design=designs.includes(d.page_design)?d.page_design:"forest";
-document.body.classList.remove("design-gold","design-light","design-ocean","design-rose","design-graphite");
+document.body.classList.remove("design-gold","design-light","design-ocean","design-rose","design-graphite","design-white","design-black");
 if(design!=="forest")document.body.classList.add("design-"+design);
 document.getElementById("name").textContent=d.name||"";
 document.getElementById("description").textContent=d.description||"";
