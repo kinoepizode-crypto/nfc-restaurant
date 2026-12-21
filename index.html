@@ -200,14 +200,6 @@ button:focus-visible,a:focus-visible{
 <div id="category" class="category" hidden></div>
 </section>
 
-<section id="customSection" class="section" hidden>
-<div class="card">
-<img id="customSectionImage" class="cover" hidden>
-<h2 class="section-title" id="customSectionTitle"></h2>
-<p class="description" id="customSectionText"></p>
-</div>
-</section>
-
 <section id="wifiSection" class="section" hidden>
 <h2 class="section-title">📶 Wi-Fi</h2>
 <div class="card">
@@ -485,15 +477,6 @@ const designs=["forest","gold","light","ocean","rose","graphite"];
 const design=designs.includes(d.page_design)?d.page_design:"forest";
 document.body.classList.remove("design-gold","design-light","design-ocean","design-rose","design-graphite");
 if(design!=="forest")document.body.classList.add("design-"+design);
-const custom=Array.isArray(d.page_sections)?d.page_sections.find(x=>x&&x.type==="custom"&&x.title):null;
-show("customSection",!!custom);
-if(custom){
-document.getElementById("customSectionTitle").textContent=custom.title||"";
-document.getElementById("customSectionText").textContent=custom.text||"";
-const ci=document.getElementById("customSectionImage");
-ci.hidden=!custom.image_url;
-if(custom.image_url)ci.src=custom.image_url;
-}
 document.getElementById("name").textContent=d.name||"";
 document.getElementById("description").textContent=d.description||"";
 document.title=(d.name||"Компания")+" — ARVELLE";
